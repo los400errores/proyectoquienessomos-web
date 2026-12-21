@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import { sitio, menu, url } from '../data/sitio.js';
+const { titulo, descripcion = 'Quiénes Somos es un archivo contemporáneo de identidad: desde 2016 preguntamos ¿quién eres? en las calles de Santiago de Chile.' } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | ${sitio.lema}`;
+const actual = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="cabecera">
+      <a class="marca" href={url()}>Quiénes<br />Somos</a>
+      <nav aria-label="Principal">
+        <ul>
+          {menu.map((m) => (
+            <li><a href={url(m.href)} aria-current={actual.includes(`/${m.href}`) ? 'page' : undefined} class={m.href === 'apoyar' ? 'destacado' : ''}>{m.texto}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div>
+        <p class="pie-marca">Quiénes Somos</p>
+        <p>{sitio.lema}. Santiago de Chile, 2016–2026.</p>
+      </div>
+      <div>
+        <p><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
+        <ul class="redes">{sitio.redes.map((r) => <li><a href={r.url} rel="noopener">{r.nombre}</a></li>)}</ul>
+      </div>
+      <p class="pie-legal">© 2016–2026 Quiénes Somos · Identidad visual: Kotomonk</p>
+    </footer>
+  </body>
+</html>

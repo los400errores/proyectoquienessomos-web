@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import { url } from '../../data/sitio.js';
+const proyectos = [
+  { ruta: 'proyectos/exhibicion-2025', meta: 'Exhibición · 2025', titulo: 'Quiénes Somos y ReSources', texto: 'Una exhibición participativa en el Museo Palacio Cousiño, con más de 3.000 textos testimoniales.', foto: 'exhibicion-2025.jpg' },
+  { ruta: 'proyectos/documentales', meta: 'Documentales · 2026', titulo: 'Santiago de Chile y Selección Descarte', texto: 'Dos películas: diez años de testimonios en Santiago, y un ensayo sobre identidad, desperdicio y territorio.', foto: 'documental-santiago.jpg' },
+  { ruta: 'proyectos/colaboraciones', meta: 'Colaboraciones', titulo: 'Trabajo con otras organizaciones', texto: 'Proyectos junto a ReSources, Panorama Deportivo, Te Falta Calle y World Vision Chile.', foto: 'colaboraciones.jpg' },
+];
+---
+<Base titulo="Proyectos">
+  <section class="seccion">
+    <p class="antetitulo">Proyectos</p>
+    <h1>Del archivo a la sala, la pantalla y la calle</h1>
+    <p class="bajada">El archivo toma distintas formas: exhibiciones, documentales y colaboraciones con otras organizaciones.</p>
+  </section>
+  <section class="seccion">
+    <div class="rejilla">
+      {proyectos.map((p) => (
+        <a class="tarjeta" href={url(p.ruta)}>
+          <Foto archivo={p.foto} alt={p.titulo} />
+          <span class="meta">{p.meta}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

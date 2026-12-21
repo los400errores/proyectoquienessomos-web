@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import { url } from '../../data/sitio.js';
+const colaboraciones = [
+  { titulo: 'Exhibición con ReSources', texto: 'Selección Descarte, ensayo audiovisual de 35 minutos filmado en Las Ventanas sobre identidad, desperdicio y territorio.', foto: 'colab-resources.jpg' },
+  { titulo: 'Todo por la Meta, con Panorama Deportivo', texto: 'Testimonios de deportistas amateurs y profesionales sobre lo que sienten al cruzar la meta.', foto: 'colab-todo-por-la-meta.jpg' },
+  { titulo: 'Te Falta Calle', texto: 'Un recorrido por el Barrio República y el Parque O’Higgins sobre calles, barrios e identidad.', foto: 'colab-te-falta-calle.jpg' },
+  { titulo: 'World Vision Chile', texto: 'Niñas y niños de Santiago responden cuáles serían sus primeras medidas si fueran presidentes de Chile.', foto: 'colab-world-vision.jpg' },
+];
+---
+<Base titulo="Colaboraciones">
+  <section class="seccion">
+    <p class="antetitulo">Colaboraciones</p>
+    <h1>La pregunta, al servicio de otras causas</h1>
+    <p class="bajada">Llevamos el formato de Quiénes Somos a organizaciones, medios e instituciones que quieren escuchar a una comunidad.</p>
+  </section>
+  <section class="seccion">
+    <div class="rejilla">
+      {colaboraciones.map((c) => (
+        <article class="tarjeta">
+          <Foto archivo={c.foto} alt={c.titulo} />
+          <h3>{c.titulo}</h3>
+          <p>{c.texto}</p>
+        </article>
+      ))}
+    </div>
+    <div class="botones"><a class="boton lleno" href={url('programas')}>Colaborar con nosotros</a></div>
+  </section>
+</Base>

@@ -1,0 +1,11 @@
+---
+// Muestra una foto de public/fotos/. Si aún no está subida, muestra un
+// recuadro con el nombre de archivo esperado para que sea fácil reemplazarla.
+import fs from 'node:fs';
+import { url } from '../data/sitio.js';
+const { archivo, alt = '', proporcion = '4 / 3' } = Astro.props;
+const existe = fs.existsSync(`public/fotos/${archivo}`);
+---
+{existe
+  ? <img src={url(`fotos/${archivo}`)} alt={alt} loading="lazy" style={`aspect-ratio:${proporcion}`} class="foto" />
+  : <div class="foto foto-pendiente" style={`aspect-ratio:${proporcion}`} role="img" aria-label={alt}><span>{alt}<br /><small>fotos/{archivo}</small></span></div>}

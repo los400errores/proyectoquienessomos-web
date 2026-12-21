@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio } from '../data/sitio.js';
+---
+<Base titulo="Prensa" descripcion="Información de prensa de Quiénes Somos: datos clave, descripción del proyecto y contacto.">
+  <section class="seccion">
+    <p class="antetitulo">Prensa</p>
+    <h1>Información para medios</h1>
+    <p class="bajada">Todo lo necesario para escribir sobre Quiénes Somos. Si necesitas una entrevista, imágenes en alta resolución o fragmentos del archivo, escríbenos.</p>
+  </section>
+  <section class="seccion dos">
+    <div>
+      <h2>En breve</h2>
+      <p>Quiénes Somos es un archivo cultural contemporáneo que desde 2016 recorre Santiago de Chile preguntando a las personas ¿quién eres? Ha reunido más de 800 testimonios audiovisuales y, en 2025, una exhibición en el Museo Palacio Cousiño junto a ReSources, financiada por Fondart, donde más de 3.000 visitantes escribieron su propia respuesta. Sus testimonios circulan en redes sociales, donde lo siguen cerca de 47.000 personas.</p>
+    </div>
+    <div>
+      <h2>Datos clave</h2>
+      <ul class="lista-simple">
+        <li>Inicio: 2016, Santiago de Chile</li>
+        <li>Archivo: más de 800 testimonios audiovisuales</li>
+        <li>Exhibición 2025: Museo Palacio Cousiño, con ReSources, Fondart Nacional 2025, más de 3.000 textos</li>
+        <li>Documentales 2026: Quiénes Somos: Santiago de Chile y Selección Descarte</li>
+        <li>Redes: 35.000 en TikTok, 11.500 en Instagram</li>
+      </ul>
+    </div>
+  </section>
+  <section class="seccion">
+    <h2>Material descargable</h2>
+    <p>Dossier, logos y fotografías en alta resolución: disponibles a pedido mientras preparamos el kit de prensa.</p>
+    <div class="botones"><a class="boton lleno" href={`mailto:${sitio.correo}?subject=Prensa`}>Contacto de prensa</a></div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+---
+<Base titulo="Exhibición Quiénes Somos y ReSources (2025)" descripcion="Exhibición de Quiénes Somos y ReSources en la Galería Cava del Museo Palacio Cousiño, Santiago, 2025. Fondart Nacional 2025.">
+  <section class="seccion">
+    <p class="antetitulo">Exhibición · 2025 · Museo Palacio Cousiño</p>
+    <h1>Una exhibición de Quiénes Somos y ReSources</h1>
+    <p class="bajada">Durante un mes, la Galería Cava del Museo Palacio Cousiño se convirtió en un espacio de encuentro y construcción colectiva de memoria. Los visitantes respondieron dos preguntas: ¿quién eres? y ¿qué es el desperdicio?</p>
+  </section>
+  <section class="seccion dos">
+    <Foto archivo="exhibicion-2025.jpg" alt="Vista de la exhibición en la Galería Cava" proporcion="4 / 5" />
+    <div>
+      <h2>De archivo a experiencia participativa</h2>
+      <p>La exhibición reunió más de 3.000 textos testimoniales. A través de dispositivos como Espejos, las personas no solo miraron el archivo: escribieron su propia respuesta y pasaron a formar parte de él.</p>
+      <p>Fue también el primer trabajo conjunto con <a href="https://resourcestheproject.com" rel="noopener">ReSources</a>, una investigación sobre el desperdicio. De esa colaboración nació <em>Selección Descarte</em>, un ensayo audiovisual filmado en Las Ventanas, Puchuncaví.</p>
+      <dl class="ficha">
+        <dt>Lugar</dt><dd>Galería Cava, Museo Palacio Cousiño, Santiago</dd>
+        <dt>Año</dt><dd>2025</dd>
+        <dt>Fotografía, video e instalación</dt><dd>Luis Alfonso Monje y Samuel Astorga</dd>
+        <dt>Colaboración</dt><dd>ReSources y Quiénes Somos</dd>
+        <dt>Financiamiento</dt><dd>Fondart Nacional 2025</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="seccion">
+    <h2>Registro</h2>
+    <div class="rejilla">
+      <Foto archivo="exhibicion-01.jpg" alt="Registro de la exhibición 1" />
+      <Foto archivo="exhibicion-02.jpg" alt="Registro de la exhibición 2" />
+      <Foto archivo="exhibicion-03.jpg" alt="Registro de la exhibición 3" />
+      <Foto archivo="espejos.jpg" alt="Dispositivo Espejos" />
+      <Foto archivo="textos-testimoniales.jpg" alt="Textos escritos por los visitantes" />
+      <Foto archivo="seleccion-descarte.jpg" alt="Selección Descarte" />
+    </div>
+  </section>
+</Base>

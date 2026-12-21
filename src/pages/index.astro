@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import { sitio, url } from '../data/sitio.js';
+---
+<Base>
+  <section class="seccion portada">
+    <p class="antetitulo">{sitio.lema} · Santiago de Chile · desde 2016</p>
+    <h1>Una pregunta,<br />cientos de personas:<br /><em>¿quién eres?</em></h1>
+    <p class="bajada">Desde 2016 recorremos las calles de Santiago con una cámara, un micrófono y una sola pregunta. Hoy el archivo reúne más de 800 testimonios: una biblioteca viva de quiénes somos como sociedad.</p>
+    <div class="botones">
+      <a class="boton lleno" href={url('archivo')}>Ver el archivo</a>
+      <a class="boton" href={url('apoyar')}>Apoyar una jornada de grabación</a>
+      <a class="boton" href={url('prensa')}>Prensa</a>
+    </div>
+  </section>
+
+  <div class="oscura">
+    <section class="seccion">
+      <p class="antetitulo">Diez años en cifras</p>
+      <ul class="cifras">
+        {sitio.cifras.map((c) => <li><strong>{c.valor}</strong><span>{c.texto}</span></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="seccion dos">
+    <Foto archivo="portada.jpg" alt="Persona respondiendo ¿quién eres? en una calle de Santiago" proporcion="4 / 5" />
+    <div>
+      <p class="antetitulo">Qué hacemos</p>
+      <h2>Escuchar a las personas es una forma de entendernos como sociedad</h2>
+      <p>Quiénes Somos nació buscando un personaje para un documental y descubrió que la ciudad estaba llena de historias. Lo que comenzó como una búsqueda cinematográfica se transformó en un archivo cultural contemporáneo, una plataforma de investigación narrativa y un espacio de participación ciudadana.</p>
+      <p>Documentamos identidades, memorias y territorios a través de proyectos audiovisuales, documentales, editoriales y expositivos, sin intervenir los relatos.</p>
+      <p><a href={url('somos')}>Conoce la historia del proyecto →</a></p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <p class="antetitulo">Proyectos recientes</p>
+    <div class="rejilla">
+      <a class="tarjeta" href={url('proyectos/exhibicion-2025')}>
+        <Foto archivo="exhibicion-2025.jpg" alt="Exhibición en el Museo Palacio Cousiño" />
+        <span class="meta">Exhibición · 2025</span>
+        <h3>Quiénes Somos y ReSources</h3>
+        <p>Más de 3.000 textos testimoniales en la Galería Cava del Museo Palacio Cousiño.</p>
+      </a>
+      <a class="tarjeta" href={url('proyectos/documentales')}>
+        <Foto archivo="documental-santiago.jpg" alt="Afiche de Quiénes Somos: Santiago de Chile" />
+        <span class="meta">Documental · 2026</span>
+        <h3>Quiénes Somos: Santiago de Chile</h3>
+        <p>Diez años de testimonios y las transformaciones de una ciudad.</p>
+      </a>
+      <a class="tarjeta" href={url('proyectos/colaboraciones')}>
+        <Foto archivo="colaboraciones.jpg" alt="Rodaje en colaboración" />
+        <span class="meta">Colaboraciones</span>
+        <h3>Con otras organizaciones</h3>
+        <p>ReSources, Panorama Deportivo, Te Falta Calle y World Vision Chile.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="oscura">
+    <section class="seccion">
+      <p class="antetitulo">Apoyar</p>
+      <h2>Con 70.000 pesos grabamos una tarde completa: unos 20 testimonios nuevos</h2>
+      <p class="bajada">Durante diez años el proyecto se ha financiado con recursos propios. Tu aporte permite salir de nuevo a la calle y seguir haciendo crecer el archivo.</p>
+      <div class="botones"><a class="boton lleno" href={url('apoyar')}>Quiero apoyar</a></div>
+    </section>
+  </div>
+</Base>

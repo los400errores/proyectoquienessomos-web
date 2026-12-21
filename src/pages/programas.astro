@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import { sitio } from '../data/sitio.js';
+---
+<Base titulo="Programas" descripcion="Exposiciones de identidad y colaboraciones: llevamos la pregunta ¿quién eres? a comunidades, territorios e instituciones.">
+  <section class="seccion">
+    <p class="antetitulo">Programas</p>
+    <h1>Llevemos la pregunta a tu comunidad</h1>
+    <p class="bajada">Diseñamos proyectos junto a municipios, museos, escuelas, fundaciones y empresas que quieren escuchar y mostrar a las personas de un territorio.</p>
+  </section>
+  <section class="seccion dos">
+    <Foto archivo="exposiciones-de-identidad.jpg" alt="Exposición de identidad" />
+    <div>
+      <h2>Exposiciones de identidad</h2>
+      <p>Exposiciones documentales construidas a partir de historias reales de una comunidad o un territorio. Grabamos testimonios en terreno y los convertimos en una muestra que genera reflexión y conexión entre las personas retratadas, sus relatos y el público.</p>
+      <ul class="lista-simple">
+        <li>Registro audiovisual y fotográfico de testimonios en el territorio</li>
+        <li>Curaduría y diseño de la muestra</li>
+        <li>Dispositivos participativos, como Espejos, para que el público responda</li>
+        <li>Piezas para redes y prensa</li>
+      </ul>
+    </div>
+  </section>
+  <section class="seccion dos">
+    <div>
+      <h2>Colaboraciones y contenidos</h2>
+      <p>Series de testimonios en torno a un tema, para organizaciones y medios: el deporte, la infancia, un barrio, una causa. Con una comunidad de cerca de 47.000 personas en redes, cada colaboración llega a un público amplio.</p>
+    </div>
+    <div class="aviso">
+      <p><strong>¿Te interesa un programa?</strong></p>
+      <p>Escríbenos a <a href={`mailto:${sitio.correo}?subject=Programas`}>{sitio.correo}</a> contando tu institución, el territorio o tema y las fechas que imaginas.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+---
+<Base titulo="Somos" descripcion="Historia, misión y visión de Quiénes Somos.">
+  <section class="seccion">
+    <p class="antetitulo">Somos</p>
+    <h1>Un archivo cultural contemporáneo</h1>
+    <p class="bajada">Quiénes Somos investiga, documenta, preserva y difunde las identidades, memorias, territorios y experiencias humanas que conforman nuestra sociedad.</p>
+  </section>
+
+  <section class="seccion dos" id="historia">
+    <div>
+      <h2>Historia</h2>
+      <p>Quiénes Somos nace en 2016 a partir de la búsqueda de un personaje para un documental. Con una cámara, un micrófono y una pregunta aparentemente sencilla, ¿quién eres?, comenzamos a recorrer las calles de Santiago buscando historias de vida que pudieran convertirse en protagonistas de una película.</p>
+      <p>Pronto descubrimos que la ciudad estaba llena de historias y que el verdadero proyecto no era encontrar a una persona, sino escuchar a todas. Así comenzó un proceso de investigación y documentación que ha reunido testimonios de personas de distintos barrios, edades, contextos y realidades. Cada encuentro abrió una ventana hacia distintas formas de entender la identidad, la memoria, el territorio y la experiencia de vivir en sociedad.</p>
+      <p>Entre 2016 y 2026, el proyecto ha documentado las transformaciones de las personas y de Santiago, cruzando sus relatos con los acontecimientos sociales, culturales y políticos que han marcado la historia reciente de Chile. Lo que comenzó como una búsqueda cinematográfica se transformó en un archivo cultural contemporáneo, una plataforma de investigación narrativa y un espacio de participación ciudadana. Hoy el archivo audiovisual reúne más de 800 testimonios.</p>
+      <p>En 2025 la experiencia se expandió con la exhibición Quiénes Somos y ReSources, en el Museo Palacio Cousiño, que reunió más de 3.000 textos testimoniales. A través de dispositivos como Espejos, los visitantes respondieron la pregunta central del proyecto y el museo se convirtió en un espacio de encuentro y construcción colectiva de memoria. Las personas no solo fueron protagonistas de sus historias, sino participantes activos en la construcción de una memoria común.</p>
+    </div>
+    <Foto archivo="historia.jpg" alt="Rodaje en las calles de Santiago" proporcion="4 / 5" />
+  </section>
+
+  <div class="oscura">
+    <section class="seccion dos" id="mision">
+      <div>
+        <h2>Misión</h2>
+        <p>Investigar, documentar, preservar y difundir las identidades, memorias, territorios y experiencias humanas que conforman nuestra sociedad. A través de proyectos audiovisuales, documentales, editoriales y expositivos, buscamos generar espacios de escucha, encuentro y participación ciudadana, reconociendo el valor de cada historia como parte del patrimonio cultural contemporáneo.</p>
+        <p>Creemos que escuchar a las personas, visibilizar sus experiencias y acercarnos a sus realidades es una forma de comprendernos mejor como sociedad. Queremos contribuir a humanizar la sociedad a través de la cultura, la documentación y el reconocimiento de nuestra diversidad.</p>
+      </div>
+      <div id="vision">
+        <h2>Visión</h2>
+        <p>Aspiramos a construir un gran archivo cultural contemporáneo: una biblioteca abierta, viva y en permanente crecimiento de experiencias humanas que permita observar, comprender y representar la sociedad en la que vivimos.</p>
+        <p>Imaginamos un espacio donde la memoria no sea únicamente un registro del pasado, sino una herramienta para comprender el presente, reconocer nuestras diferencias, identificar aquello que nos une e imaginar colectivamente el futuro. Queremos contribuir a una sociedad más consciente, participativa y humana, donde todas las personas tengan un espacio para contar su historia y ser escuchadas.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="seccion">
+    <h2>Equipo y créditos</h2>
+    <dl class="ficha">
+      <dt>Dirección</dt><dd>Samuel Astorga</dd>
+      <dt>Exhibición 2025</dt><dd>Luis Alfonso Monje y Samuel Astorga, junto a ReSources</dd>
+      <dt>Identidad visual</dt><dd>Kotomonk</dd>
+      <dt>Aliados</dt><dd>Museo Palacio Cousiño · Fondart Nacional 2025</dd>
+    </dl>
+  </section>
+</Base>

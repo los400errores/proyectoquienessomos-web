@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+---
+<Base titulo="Documentales">
+  <section class="seccion">
+    <p class="antetitulo">Documentales</p>
+    <h1>El archivo en la pantalla</h1>
+  </section>
+  <section class="seccion dos">
+    <Foto archivo="documental-santiago.jpg" alt="Afiche de Quiénes Somos: Santiago de Chile" proporcion="2 / 3" />
+    <div>
+      <p class="antetitulo">2026</p>
+      <h2>Quiénes Somos: Santiago de Chile</h2>
+      <p>Un recorrido por diez años de testimonios en Santiago, donde distintas personas responden la pregunta ¿quién eres? Sus relatos dibujan las transformaciones de la ciudad y de quienes la habitan.</p>
+    </div>
+  </section>
+  <section class="seccion dos">
+    <Foto archivo="seleccion-descarte.jpg" alt="Imagen de Selección Descarte" proporcion="2 / 3" />
+    <div>
+      <p class="antetitulo">2026 · 35 minutos</p>
+      <h2>Selección Descarte</h2>
+      <p>Ensayo audiovisual filmado en Las Ventanas, Puchuncaví, sobre identidad, desperdicio y territorio. Es la primera obra conjunta de Quiénes Somos y <a href="https://resourcestheproject.com" rel="noopener">ReSources</a>.</p>
+    </div>
+  </section>
+</Base>
