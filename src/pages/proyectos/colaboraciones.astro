@@ -2,29 +2,50 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import { url } from '../../data/sitio.js';
+// Textos tomados tal cual del sitio Wix (página /colaboracion y la página de cada colaboración).
 const colaboraciones = [
-  { titulo: 'Exhibición con ReSources', texto: 'Selección Descarte, ensayo audiovisual de 35 minutos filmado en Las Ventanas sobre identidad, desperdicio y territorio.', foto: 'colab-resources.jpg' },
-  { titulo: 'Todo por la Meta, con Panorama Deportivo', texto: 'Testimonios de deportistas amateurs y profesionales sobre lo que sienten al cruzar la meta.', foto: 'colab-todo-por-la-meta.jpg' },
-  { titulo: 'Te Falta Calle', texto: 'Un recorrido por el Barrio República y el Parque O’Higgins sobre calles, barrios e identidad.', foto: 'colab-te-falta-calle.jpg' },
-  { titulo: 'World Vision Chile', texto: 'Niñas y niños de Santiago responden cuáles serían sus primeras medidas si fueran presidentes de Chile.', foto: 'colab-world-vision.jpg' },
+  {
+    titulo: 'Una exhibición de Quiénes Somos y ReSources', foto: 'exhibicion-2025.jpg', enlace: 'proyectos/exhibicion-2025',
+    texto: 'Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.',
+  },
+  {
+    titulo: 'Selección Descarte', foto: 'seleccion-descarte.jpg', enlace: 'proyectos/documentales#seleccion-descarte',
+    texto: '"Selección Descarte", filmado en Las Ventanas, en el que convergen identidad, desperdicio y territorio, en un ensayo audiovisual de 35 minutos, punto de encuentro de la colaboración de Quiénes Somos y ReSources.',
+  },
+  {
+    titulo: 'Todo por la Meta (2019 - 2024)', foto: 'colab-todo-por-la-meta.jpg',
+    texto: 'Todo Por La Meta son testimonios de deportistas amateurs o profesionales que relatan sus emociones al cruzar la meta. Es el encuentro entre Quiénes Somos y Panorama Deportivo.',
+    ficha: ['Proyecto de RRSS.', 'Maratón de Santiago, Chile.', 'Realización: Camilo Zavala y Samuel Astorga.', 'Colaboración de Panorama Deportivo y Quiénes Somos'],
+    redes: [['https://www.instagram.com/TODOPORLAMETA', 'Instagram de Todo por la Meta'], ['https://panoramadeportivo.cl/', 'Panorama Deportivo']],
+  },
+  {
+    titulo: 'Te Falta Calle (2024)', foto: 'colab-te-falta-calle.jpg', enlace: 'archivo/te-falta-calle',
+    texto: "Quiénes Somos y Te Falta Calle se unieron para recorrer el Barrio República y Parque O'higgins reflexionando sobre nuestras calles, barrios e identidad.",
+    ficha: ['Redes Sociales.', "Barrio República y Parque O'higgins, Santiago, Chile.", 'Realización: Nicolás Vial y Samuel Astorga.', 'Colaboración de Te Falta Calle y Quiénes Somos.'],
+    redes: [['https://www.instagram.com/tefaltacallee/', 'Instagram de Te Falta Calle']],
+  },
+  {
+    titulo: 'Si yo fuera Presidente (2021)', foto: 'colab-world-vision.jpg',
+    texto: 'Junto a World Vision Chile, le preguntamos a los niños y niñas de Cerro Navia, Santiago, sus primeras medidas si fuesen Presidente de Chile.',
+    ficha: ['Redes Sociales.', 'Cerro Navia, Santiago, Chile.', 'Realización: Fabrizio Guzmán y Samuel Astorga.', 'Colaboración de World Vision Chile y Quiénes Somos.'],
+    redes: [['https://www.worldvision.cl/', 'World Vision Chile']],
+  },
 ];
 ---
-<Base titulo="Colaboraciones">
+<Base titulo="Colaboración" descripcion="Colaboraciones de Quiénes Somos con ReSources, Panorama Deportivo, Te Falta Calle y World Vision Chile.">
   <section class="seccion">
-    <p class="antetitulo">Colaboraciones</p>
-    <h1>La pregunta, al servicio de otras causas</h1>
-    <p class="bajada">Llevamos el formato de Quiénes Somos a organizaciones, medios e instituciones que quieren escuchar a una comunidad.</p>
+    <p class="antetitulo">Colaboración</p>
+    <h1>Colaboración</h1>
   </section>
-  <section class="seccion">
-    <div class="rejilla">
-      {colaboraciones.map((c) => (
-        <article class="tarjeta">
-          <Foto archivo={c.foto} alt={c.titulo} />
-          <h3>{c.titulo}</h3>
-          <p>{c.texto}</p>
-        </article>
-      ))}
-    </div>
-    <div class="botones"><a class="boton lleno" href={url('programas')}>Colaborar con nosotros</a></div>
-  </section>
+  {colaboraciones.map((c) => (
+    <section class="seccion dos">
+      <Foto archivo={c.foto} alt={c.titulo} />
+      <div>
+        <h2>{c.enlace ? <a href={url(c.enlace)}>{c.titulo}</a> : c.titulo}</h2>
+        <p>{c.texto}</p>
+        {c.ficha && <><p><strong>Ficha técnica:</strong></p><ul class="ficha-wix">{c.ficha.map((l) => <li>{l}</li>)}</ul></>}
+        {c.redes && <p>{c.redes.map(([href, nombre], i) => <>{i > 0 && ' · '}<a href={href} rel="noopener">{nombre}</a></>)}</p>}
+      </div>
+    </section>
+  ))}
 </Base>

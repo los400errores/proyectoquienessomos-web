@@ -2,30 +2,48 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Video from '../../components/Video.astro';
+import { sitio } from '../../data/sitio.js';
+// Textos tomados tal cual del sitio Wix (páginas /documental, /quienes-somos-santiago y /selección-descarte).
 ---
-<Base titulo="Documentales">
+<Base titulo="Documental" descripcion="Quiénes Somos: Santiago de Chile (2026) y Selección Descarte (2026).">
   <section class="seccion">
-    <p class="antetitulo">Documentales</p>
-    <h1>El archivo en la pantalla</h1>
+    <p class="antetitulo">Documental</p>
+    <h1>Documental</h1>
   </section>
-  <section class="seccion dos">
+  <section class="seccion dos" id="santiago">
     <Foto archivo="documental-santiago.jpg" alt="Afiche de Quiénes Somos: Santiago de Chile" proporcion="2 / 3" />
     <div>
-      <p class="antetitulo">2026</p>
-      <h2>Quiénes Somos: Santiago de Chile</h2>
-      <p>Un recorrido por diez años de testimonios en Santiago, donde distintas personas responden la pregunta ¿quién eres? Sus relatos dibujan las transformaciones de la ciudad y de quienes la habitan.</p>
+      <h2>Quiénes Somos: Santiago de Chile (2026)</h2>
+      <p>Quiénes Somos recorre diez años de testimonios en Santiago, donde distintas personas responden la pregunta: ¿quién eres? Entre vivencias y contingencias, la ciudad y sus habitantes se entrelazan, revelando identidades y el pulso de la década de Chile.</p>
+      <p><strong>Ficha técnica:</strong></p>
+      <ul class="ficha-wix">
+        <li>Documental.</li>
+        <li>180 minutos.</li>
+        <li>Santiago, Chile.</li>
+        <li>Realización: Samuel Astorga, Óscar Pacheco, Rosario Momma, Fernando Gaitán, Futuro Berg, María Ignacia Pentz, Luis Alfonso Monje, Marcelo Vargas, Oliver Kovacic, Daniel Campusano, Nicolás Romero, Tomás Soza.</li>
+      </ul>
       <p class="antetitulo">Tráiler</p>
       <Video id="uzYV1JIeIFI" titulo="Tráiler de Quiénes Somos: Santiago de Chile" />
     </div>
   </section>
-  <section class="seccion dos">
+  <section class="seccion dos" id="seleccion-descarte">
     <Foto archivo="seleccion-descarte.jpg" alt="Imagen de Selección Descarte" proporcion="2 / 3" />
     <div>
-      <p class="antetitulo">2026 · 35 minutos</p>
-      <h2>Selección Descarte</h2>
-      <p>Ensayo audiovisual filmado en Las Ventanas, Puchuncaví, sobre identidad, desperdicio y territorio. Es la primera obra conjunta de Quiénes Somos y <a href="https://resourcestheproject.com" rel="noopener">ReSources</a>.</p>
+      <h2>Selección Descarte (2026)</h2>
+      <p>Un ensayo audiovisual de identidad, desperdicio y territorio que busca entrelazar las preguntas: ¿quién eres? y ¿qué es el desperdicio?. Ni documental, ni película, Selección Descarte no persigue informar, ni entretener, sino vernos con otros ojos.</p>
+      <p>Punto de encuentro de la colaboración de Quiénes Somos y ReSources The Project. Co-dirección de Samuel Astorga y Luis Alfonso Monje, creadores de ambos proyectos.</p>
+      <p><strong>Ficha técnica:</strong></p>
+      <ul class="ficha-wix">
+        <li>Ensayo audiovisual.</li>
+        <li>35 minutos.</li>
+        <li>Las Ventanas, Chile.</li>
+        <li>Dirigido por: Luis Alfonso Monje y Samuel Astorga.</li>
+        <li>Colaboración de ReSources y Quiénes Somos</li>
+      </ul>
       <p class="antetitulo">Tráiler</p>
       <Video id="fHB_vddYKIU" titulo="Tráiler de Selección Descarte" />
+      <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> si te gustaría verlo o tener una función pública.</p>
+      <p>Descubre ReSources The Project: <a href="https://www.resourcestheproject.com/" rel="noopener">https://www.resourcestheproject.com/</a></p>
     </div>
   </section>
 </Base>

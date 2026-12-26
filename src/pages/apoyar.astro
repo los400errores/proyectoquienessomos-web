@@ -1,54 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import { sitio } from '../data/sitio.js';
-import { niveles, meta } from '../data/apoyos.js';
-const pct = Math.min(100, Math.round((meta.reunido / meta.objetivo) * 100));
-const clp = (n) => n.toLocaleString('es-CL');
+// Textos tomados tal cual del sitio Wix (páginas /donaciones y /somos#donaciones).
 const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoyar`;
 ---
-<Base titulo="Apoyar" descripcion="Apoya a Quiénes Somos: con 70.000 pesos financias una tarde de rodaje y unos 20 testimonios nuevos.">
+<Base titulo="Apoyar" descripcion="Quiénes Somos no sería posible sin el aportes de las personas.">
   <section class="seccion">
-    <p class="antetitulo">Apoyar</p>
-    <h1>Cada aporte es una historia más en el archivo</h1>
-    <p class="bajada">Durante diez años Quiénes Somos se ha financiado con recursos propios. Para seguir saliendo a la calle, grabando y abriendo el archivo, necesitamos a quienes creen que cada historia importa.</p>
-  </section>
-
-  <section class="seccion">
-    <h2>Qué financia tu aporte</h2>
-    <p>Una tarde de rodaje cuesta cerca de 70.000 pesos y nos permite registrar unos 20 testimonios.</p>
-    <ul class="niveles">
-      {niveles.map((n) => (
-        <li>
-          <span class="monto">${n.monto} <small>CLP</small></span>
-          <strong>{n.titulo}</strong>
-          <p>{n.texto}</p>
-        </li>
-      ))}
-    </ul>
+    <p class="antetitulo">Donaciones</p>
+    <h1>Ayúdanos a expandir nuestro trabajo</h1>
+    <p class="bajada">Quiénes Somos no sería posible sin el aportes de las personas. El dinero es la energía que nos permite expandir nuestro trabajo.</p>
+    <p>Tu contribución nos permite seguir registrando identidades, consolidar programas y proyecto Quiénes Somos.</p>
     <div class="botones">
-      <a class="boton lleno" href={enlace} rel="noopener">Hacer un aporte</a>
-      <a class="boton" href={`mailto:${sitio.correo}?subject=Datos para transferencia`}>Prefiero transferir</a>
+      <a class="boton lleno" href={enlace} rel="noopener">Donar</a>
     </div>
-  </section>
-
-  <div class="oscura">
-    <section class="seccion">
-      <p class="antetitulo">Meta 2027</p>
-      <h2>{meta.etiqueta}</h2>
-      <div class="barra" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${pct}%`}></span></div>
-      <p>${clp(meta.reunido)} reunidos de ${clp(meta.objetivo)}</p>
-    </section>
-  </div>
-
-  <section class="seccion dos">
-    <div>
-      <h2>Transparencia</h2>
-      <p>Quiénes Somos aún no tiene personalidad jurídica. Mientras se constituye como fundación, los aportes los recibe directamente Samuel Astorga, director del proyecto, y se destinan solo a jornadas de grabación, edición y difusión del archivo.</p>
-      <p>Publicaremos aquí cada jornada financiada y los testimonios que resultaron de ella.</p>
-    </div>
-    <div class="aviso">
-      <p><strong>¿Representas a una institución o empresa?</strong></p>
-      <p>Podemos diseñar juntos una alianza, un programa en tu territorio o el patrocinio de una temporada de grabación. Escríbenos a <a href={`mailto:${sitio.correo}?subject=Alianza`}>{sitio.correo}</a>.</p>
-    </div>
+    <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
   </section>
 </Base>

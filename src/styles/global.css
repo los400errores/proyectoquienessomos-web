@@ -223,3 +223,10 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
   .banda-apoyo { padding: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Definición de la RAE en Somos */
+.definicion { margin: 0; padding-left: 1.25rem; border-left: 2px solid var(--tinta); }
+.definicion p { margin: 0 0 .6rem; }
+.ficha-wix { list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--suave); font-size: .95rem; }
+.ficha-wix li { margin: 0 0 .2rem; }
+.curatorial { max-width: 42rem; }

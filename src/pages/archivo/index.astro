@@ -5,11 +5,11 @@ import { grupos, territorios } from '../../data/archivo.js';
 const total = new Set(territorios.flatMap((t) => t.videos)).size;
 const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`;
 ---
-<Base titulo="Archivo" descripcion="El archivo Quiénes Somos: más de 800 testimonios sobre identidad, recorridos por territorio en Santiago, Chile y el mundo.">
+<Base titulo="Archivo" descripcion="Archivo Quiénes Somos: testimonios en video, por lugar.">
   <section class="seccion">
     <p class="antetitulo">El archivo</p>
-    <h1>Más de 800 respuestas a una misma pregunta</h1>
-    <p class="bajada">Personas de distintos barrios, edades y realidades responden ¿quién eres? Aquí puedes recorrer {total} testimonios en video, ordenados por el lugar donde los grabamos.</p>
+    <h1>Archivo QS</h1>
+    <p class="bajada">{total} testimonios en video, por lugar.</p>
   </section>
 
   {grupos.map((g) => (
@@ -27,9 +27,4 @@ const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.
     </section>
   ))}
 
-  <section class="seccion">
-    <h2>¿Investigas, enseñas o haces periodismo?</h2>
-    <p>El archivo está disponible para investigación, educación y proyectos culturales. Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> y cuéntanos qué necesitas.</p>
-    <p><a href={url('apoyar')}>Ayúdanos a que el archivo siga creciendo →</a></p>
-  </section>
 </Base>
