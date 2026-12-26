@@ -4,6 +4,8 @@ import { sitio, menu, url } from '../data/sitio.js';
 const { titulo, descripcion = 'Quiénes Somos es un archivo contemporáneo de identidad: desde 2016 preguntamos ¿quién eres? en las calles de Santiago de Chile.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | ${sitio.lema}`;
 const actual = Astro.url.pathname;
+// Museo con licencia web: subir museo-500/700/900.woff2 a public/fuentes/.
+const fuentes = [500, 700, 900].map((p) => `@font-face{font-family:'Museo';src:url('${url(`fuentes/museo-${p}.woff2`)}') format('woff2');font-weight:${p};font-display:swap}`).join('');
 ---
 <!doctype html>
 <html lang="es">
@@ -15,12 +17,14 @@ const actual = Astro.url.pathname;
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url("favicon.png")} type="image/png" />
+    <style is:inline set:html={fuentes}></style>
+    <link rel="apple-touch-icon" href={url("favicon.png")} />
   </head>
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
     <header class="cabecera">
-      <a class="marca" href={url()}>Quiénes<br />Somos</a>
+      <a class="marca" href={url()}><img src={url("marca/logo-2.png")} alt="Quiénes Somos" width="1552" height="178" /></a>
       <nav aria-label="Principal">
         <ul>
           {menu.map((m) => (
@@ -34,7 +38,7 @@ const actual = Astro.url.pathname;
     </main>
     <footer class="pie">
       <div>
-        <p class="pie-marca">Quiénes Somos</p>
+        <img class="pie-marca" src={url("marca/qs.png")} alt="QS" width="246" height="164" />
         <p>{sitio.lema}. Santiago de Chile, 2016–2026.</p>
       </div>
       <div>

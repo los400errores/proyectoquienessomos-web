@@ -11,7 +11,9 @@ Sitio de [proyectoquienessomos.com](https://www.proyectoquienessomos.com), hecho
 | Testimonios en video y escritos del Archivo | `src/data/testimonios.js` |
 | Fotos | `public/fotos/` (los nombres esperados aparecen en los recuadros grises del sitio) |
 | Textos de cada página | `src/pages/` |
-| Colores y tipografía | `src/styles/global.css` |
+| Colores y tipografía | `src/styles/global.css` (fondo #f9f4f4, letra #0c0b0b) |
+| Logos de Kotomonk | `public/marca/` |
+| Fuente Museo (500, 700, 900, con licencia web) | `public/fuentes/museo-500.woff2`, etc. |
 
 ## Trabajar en local
 
