@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
+import Mosaico from '../components/Mosaico.astro';
 import { sitio, url } from '../data/sitio.js';
 ---
 <Base>
+  <Mosaico />
   <section class="seccion portada">
     <p class="antetitulo">{sitio.lema} · Santiago de Chile · desde 2016</p>
     <h1>Una pregunta,<br />cientos de personas:<br /><em>¿quién eres?</em></h1>

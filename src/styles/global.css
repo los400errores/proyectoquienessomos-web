@@ -44,7 +44,7 @@ main { min-height: 60vh; }
 .bajada { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; color: var(--suave); max-width: 46rem; }
 .oscura { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background: var(--tarjeta); }
 
-.portada { padding-top: clamp(4rem, 12vw, 9rem); padding-bottom: clamp(4rem, 10vw, 7rem); }
+.portada { padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: clamp(4rem, 10vw, 7rem); }
 .portada h1 em { font-style: normal; font-weight: 900; }
 
 .botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
@@ -98,3 +98,23 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .pie-marca { width: 3.5rem; height: auto; margin-bottom: .75rem; }
 .redes { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .pie-legal { grid-column: 1 / -1; color: var(--suave); font-size: .85rem; }
+
+/* Mosaico de retratos de la portada */
+.mosaico { display: grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: clamp(5.5rem, 9vw, 8.5rem); grid-auto-flow: dense; gap: .5rem; padding: .5rem clamp(.5rem, 2vw, 1.5rem) 0; }
+.pieza { position: relative; overflow: hidden; background: #efe8e8; display: block; text-decoration: none; }
+.pieza img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.pieza:hover img { transform: scale(1.03); }
+.pieza .pendiente { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: var(--suave); border: 1px dashed #c9bebe; }
+.pieza-texto { background: var(--tarjeta); border: 1px solid var(--linea); display: flex; align-items: flex-start; }
+.pieza-texto .rotulo { position: relative; padding: .9rem 1rem; font-weight: 900; font-size: clamp(1.15rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
+.pieza-texto.con-foto .rotulo { position: absolute; top: 0; left: 0; right: 0; background: var(--papel); }
+.pieza-texto:hover .rotulo { text-decoration: underline; color: var(--tinta); }
+@media (max-width: 760px) {
+  .mosaico { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 460px) {
+  .mosaico { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; }
+  .mosaico > * { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .mosaico > :nth-child(n+9):not(.pieza-texto) { display: none; }
+  .mosaico > .pieza-texto { grid-column: span 2 !important; grid-row: span 1 !important; }
+}
