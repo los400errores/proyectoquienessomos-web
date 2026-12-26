@@ -108,7 +108,7 @@ const activa = Boolean(sitio.pantallas);
       };
       const r = await fetch(destino, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) });
       const j = await r.json();
-      if (!j.ok) throw new Error(j.error || 'error');
+      if (!j.ok) { aviso(j.error || 'No pudimos enviar tu respuesta.'); return; }
       parar(); dlg.close();
       document.querySelector('.pregunta h1')!.textContent = 'Gracias.';
       $('abrir-grabar')!.textContent = 'Responder otra vez';
