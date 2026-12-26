@@ -8,7 +8,7 @@ Sitio de [proyectoquienessomos.com](https://www.proyectoquienessomos.com), hecho
 |---|---|
 | Correo, redes, cifras, link de donación | `src/data/sitio.js` |
 | Niveles de apoyo y meta reunida | `src/data/apoyos.js` |
-| Testimonios en video y escritos del Archivo | `src/data/testimonios.js` |
+| Lugares y videos del Archivo | `src/data/archivo.js` |
 | Fotos | `public/fotos/` (los nombres esperados aparecen en los recuadros grises del sitio) |
 | Textos de cada página | `src/pages/` |
 | Colores y tipografía | `src/styles/global.css` (fondo #f9f4f4, letra #0c0b0b) |

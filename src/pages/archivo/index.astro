@@ -27,15 +27,6 @@ const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.
     </section>
   ))}
 
-  <section class="seccion dos" id="textos">
-    <div>
-      <p class="antetitulo">Exhibición 2025</p>
-      <h2>Textos de la exposición</h2>
-      <p>Más de 3.000 personas escribieron su propia respuesta en el Museo Palacio Cousiño. Los publicaremos aquí durante 2027.</p>
-      <p><a href={url('archivo/textos')}>Leer los textos →</a></p>
-    </div>
-  </section>
-
   <section class="seccion">
     <h2>¿Investigas, enseñas o haces periodismo?</h2>
     <p>El archivo está disponible para investigación, educación y proyectos culturales. Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> y cuéntanos qué necesitas.</p>

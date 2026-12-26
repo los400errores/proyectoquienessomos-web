@@ -90,9 +90,6 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .aviso p:last-child { margin-bottom: 0; }
 
 .video { aspect-ratio: 9 / 16; width: 100%; border: 0; background: #000; }
-.textos { columns: 20rem; column-gap: 2rem; }
-.textos blockquote { break-inside: avoid; margin: 0 0 2rem; font-size: 1.25rem; font-weight: 500; }
-.textos cite { display: block; font: .85rem var(--sans); color: var(--suave); margin-top: .5rem; font-style: normal; }
 
 .lista-simple { padding-left: 1.1rem; max-width: 42rem; }
 .lista-simple li { margin-bottom: .5rem; }
