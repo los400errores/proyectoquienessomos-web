@@ -8,14 +8,17 @@
   --tarjeta: #fcf9f9;
   /* Tipografía de marca: Museo (500 y 700). Mientras no estén los archivos
      con licencia web en public/fuentes/, el sitio usa Kreon, alojada en el repositorio. */
-  --fuente: 'Museo', 'Kreon', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --serif: var(--fuente);
-  --sans: var(--fuente);
+  --respaldo: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --texto: 'Museo 500', 'Kreon', var(--respaldo);
+  --titulos: 'Museo 700', 'Museo 500', 'Kreon', var(--respaldo);
+  --serif: var(--titulos);
+  --sans: var(--texto);
   --ancho: 72rem;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font: 500 1.0625rem/1.6 var(--sans); }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 500 1.0625rem/1.6 var(--sans); font-synthesis: none; }
+strong, b { font-family: var(--titulos); font-weight: 700; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: var(--suave); }
@@ -106,7 +109,7 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .pieza:hover img { transform: scale(1.03); }
 .pieza .pendiente { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: var(--suave); border: 1px dashed #c9bebe; }
 .pieza-texto { background: var(--tarjeta); border: 1px solid var(--linea); display: flex; align-items: flex-start; }
-.pieza-texto .rotulo { position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
+.pieza-texto .rotulo { font-family: var(--titulos); position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
 .pieza-texto.con-foto .rotulo { position: absolute; top: 0; left: 0; right: 0; background: var(--papel); }
 .pieza-texto:hover .rotulo { text-decoration: underline; color: var(--tinta); }
 @media (max-width: 760px) {

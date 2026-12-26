@@ -2,3 +2,5 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+public/fuentes/museo-*.woff2
+public/fuentes/museo-*.woff

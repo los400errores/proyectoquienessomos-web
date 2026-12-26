@@ -13,7 +13,7 @@ Sitio de [proyectoquienessomos.com](https://www.proyectoquienessomos.com), hecho
 | Textos de cada página | `src/pages/` |
 | Colores y tipografía | `src/styles/global.css` (fondo #f9f4f4, letra #0c0b0b) |
 | Logos de Kotomonk | `public/marca/` |
-| Fuente Museo (500 y 700, con licencia web) | `public/fuentes/museo-500.woff2`, etc. Mientras no estén se usa Kreon (OFL), en `public/fuentes/kreon.woff2` |
+| Fuente Museo (500 y 700, con licencia web) | Secretos de GitHub, no el repositorio (ver abajo). Si faltan se usa Kreon (OFL) |
 
 ## Trabajar en local
 
@@ -30,3 +30,12 @@ npm run dev
 4. Activar "Enforce HTTPS".
 
 Las URLs antiguas de Wix (`/documental`, `/colaboracion`, etc.) redirigen a las nuevas.
+
+## Fuente Museo (licencia web)
+
+La licencia de Fontspring no permite redistribuir los archivos, así que no se guardan en este repositorio público. La publicación automática los agrega desde dos secretos:
+
+1. Convertir el .woff2 a texto base64 (en Mac: `base64 -i Museo500-Regular-webfont.woff2 | pbcopy`).
+2. Settings → Secrets and variables → Actions → New repository secret.
+3. Nombre `MUSEO_500_WOFF2` (o `MUSEO_700_WOFF2`), pegar el texto y guardar.
+4. Volver a publicar: Actions → Publicar sitio → Run workflow.

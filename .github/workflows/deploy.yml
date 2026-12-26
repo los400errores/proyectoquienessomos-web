@@ -24,6 +24,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Museo tiene licencia web a nombre de Samuel (Fontspring). Los archivos no van
+      # en el repositorio público: se guardan como secretos (texto base64) y se
+      # agregan solo al sitio publicado. Si un secreto falta, el sitio usa Kreon.
+      - name: Agregar fuentes con licencia (Museo)
+        env:
+          MUSEO_500: ${{ secrets.MUSEO_500_WOFF2 }}
+          MUSEO_700: ${{ secrets.MUSEO_700_WOFF2 }}
+        run: |
+          mkdir -p public/fuentes
+          if [ -n "$MUSEO_500" ]; then printf '%s' "$MUSEO_500" | base64 -d > public/fuentes/museo-500.woff2; echo "Museo 500 agregada"; fi
+          if [ -n "$MUSEO_700" ]; then printf '%s' "$MUSEO_700" | base64 -d > public/fuentes/museo-700.woff2; echo "Museo 700 agregada"; fi
       - run: npm run build
         env:
           # Al conectar el dominio propio: SITE=https://www.proyectoquienessomos.com y BASE=/

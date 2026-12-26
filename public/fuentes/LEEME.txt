@@ -1,1 +1,4 @@
-Aquí van museo-500.woff2 y museo-700.woff2 (con licencia web).
+Museo 500 y 700 (exljbris, licencia Web Font de Fontspring) NO se guardan aquí.
+La publicación automática las toma de los secretos MUSEO_500_WOFF2 y MUSEO_700_WOFF2.
+Ver README.md. Aviso de licencia del kit: MUSEO-LICENCIA.txt.
+Kreon (kreon.woff2) es libre, licencia OFL (KREON-OFL.txt), y se usa si falta Museo.

@@ -4,9 +4,12 @@ import { sitio, menu, url } from '../data/sitio.js';
 const { titulo, descripcion = 'Quiénes Somos es un archivo contemporáneo de identidad: desde 2016 preguntamos ¿quién eres? en las calles de Santiago de Chile.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | ${sitio.lema}`;
 const actual = Astro.url.pathname;
-// Museo con licencia web: subir museo-500/700.woff2 a public/fuentes/.
-// Mientras no estén, se usa Kreon (libre, OFL), la alternativa más parecida.
-const fuentes = [500, 700].map((p) => `@font-face{font-family:'Museo';src:url('${url(`fuentes/museo-${p}.woff2`)}') format('woff2');font-weight:${p};font-display:swap}`).join('') + `@font-face{font-family:'Kreon';src:url('${url('fuentes/kreon.woff2')}') format('woff2');font-weight:300 700;font-display:swap}`;
+// Museo (licencia web de Fontspring a nombre de Samuel). Los archivos NO están en el
+// repositorio: la publicación automática los toma de los secretos MUSEO_500_WOFF2 y
+// MUSEO_700_WOFF2 (ver README). Si faltan, se usa Kreon (libre, OFL).
+// Cada peso es una familia aparte para que el navegador nunca simule la negrita.
+const cara = (familia, archivo, peso) => `@font-face{font-family:'${familia}';src:url('${url(`fuentes/${archivo}`)}') format('woff2');font-weight:${peso};font-style:normal;font-display:swap}`;
+const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 700', 'museo-700.woff2', '100 900') + cara('Kreon', 'kreon.woff2', '300 700');
 ---
 <!doctype html>
 <html lang="es">
