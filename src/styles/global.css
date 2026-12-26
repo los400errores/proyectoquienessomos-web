@@ -135,3 +135,8 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .navegacion-archivo { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .pieza .pie-pieza { position: absolute; left: .5rem; bottom: .5rem; background: var(--papel); padding: .15rem .5rem; font-size: .8rem; opacity: 0; transition: opacity .2s; }
 .pieza:hover .pie-pieza, .pieza:focus-visible .pie-pieza { opacity: 1; }
+.lugares { list-style: none; padding: 0; margin: 1.5rem 0 0; columns: 15rem; column-gap: 2rem; }
+.lugares li { break-inside: avoid; display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--linea); }
+.lugares a { text-decoration: none; font-family: var(--titulos); font-weight: 700; }
+.lugares a:hover { text-decoration: underline; color: var(--tinta); }
+.lugares span { color: var(--suave); font-size: .9rem; }

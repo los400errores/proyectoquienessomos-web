@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import { sitio, url } from '../../data/sitio.js';
 import { grupos, territorios } from '../../data/archivo.js';
-import { textos } from '../../data/testimonios.js';
 const total = new Set(territorios.flatMap((t) => t.videos)).size;
 const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`;
 ---
@@ -28,14 +27,13 @@ const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.
     </section>
   ))}
 
-  <section class="seccion" id="textos">
-    <h2>Testimonios escritos</h2>
-    <p>En la exhibición de 2025 más de 3.000 personas escribieron su propia respuesta. Iremos publicando esos textos aquí.</p>
-    {textos.length > 0 && (
-      <div class="textos">
-        {textos.map((t) => <blockquote>“{t.texto}”{t.firma && <cite>{t.firma}</cite>}</blockquote>)}
-      </div>
-    )}
+  <section class="seccion dos" id="textos">
+    <div>
+      <p class="antetitulo">Exhibición 2025</p>
+      <h2>Textos de la exposición</h2>
+      <p>Más de 3.000 personas escribieron su propia respuesta en el Museo Palacio Cousiño. Los publicaremos aquí durante 2027.</p>
+      <p><a href={url('archivo/textos')}>Leer los textos →</a></p>
+    </div>
   </section>
 
   <section class="seccion">

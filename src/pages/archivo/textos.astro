@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../data/sitio.js';
+import { textos } from '../../data/testimonios.js';
+---
+<Base titulo="Textos de la exposición · Archivo" descripcion="Más de 3.000 personas escribieron su respuesta a ¿quién eres? en la exhibición de 2025 en el Museo Palacio Cousiño.">
+  <section class="seccion">
+    <p class="antetitulo"><a href={url('archivo')}>Archivo</a> · Exhibición 2025</p>
+    <h1>¿Quién eres?, escrito a mano</h1>
+    <p class="bajada">En la exhibición del Museo Palacio Cousiño más de 3.000 visitantes escribieron su propia respuesta. Estos textos nunca se habían compartido: los iremos publicando aquí durante 2027.</p>
+  </section>
+  <section class="seccion">
+    {textos.length > 0 ? (
+      <div class="textos">
+        {textos.map((t) => <blockquote>“{t.texto}”{t.firma && <cite>{t.firma}</cite>}</blockquote>)}
+      </div>
+    ) : (
+      <div class="aviso"><p>Muy pronto, los primeros textos.</p></div>
+    )}
+  </section>
+</Base>
