@@ -37,6 +37,7 @@ p { margin: 0 0 1em; max-width: 42rem; text-wrap: pretty; }
 .cabecera ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
 .cabecera nav a { text-decoration: none; font-size: .95rem; letter-spacing: .02em; }
 .cabecera nav a[aria-current='page'] { text-decoration: underline; }
+.cabecera nav a.destacado[aria-current='page'] { text-decoration: none; }
 .cabecera nav a.destacado { background: var(--tinta); color: var(--papel); padding: .35rem .8rem; border-radius: 2rem; }
 .cabecera nav a.destacado:hover { background: var(--suave); color: var(--papel); }
 
@@ -109,7 +110,7 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .pieza:hover img { transform: scale(1.03); }
 .pieza .pendiente { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: var(--suave); border: 1px dashed #c9bebe; }
 .pieza-texto { background: var(--tarjeta); border: 1px solid var(--linea); display: flex; align-items: flex-start; }
-.pieza-texto .rotulo { font-family: var(--titulos); position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
+.pieza-texto .rotulo { font-family: var(--titulos); position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(1.05rem, 1.75vw, 1.7rem); line-height: 1.05; overflow-wrap: anywhere; hyphens: auto; letter-spacing: -.01em; }
 .pieza-texto.con-foto .rotulo { position: absolute; top: 0; left: 0; right: 0; background: var(--papel); }
 .pieza-texto:hover .rotulo { text-decoration: underline; color: var(--tinta); }
 @media (max-width: 760px) {
