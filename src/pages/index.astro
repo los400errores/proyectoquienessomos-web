@@ -1,85 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
-import Mosaico from '../components/Mosaico.astro';
+import Pantallas from '../components/Pantallas.astro';
 import { sitio, url } from '../data/sitio.js';
 import { territorios } from '../data/archivo.js';
-const nVideos = new Set(territorios.flatMap((t) => t.videos)).size;
+const rostros = territorios.filter((t) => t.portada);
+const activa = Boolean(sitio.pantallas);
 ---
-<Base>
-  <Mosaico />
-  <section class="seccion portada">
-    <p class="antetitulo">{sitio.lema} · Santiago de Chile · desde 2016</p>
-    <h1>Una pregunta,<br />cientos de personas:<br /><em>¿quién eres?</em></h1>
-    <p class="bajada">Desde 2016 recorremos las calles de Santiago con una cámara, un micrófono y una sola pregunta. Hoy el archivo reúne más de 800 testimonios: una biblioteca viva de quiénes somos como sociedad.</p>
+<Base tema="negro" descripcion="¿Quién eres? Desde 2016 Quiénes Somos hace esa pregunta en las calles de Santiago y de Chile. Un archivo de más de 800 testimonios.">
+  <div class="escena">
+    <div class="galeria" id="galeria" tabindex="0" aria-label="Retratos del archivo">
+      {rostros.map((t, i) => (
+        <figure class="rostro">
+          <img src={url(`fotos/${t.portada}`)} alt={`Retrato en ${t.nombre}`} loading={i < 2 ? 'eager' : 'lazy'} />
+          <figcaption><span>{t.nombre} · {t.lugar}</span><a href={url(`archivo/${t.slug}`)}>Ver {t.videos.length} testimonios →</a></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="pregunta" id="pregunta">
+      <h1>¿Quién eres?</h1>
+      <div class="botones">
+        {activa
+          ? <button type="button" class="boton lleno" id="abrir-grabar">Responder</button>
+          : <a class="boton lleno" href="#pantallas">Responder</a>}
+        <button type="button" class="boton" id="seguir">Seguir mirando</button>
+      </div>
+    </div>
+    <div class="flechas"><button type="button" id="ant" aria-label="Retrato anterior">←</button><button type="button" id="sig" aria-label="Retrato siguiente">→</button></div>
+  </div>
+
+  <section class="seccion pantallas" id="pantallas">
+    {!activa && <span class="estado">Muy pronto</span>}
+    <h2>Pantallas</h2>
+    <p class="bajada">{activa
+      ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'
+      : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'}</p>
     <div class="botones">
       <a class="boton lleno" href={url('archivo')}>Recorrer el archivo</a>
-      <a class="boton" href={url('apoyar')}>Apoyar una jornada de grabación</a>
-      <a class="boton" href={url('prensa')}>Prensa</a>
+      <a class="boton" href={url('quienes-somos')}>Leer Quiénes somos</a>
     </div>
   </section>
 
-  <div class="oscura">
-    <section class="seccion">
-      <p class="antetitulo">Diez años en cifras</p>
-      <ul class="cifras">
-        {sitio.cifras.map((c) => <li><strong>{c.valor}</strong><span>{c.texto}</span></li>)}
-      </ul>
-    </section>
-  </div>
-
-  <section class="seccion">
-    <p class="antetitulo">El archivo</p>
-    <h2>{nVideos} testimonios en video, por el lugar donde los grabamos</h2>
-    <ul class="lugares">
-      {territorios.map((t) => <li><a href={url(`archivo/${t.slug}`)}>{t.nombre}</a> <span>{t.videos.length}</span></li>)}
-    </ul>
-    <div class="botones">
-      <a class="boton lleno" href={url('archivo')}>Ver todo el archivo</a>
-    </div>
-  </section>
-
-  <section class="seccion dos">
-    <Foto archivo="portada.jpg" alt="Persona respondiendo ¿quién eres? en una calle de Santiago" proporcion="4 / 5" />
-    <div>
-      <p class="antetitulo">Qué hacemos</p>
-      <h2>Escuchar a las personas es una forma de entendernos como sociedad</h2>
-      <p>Quiénes Somos nació buscando un personaje para un documental y descubrió que la ciudad estaba llena de historias. Lo que comenzó como una búsqueda cinematográfica se transformó en un archivo cultural contemporáneo, una plataforma de investigación narrativa y un espacio de participación ciudadana.</p>
-      <p>Documentamos identidades, memorias y territorios a través de proyectos audiovisuales, documentales, editoriales y expositivos, sin intervenir los relatos.</p>
-      <p><a href={url('somos')}>Conoce la historia del proyecto →</a></p>
-    </div>
-  </section>
-
-  <section class="seccion">
-    <p class="antetitulo">Proyectos recientes</p>
-    <div class="rejilla">
-      <a class="tarjeta" href={url('proyectos/exhibicion-2025')}>
-        <Foto archivo="exhibicion-2025.jpg" alt="Exhibición en el Museo Palacio Cousiño" />
-        <span class="meta">Exhibición · 2025</span>
-        <h3>Quiénes Somos y ReSources</h3>
-        <p>Más de 3.000 textos testimoniales en la Galería Cava del Museo Palacio Cousiño.</p>
-      </a>
-      <a class="tarjeta" href={url('proyectos/documentales')}>
-        <Foto archivo="documental-santiago.jpg" alt="Afiche de Quiénes Somos: Santiago de Chile" />
-        <span class="meta">Documental · 2026</span>
-        <h3>Quiénes Somos: Santiago de Chile</h3>
-        <p>Diez años de testimonios y las transformaciones de una ciudad.</p>
-      </a>
-      <a class="tarjeta" href={url('proyectos/colaboraciones')}>
-        <Foto archivo="colaboraciones.jpg" alt="Rodaje en colaboración" />
-        <span class="meta">Colaboraciones</span>
-        <h3>Con otras organizaciones</h3>
-        <p>ReSources, Panorama Deportivo, Te Falta Calle y World Vision Chile.</p>
-      </a>
-    </div>
-  </section>
-
-  <div class="oscura">
-    <section class="seccion">
-      <p class="antetitulo">Apoyar</p>
-      <h2>Con 70.000 pesos grabamos una tarde completa: unos 20 testimonios nuevos</h2>
-      <p class="bajada">Durante diez años el proyecto se ha financiado con recursos propios. Tu aporte permite salir de nuevo a la calle y seguir haciendo crecer el archivo.</p>
-      <div class="botones"><a class="boton lleno" href={url('apoyar')}>Quiero apoyar</a></div>
-    </section>
-  </div>
+  <Pantallas />
 </Base>
+
+<script>
+  const gal = document.getElementById('galeria')!;
+  const mover = (d: number) => gal.scrollBy({ left: d * gal.clientWidth, behavior: 'smooth' });
+  document.getElementById('ant')!.addEventListener('click', () => mover(-1));
+  document.getElementById('sig')!.addEventListener('click', () => mover(1));
+  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') mover(1); if (e.key === 'ArrowLeft') mover(-1); });
+  document.getElementById('seguir')!.addEventListener('click', () => {
+    const p = document.getElementById('pregunta')!;
+    p.classList.add('oculta'); setTimeout(() => (p.hidden = true), 600); mover(1);
+  });
+</script>

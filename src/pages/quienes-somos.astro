@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/sitio.js';
+import { territorios } from '../data/archivo.js';
+const total = new Set(territorios.flatMap((t) => t.videos)).size;
+const lugares = territorios.filter((t) => t.grupo !== 'series');
+const series = territorios.filter((t) => t.grupo === 'series');
+const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`);
+---
+<Base titulo="Quiénes somos" descripcion="Quiénes Somos: diez años de testimonios sobre identidad en Santiago y Chile. Barrios, documentales, exhibiciones y colaboraciones.">
+  <div class="diario">
+    <article class="diario-portada">
+      <div>
+        <a href={url('archivo')}><img class="foto" src={url('fotos/archivo/santiago-centro.jpg')} alt="Retrato en Santiago Centro" /></a>
+        <p class="etiqueta"><b>Hito</b> · 2016–2026</p>
+        <h1>Diez años preguntando ¿quién eres?: más de 800 testimonios</h1>
+        <p class="bajada">Lo que comenzó como la búsqueda de un personaje para un documental se convirtió en un archivo de Santiago y de Chile, barrio por barrio. Hoy puedes recorrer {total} de esos testimonios en video.</p>
+        <div class="botones"><a class="boton lleno" href={url('archivo')}>Recorrer los barrios</a></div>
+      </div>
+      <div class="lateral">
+        <article><a href={url('proyectos/documentales')}><p class="etiqueta"><b>Documental</b> · 180 minutos</p><h2>Quiénes Somos: Santiago, diez años de testimonios en una película</h2></a><p>Terminado y mostrado en la exhibición de 2025.</p></article>
+        <article><a href={url('proyectos/documentales')}><p class="etiqueta"><b>Ensayo audiovisual</b> · 35 minutos</p><h2>Selección Descarte, filmado en Las Ventanas</h2></a><p>Identidad, desperdicio y territorio, junto a ReSources.</p></article>
+        <article><a href={url('proyectos/exhibicion-2025')}><p class="etiqueta"><b>Exhibición</b> · 2025</p><h2>3.000 respuestas escritas en el Museo Palacio Cousiño</h2></a><p>Con ReSources, en la Galería Cava. Fondart Nacional 2025.</p></article>
+      </div>
+    </article>
+
+    <section class="franja" id="barrios">
+      <div class="franja-tit"><h2>Barrios</h2><a href={url('archivo')}>Todo el archivo →</a></div>
+      <div class="barrios">
+        {lugares.map((t) => (
+          <a class="barrio" href={url(`archivo/${t.slug}`)}>
+            <img class="foto" src={portada(t)} alt="" loading="lazy" />
+            <h3>{t.nombre}</h3><span>{t.lugar} · {t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="franja" id="obras">
+      <div class="franja-tit"><h2>Obras</h2><a href={url('proyectos')}>Todas las obras →</a></div>
+      <div class="tres">
+        <a href={url('proyectos/exhibicion-2025')}><img class="foto" src={url('fotos/exhibicion-2025.jpg')} alt="Exhibición en el Museo Palacio Cousiño" style="aspect-ratio:4/3" /><p class="etiqueta"><b>Exhibición</b> · 2025</p><h3>Quiénes Somos y ReSources</h3><p>Una muestra participativa en el Museo Palacio Cousiño.</p></a>
+        <a href={url('proyectos/documentales')}><img class="foto" src={url('fotos/seleccion-descarte.jpg')} alt="Selección Descarte" style="aspect-ratio:4/3" /><p class="etiqueta"><b>Ensayo audiovisual</b> · 2026</p><h3>Selección Descarte</h3><p>35 minutos en Las Ventanas, Puchuncaví. Con tráiler.</p></a>
+        <a href={url('proyectos/documentales')}><p class="cifra-grande">180</p><p class="etiqueta"><b>minutos</b></p><h3>Quiénes Somos: Santiago</h3><p>Diez años de testimonios y las transformaciones de una ciudad. Con tráiler.</p></a>
+      </div>
+    </section>
+
+    <section class="franja" id="colaboraciones">
+      <div class="franja-tit"><h2>Colaboraciones</h2><a href={url('proyectos/colaboraciones')}>Ver todas →</a></div>
+      <div class="tres">
+        <div><p class="etiqueta"><b>Con Panorama Deportivo</b> · 2019–2024</p><h3>Todo por la meta</h3><p>Deportistas amateurs y profesionales cuentan lo que sienten al cruzar la meta.</p></div>
+        <div><p class="etiqueta"><b>Con World Vision Chile</b> · 2021</p><h3>Si yo fuera presidente</h3><p>Niñas y niños de Santiago dicen cuáles serían sus primeras medidas.</p></div>
+        <a href={url('archivo/te-falta-calle')}><img class="foto" src={url('fotos/colab-te-falta-calle.jpg')} alt="Te Falta Calle" style="aspect-ratio:16/9" /><p class="etiqueta"><b>Con Te Falta Calle</b> · 2024</p><h3>Parque O’Higgins y Barrio República</h3><p>Un recorrido por calles, barrios e identidad.</p></a>
+      </div>
+    </section>
+
+    <section class="franja" id="series">
+      <div class="franja-tit"><h2>Series</h2></div>
+      <div class="barrios">
+        {series.map((t) => (
+          <a class="barrio" href={url(`archivo/${t.slug}`)}>
+            <img class="foto" src={portada(t)} alt="" loading="lazy" />
+            <h3>{t.nombre}</h3><span>{t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="banda-apoyo" id="apoyar">
+      <div><h2>Con 70.000 pesos grabamos una tarde: unos 20 testimonios</h2><p>Diez años autofinanciados. Tu aporte permite volver a la calle.</p></div>
+      <div><a class="boton" href={url('apoyar')}>Apoyar una jornada</a></div>
+    </section>
+  </div>
+</Base>

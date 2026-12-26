@@ -6,6 +6,9 @@ export const sitio = {
   // Link de pago (Mercado Pago u otro). Mientras esté vacío, la página Apoyar
   // invita a escribir por correo.
   linkDonacion: '',
+  // Dirección del Apps Script que recibe las respuestas de Pantallas (ver
+  // apps-script/LEEME.md). Mientras esté vacía, Pantallas se muestra como "muy pronto".
+  pantallas: '',
   cifras: [
     { valor: '10', texto: 'años escuchando a Santiago (2016–2026)' },
     { valor: '800+', texto: 'testimonios audiovisuales en el archivo' },
@@ -22,8 +25,9 @@ export const sitio = {
 };
 
 export const menu = [
-  { href: 'archivo', texto: 'Archivo' },
-  { href: 'proyectos', texto: 'Proyectos' },
+  { href: 'archivo', texto: 'Barrios' },
+  { href: 'proyectos', texto: 'Obras' },
+  { href: 'proyectos/colaboraciones', texto: 'Colaboraciones' },
   { href: 'programas', texto: 'Programas' },
   { href: 'somos', texto: 'Somos' },
   { href: 'prensa', texto: 'Prensa' },
