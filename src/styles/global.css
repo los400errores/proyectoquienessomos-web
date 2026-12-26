@@ -6,7 +6,7 @@
   --linea: #ddd5d5;
   --acento: #0c0b0b;
   --tarjeta: #fcf9f9;
-  /* Tipografía de marca: Museo (500, 700, 900). Mientras no estén los archivos
+  /* Tipografía de marca: Museo (500 y 700). Mientras no estén los archivos
      con licencia web en public/fuentes/, el sitio usa Kreon, alojada en el repositorio. */
   --fuente: 'Museo', 'Kreon', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --serif: var(--fuente);
@@ -45,7 +45,7 @@ main { min-height: 60vh; }
 .oscura { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background: var(--tarjeta); }
 
 .portada { padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: clamp(4rem, 10vw, 7rem); }
-.portada h1 em { font-style: normal; font-weight: 900; }
+.portada h1 em { font-style: normal; font-weight: 700; }
 
 .botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .boton { display: inline-block; padding: .8rem 1.4rem; border: 1px solid currentColor; border-radius: 2rem; text-decoration: none; font-weight: 500; }
@@ -54,7 +54,7 @@ main { min-height: 60vh; }
 .boton.lleno:hover { background: transparent; color: var(--tinta); }
 
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; list-style: none; padding: 0; margin: 0; }
-.cifras strong { display: block; font-family: var(--serif); font-weight: 900; font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1; margin-bottom: .4rem; }
+.cifras strong { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1; margin-bottom: .4rem; }
 .cifras span { color: var(--suave); }
 
 .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
@@ -75,7 +75,7 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 
 .niveles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 2rem 0 0; }
 .niveles li { border: 1px solid var(--linea); padding: 1.5rem; display: flex; flex-direction: column; gap: .4rem; background: var(--tarjeta); }
-.niveles .monto { font-family: var(--serif); font-weight: 900; font-size: 2.2rem; line-height: 1; }
+.niveles .monto { font-family: var(--serif); font-weight: 700; font-size: 2.2rem; line-height: 1; }
 .niveles .monto small { font-family: var(--sans); font-size: .9rem; color: var(--suave); }
 .niveles p { color: var(--suave); margin: 0; font-size: .95rem; }
 
@@ -106,7 +106,7 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .pieza:hover img { transform: scale(1.03); }
 .pieza .pendiente { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: var(--suave); border: 1px dashed #c9bebe; }
 .pieza-texto { background: var(--tarjeta); border: 1px solid var(--linea); display: flex; align-items: flex-start; }
-.pieza-texto .rotulo { position: relative; padding: .9rem 1rem; font-weight: 900; font-size: clamp(1.15rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
+.pieza-texto .rotulo { position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em; }
 .pieza-texto.con-foto .rotulo { position: absolute; top: 0; left: 0; right: 0; background: var(--papel); }
 .pieza-texto:hover .rotulo { text-decoration: underline; color: var(--tinta); }
 @media (max-width: 760px) {
