@@ -13,7 +13,7 @@ Sitio de [proyectoquienessomos.com](https://www.proyectoquienessomos.com), hecho
 | Textos de cada página | `src/pages/` |
 | Colores y tipografía | `src/styles/global.css` (fondo #f9f4f4, letra #0c0b0b) |
 | Logos de Kotomonk | `public/marca/` |
-| Fuente Museo (500, 700, 900, con licencia web) | `public/fuentes/museo-500.woff2`, etc. |
+| Fuente Museo (500, 700, 900, con licencia web) | `public/fuentes/museo-500.woff2`, etc. Mientras no estén se usa Kreon (OFL), en `public/fuentes/kreon.woff2` |
 
 ## Trabajar en local
 

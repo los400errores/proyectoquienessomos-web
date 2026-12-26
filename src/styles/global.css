@@ -7,8 +7,8 @@
   --acento: #0c0b0b;
   --tarjeta: #fcf9f9;
   /* Tipografía de marca: Museo (500, 700, 900). Mientras no estén los archivos
-     con licencia web en public/fuentes/, el navegador usa la alternativa. */
-  --fuente: 'Museo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+     con licencia web en public/fuentes/, el sitio usa Kreon, alojada en el repositorio. */
+  --fuente: 'Museo', 'Kreon', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --serif: var(--fuente);
   --sans: var(--fuente);
   --ancho: 72rem;

@@ -5,7 +5,8 @@ const { titulo, descripcion = 'Quiénes Somos es un archivo contemporáneo de id
 const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | ${sitio.lema}`;
 const actual = Astro.url.pathname;
 // Museo con licencia web: subir museo-500/700/900.woff2 a public/fuentes/.
-const fuentes = [500, 700, 900].map((p) => `@font-face{font-family:'Museo';src:url('${url(`fuentes/museo-${p}.woff2`)}') format('woff2');font-weight:${p};font-display:swap}`).join('');
+// Mientras no estén, se usa Kreon (libre, OFL), la alternativa más parecida.
+const fuentes = [500, 700, 900].map((p) => `@font-face{font-family:'Museo';src:url('${url(`fuentes/museo-${p}.woff2`)}') format('woff2');font-weight:${p};font-display:swap}`).join('') + `@font-face{font-family:'Kreon';src:url('${url('fuentes/kreon.woff2')}') format('woff2');font-weight:300 700;font-display:swap}`;
 ---
 <!doctype html>
 <html lang="es">
