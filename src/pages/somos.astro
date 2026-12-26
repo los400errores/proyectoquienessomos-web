@@ -10,7 +10,7 @@ import { sitio, url } from '../data/sitio.js';
     <h1>QS un archivo contemporáneo de identidad</h1>
   </section>
 
-  <section class="seccion dos" id="mision">
+  <section class="seccion dos" id="identidad">
     <div>
       <blockquote class="definicion">
         <p><strong>Identidad</strong></p>
@@ -20,19 +20,34 @@ import { sitio, url } from '../data/sitio.js';
       </blockquote>
     </div>
     <div>
-      <p><strong>Quiénes Somos</strong> es una plataforma cultural que registra y visibiliza testimonios de personas que responden a la pregunta “¿quién eres?”. Busca observar cómo nos reconocemos y autopercibimos y, entonces, definimos a nosotros mismos.</p>
+      <p><strong>Quiénes Somos</strong> es una plataforma cultural que registra y visibiliza testimonios de personas que responden a la pregunta “¿quién eres?”. Busca observar cómo nos reconocemos y autopercibimos y, entonces, nos definimos a nosotros mismos.</p>
       <p>QS pretende explorar las identidades personales que, muchas veces, se vuelven colectivas, y así conectar personas, sentires, realidades, experiencias e historias en busca de una sociedad más empática y consciente.</p>
       <p>Lo hacemos a través de proyectos audiovisuales, expositivos y editoriales. Siempre desde una mirada autoral y en base a registros sin intervenciones.</p>
     </div>
   </section>
+
+  <div class="oscura no-wix">
+    <section class="seccion dos" id="mision">
+      <div>
+        <h2>Misión</h2>
+        <p>Investigar, documentar, preservar y difundir las identidades, memorias, territorios y experiencias humanas que conforman nuestra sociedad. A través de proyectos audiovisuales, documentales, editoriales y expositivos, buscamos generar espacios de escucha, encuentro y participación ciudadana, reconociendo el valor de cada historia como parte del patrimonio cultural contemporáneo.</p>
+        <p>Creemos que escuchar a las personas, visibilizar sus experiencias y acercarnos a sus realidades es una forma de comprendernos mejor como sociedad. Queremos contribuir a humanizar la sociedad a través de la cultura, la documentación y el reconocimiento de nuestra diversidad.</p>
+      </div>
+      <div id="vision">
+        <h2>Visión</h2>
+        <p>Aspiramos a construir un gran archivo cultural contemporáneo: una biblioteca abierta, viva y en permanente crecimiento de experiencias humanas que permita observar, comprender y representar la sociedad en la que vivimos.</p>
+        <p>Imaginamos un espacio donde la memoria no sea únicamente un registro del pasado, sino una herramienta para comprender el presente, reconocer nuestras diferencias, identificar aquello que nos une e imaginar colectivamente el futuro. Queremos contribuir a una sociedad más consciente, participativa y humana, donde todas las personas tengan un espacio para contar su historia y ser escuchadas.</p>
+      </div>
+    </section>
+  </div>
 
   <section class="seccion dos" id="historia">
     <div>
       <h2>Historia (2016 - 2026)</h2>
       <p><strong>Quiénes Somos</strong> nació en 2016 en medio de la búsqueda de un personaje para un documental. Con cámara y micrófono en mano, salimos a recorrer las calles de Santiago con una pregunta, en apariencia, simple: ¿quién eres?</p>
       <p>Pronto entendimos que no había una sola historia ni un protagonista: la ciudad estaba llena de relatos. Así, dejamos de buscar a alguien y comenzamos a escuchar a todos bajo el nombre de Proyecto Quiénes Somos.</p>
-      <p>Nos convertimos en una plataforma que habitaba el mundo digital y, conforme salíamos a la calle a registrar testimonios, el archivo se robustecía. Relato a relato este gran documental coral se convirtió en un documento valioso que muestra, entre otras tantas cosas, desde qué lugar nos identificamos como individuos en el mundo. ¿Qué nos define? ¿Cómo nos reconocemos a nosotros mismos? A veces nuestro género; nuestro rol en la familia o en la sociedad; nuestro trabajo, oficio o profesión; nuestra historia; nuestras experiencias de vida, o nuestro lugar de nacimiento. A veces una combinación de algunas estas, a veces todas o ninguna.</p>
-      <p>En sus primeros 10 años, Quiénes Somos ha reunido más de 800 testimonios en distintos rincones del país. A esas cientos de horas que ya fueron filmadas y las que vendrán, que son el núcleo de este laboratorio, hoy lo llamamos <a href={url('archivo')}>Archivo Quiénes Somos</a>. Uno que no solo se compone de grabaciones audiovisuales, sino también de retratos fotográficos, textos y exposiciones.</p>
+      <p>Nos convertimos en una plataforma que habitaba el mundo digital y, conforme salíamos a la calle a registrar testimonios, el archivo se robustecía. Relato a relato este gran documental coral se convirtió en un documento valioso que muestra, entre otras tantas cosas, desde qué lugar nos identificamos como individuos en el mundo. ¿Qué nos define? ¿Cómo nos reconocemos a nosotros mismos? A veces nuestro género; nuestro rol en la familia o en la sociedad; nuestro trabajo, oficio o profesión; nuestra historia; nuestras experiencias de vida, o nuestro lugar de nacimiento. A veces una combinación de algunas de estas, a veces todas o ninguna.</p>
+      <p>En sus primeros 10 años, Quiénes Somos ha reunido más de 800 testimonios en distintos rincones del país. A esos cientos de horas que ya fueron filmadas y las que vendrán, que son el núcleo de este laboratorio, hoy los llamamos <a href={url('archivo')}>Archivo Quiénes Somos</a>. Uno que no solo se compone de grabaciones audiovisuales, sino también de retratos fotográficos, textos y exposiciones.</p>
     </div>
     <Foto archivo="historia.jpg" alt="Rodaje en las calles de Santiago" proporcion="4 / 5" />
   </section>
@@ -49,7 +64,16 @@ import { sitio, url } from '../data/sitio.js';
 
   <section class="seccion" id="donaciones">
     <h2>Donaciones</h2>
-    <p>Tu contribución nos permite seguir registrando identidades, consolidar programas y proyecto Quiénes Somos.</p>
+    <p>Tu contribución nos permite seguir registrando identidades, consolidar los programas y el proyecto Quiénes Somos.</p>
     <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
+  </section>
+  <section class="seccion no-wix">
+    <h2>Equipo y créditos</h2>
+    <dl class="ficha">
+      <dt>Dirección</dt><dd>Samuel Astorga</dd>
+      <dt>Exhibición 2025</dt><dd>Luis Alfonso Monje y Samuel Astorga, junto a ReSources</dd>
+      <dt>Identidad visual</dt><dd>Kotomonk</dd>
+      <dt>Aliados</dt><dd>Museo Palacio Cousiño · Fondart Nacional 2025</dd>
+    </dl>
   </section>
 </Base>

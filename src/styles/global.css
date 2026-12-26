@@ -230,3 +230,7 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 .ficha-wix { list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--suave); font-size: .95rem; }
 .ficha-wix li { margin: 0 0 .2rem; }
 .curatorial { max-width: 42rem; }
+
+/* Marca provisoria: textos que NO venían del sitio Wix, en revisión.
+   Para quitar la marca cuando estén aprobados, borra esta regla. */
+.no-wix { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
