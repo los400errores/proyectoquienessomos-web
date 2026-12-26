@@ -1,0 +1,27 @@
+---
+// Redirecciones desde las direcciones del sitio en Wix.
+import { url } from '../data/sitio.js';
+import { territorios } from '../data/archivo.js';
+export function getStaticPaths() {
+  const mapa = {
+    'una-exhibicion-de-quienes-somos-y-resources': 'proyectos/exhibicion-2025',
+    'documental': 'proyectos/documentales',
+    'proyecto-5': 'proyectos/documentales',
+    'quienes-somos-santiago': 'proyectos/documentales',
+    'selección-descarte': 'proyectos/documentales',
+    'colaboracion': 'proyectos/colaboraciones',
+    'si-yo-fuera-presidente': 'proyectos/colaboraciones',
+    'todo-por-la-meta': 'proyectos/colaboraciones',
+    'copia-de-films': 'programas',
+    'exposiciones-de-identidad': 'programas',
+    'archivo-qs': 'archivo',
+    'proyecto-7': 'archivo',
+    'tren-del-recuerdo': 'archivo',
+    'donaciones': 'apoyar',
+  };
+  for (const t of territorios) mapa[t.rutaWix] = `archivo/${t.slug}`;
+  return Object.entries(mapa).map(([viejo, nuevo]) => ({ params: { viejo }, props: { nuevo } }));
+}
+const destino = url(Astro.props.nuevo);
+---
+<!doctype html><html lang="es"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${destino}`} /><link rel="canonical" href={destino} /><meta name="robots" content="noindex" /><title>Redirigiendo…</title></head><body><a href={destino}>Continuar</a></body></html>

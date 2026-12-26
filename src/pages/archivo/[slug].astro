@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import { url } from '../../data/sitio.js';
+import { territorios } from '../../data/archivo.js';
+export function getStaticPaths() {
+  return territorios.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const i = territorios.indexOf(t);
+const anterior = territorios[i - 1];
+const siguiente = territorios[i + 1];
+---
+<Base titulo={`${t.nombre} · Archivo`} descripcion={`${t.videos.length} testimonios de Quiénes Somos en ${t.nombre}, ${t.lugar}.`}>
+  <section class="seccion">
+    <p class="antetitulo"><a href={url('archivo')}>Archivo</a> · {t.lugar}</p>
+    <h1>{t.nombre}</h1>
+    <p class="bajada">{t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'} respondiendo ¿quién eres?</p>
+  </section>
+  <section class="seccion">
+    <div class="videos">
+      {t.videos.map((id, n) => <Video id={id} titulo={`${t.nombre}, testimonio ${n + 1}`} />)}
+    </div>
+  </section>
+  <section class="seccion navegacion-archivo">
+    {anterior ? <a href={url(`archivo/${anterior.slug}`)}>← {anterior.nombre}</a> : <span></span>}
+    <a href={url('archivo')}>Todo el archivo</a>
+    {siguiente ? <a href={url(`archivo/${siguiente.slug}`)}>{siguiente.nombre} →</a> : <span></span>}
+  </section>
+</Base>

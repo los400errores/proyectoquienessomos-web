@@ -7,15 +7,17 @@ const hay = (a) => a && fs.existsSync(`public/fotos/${a}`);
 <section class="mosaico" aria-label="Retratos del archivo">
   {mosaico.map((m) => {
     const estilo = `grid-column: span ${m.ancho ?? 1}; grid-row: span ${m.alto ?? 1};`;
-    const foto = hay(m.archivo)
-      ? <img src={url(`fotos/${m.archivo}`)} alt={m.texto ? '' : m.alt} loading="lazy" />
-      : !m.texto && <span class="pendiente">fotos/{m.archivo}</span>;
-    return m.texto ? (
+    if (m.texto) return (
       <a class:list={['pieza', 'pieza-texto', { 'con-foto': hay(m.archivo) }]} href={url(m.enlace)} style={estilo}>
-        {foto}<span class="rotulo">{m.texto}</span>
+        {hay(m.archivo) && <img src={url(`fotos/${m.archivo}`)} alt="" loading="lazy" />}
+        <span class="rotulo">{m.texto}</span>
       </a>
-    ) : (
-      <div class="pieza" style={estilo}>{foto}</div>
     );
+    const foto = hay(m.archivo)
+      ? <img src={url(`fotos/${m.archivo}`)} alt={m.alt} loading="lazy" />
+      : <span class="pendiente">fotos/{m.archivo}</span>;
+    return m.enlace
+      ? <a class="pieza" href={url(m.enlace)} style={estilo} title={m.alt}>{foto}<span class="pie-pieza">{m.alt}</span></a>
+      : <div class="pieza" style={estilo}>{foto}</div>;
   })}
 </section>

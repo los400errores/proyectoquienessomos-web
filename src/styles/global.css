@@ -110,7 +110,7 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .pieza:hover img { transform: scale(1.03); }
 .pieza .pendiente { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: var(--suave); border: 1px dashed #c9bebe; }
 .pieza-texto { background: var(--tarjeta); border: 1px solid var(--linea); display: flex; align-items: flex-start; }
-.pieza-texto .rotulo { font-family: var(--titulos); position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(1.05rem, 1.75vw, 1.7rem); line-height: 1.05; overflow-wrap: anywhere; hyphens: auto; letter-spacing: -.01em; }
+.pieza-texto .rotulo { font-family: var(--titulos); position: relative; padding: .9rem 1rem; font-weight: 700; font-size: clamp(.95rem, 1.6vw, 1.55rem); line-height: 1.08; letter-spacing: -.01em; }
 .pieza-texto.con-foto .rotulo { position: absolute; top: 0; left: 0; right: 0; background: var(--papel); }
 .pieza-texto:hover .rotulo { text-decoration: underline; color: var(--tinta); }
 @media (max-width: 760px) {
@@ -122,3 +122,16 @@ a.tarjeta:hover h3 { text-decoration: underline; }
   .mosaico > :nth-child(n+9):not(.pieza-texto) { display: none; }
   .mosaico > .pieza-texto { grid-column: span 2 !important; grid-row: span 1 !important; }
 }
+
+/* Archivo */
+.territorios { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.video-facade, .video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
+.video-facade { position: relative; padding: 0; cursor: pointer; overflow: hidden; }
+.video-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: opacity .2s, transform .4s; }
+.video-facade:hover img { opacity: 1; transform: scale(1.03); }
+.video-facade .play { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem; border-radius: 50%; background: rgba(249,244,244,.92); }
+.video-facade .play::after { content: ''; position: absolute; left: 1.45rem; top: 1.1rem; border-style: solid; border-width: .7rem 0 .7rem 1.15rem; border-color: transparent transparent transparent var(--tinta); }
+.navegacion-archivo { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pieza .pie-pieza { position: absolute; left: .5rem; bottom: .5rem; background: var(--papel); padding: .15rem .5rem; font-size: .8rem; opacity: 0; transition: opacity .2s; }
+.pieza:hover .pie-pieza, .pieza:focus-visible .pie-pieza { opacity: 1; }
