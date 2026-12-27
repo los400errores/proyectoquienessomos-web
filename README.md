@@ -12,7 +12,7 @@ Sitio de [proyectoquienessomos.com](https://www.proyectoquienessomos.com), hecho
 | Fotos | `public/fotos/` (los nombres esperados aparecen en los recuadros grises del sitio) |
 | Textos de cada página | `src/pages/` |
 | Colores y tipografía | `src/styles/global.css` (fondo #f9f4f4, letra #0c0b0b) |
-| Logos de Kotomonk | `public/marca/` |
+| Logos | `public/marca/` |
 | Fuente Museo (500 y 700, con licencia web) | Secretos de GitHub, no el repositorio (ver abajo). Si faltan se usa Kreon (OFL) |
 
 ## Trabajar en local
