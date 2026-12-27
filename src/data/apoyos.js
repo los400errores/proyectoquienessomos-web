@@ -1,9 +1,16 @@
 // Niveles de apoyo definidos por Samuel (27 dic 2026): una jornada completa de rodaje
 // con camarógrafo y sonidista cuesta 300.000 CLP y permite registrar ~30 testimonios.
+// Grabación
 export const niveles = [
   { monto: '10.000', titulo: 'Un testimonio', texto: 'El registro de una persona respondiendo ¿quién eres? frente a la cámara.' },
   { monto: '150.000', titulo: 'Media jornada', texto: 'Un camarógrafo y un sonidista, 75.000 pesos cada uno: unos 15 testimonios.' },
   { monto: '300.000', titulo: 'Una jornada completa', texto: 'Un camarógrafo y un sonidista durante una jornada: unos 30 testimonios.' },
+];
+
+// Montaje (edición), definido por Samuel el 27 dic 2026: 5.000 CLP por testimonio.
+export const montaje = [
+  { monto: '75.000', titulo: 'Montaje de 15 testimonios', texto: 'La edición de 15 testimonios ya grabados.' },
+  { monto: '150.000', titulo: 'Montaje de 30 testimonios', texto: 'La edición de 30 testimonios ya grabados, una jornada completa.' },
 ];
 
 // Lo reunido hasta ahora. Actualizar a mano cuando lleguen aportes.

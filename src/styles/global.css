@@ -245,3 +245,4 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 .resp { aspect-ratio: 9 / 14; background: #1b1919; border: 1px dashed #3a3636; display: grid; place-content: center; text-align: center; color: #8d8585; font-size: .9rem; padding: 10px; }
 .nota-resp { color: #8d8585; font-size: .9rem; margin-top: .75rem; }
 .nota-tarifa { font-size: .9rem; color: var(--suave); margin-top: 1rem; max-width: 42rem; }
+.sub-niveles { margin-top: 2.5rem; }

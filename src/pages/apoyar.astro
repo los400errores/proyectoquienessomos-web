@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { sitio } from '../data/sitio.js';
-import { niveles, meta } from '../data/apoyos.js';
+import { niveles, montaje, meta } from '../data/apoyos.js';
 const pct = Math.min(100, Math.round((meta.reunido / meta.objetivo) * 100));
 const clp = (n) => n.toLocaleString('es-CL');
 // Textos tomados tal cual del sitio Wix (páginas /donaciones y /somos#donaciones).
@@ -20,6 +20,7 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
   </section>
   <section class="seccion no-wix">
     <h2>Qué financia tu aporte</h2>
+    <h3>Grabación</h3>
     <p>Una jornada completa de rodaje, con un camarógrafo y un sonidista, cuesta 300.000 pesos y nos permite registrar unos 30 testimonios.</p>
     <ul class="niveles">
       {niveles.map((n) => (
@@ -31,6 +32,17 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
       ))}
     </ul>
     <p class="nota-tarifa">El valor de la jornada completa toma como referencia el <a href="https://sinteci.cl/tarifario/" rel="noopener">tarifario 2026 de Sinteci</a> (en consulta), que fija $2.800.000 líquidos al mes para cámara y para sonido en documental nacional. El valor por jornada es un cálculo nuestro, no una tarifa de Sinteci.</p>
+    <h3 class="sub-niveles">Montaje</h3>
+    <p>Después de grabar, cada testimonio se edita antes de publicarse.</p>
+    <ul class="niveles">
+      {montaje.map((n) => (
+        <li>
+          <span class="monto">${n.monto} <small>CLP</small></span>
+          <strong>{n.titulo}</strong>
+          <p>{n.texto}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <div class="oscura no-wix">
