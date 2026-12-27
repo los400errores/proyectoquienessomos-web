@@ -1,11 +1,10 @@
-// Niveles de apoyo. Cálculo base: una tarde de rodaje cuesta ~70.000 CLP
-// y permite registrar ~20 testimonios (≈3.500 CLP por testimonio).
+// Niveles de apoyo definidos por Samuel (27 dic 2026): una jornada completa de rodaje
+// con camarógrafo y sonidista cuesta 300.000 CLP y permite registrar ~30 testimonios.
 export const niveles = [
-  { monto: '5.000', titulo: 'Un testimonio', texto: 'Cubre el registro y la edición básica de una historia.' },
-  { monto: '10.000', titulo: 'Tres testimonios', texto: 'Tres personas más respondiendo ¿quién eres? frente a la cámara.' },
-  { monto: '35.000', titulo: 'Media jornada', texto: 'Una mañana de rodaje en un barrio de Santiago: cerca de 10 testimonios.' },
-  { monto: '70.000', titulo: 'Una tarde de rodaje', texto: 'Una jornada completa en terreno: alrededor de 20 testimonios nuevos.' },
+  { monto: '10.000', titulo: 'Un testimonio', texto: 'El registro de una persona respondiendo ¿quién eres? frente a la cámara.' },
+  { monto: '150.000', titulo: 'Media jornada', texto: 'Un camarógrafo y un sonidista, 75.000 pesos cada uno: unos 15 testimonios.' },
+  { monto: '300.000', titulo: 'Una jornada completa', texto: 'Un camarógrafo y un sonidista durante una jornada: unos 30 testimonios.' },
 ];
 
 // Lo reunido hasta ahora. Actualizar a mano cuando lleguen aportes.
-export const meta = { reunido: 0, objetivo: 700000, etiqueta: '10 tardes de rodaje en 2027' };
+export const meta = { reunido: 0, objetivo: 3000000, etiqueta: '10 jornadas de rodaje en 2027' };
