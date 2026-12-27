@@ -5,7 +5,7 @@ export const sitio = {
   correo: 'contacto@proyectoquienessomos.com',
   // Link de pago (Mercado Pago u otro). Mientras esté vacío, la página Apoyar
   // invita a escribir por correo.
-  linkDonacion: '',
+  linkDonacion: 'https://link.mercadopago.cl/aporteaquienessomos',
   // Dirección del Apps Script que recibe las respuestas de Pantallas (ver
   // apps-script/LEEME.md). Mientras esté vacía, Pantallas se muestra como "muy pronto".
   pantallas: '',
