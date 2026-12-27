@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { sitio, url } from '../data/sitio.js';
+import Donar from '../components/Donar.astro';
 // Textos tomados tal cual del sitio Wix (página /somos).
 ---
 <Base titulo="Somos" descripcion="Quiénes Somos es una plataforma cultural que registra y visibiliza testimonios de personas que responden a la pregunta “¿quién eres?”.">
@@ -64,6 +65,7 @@ import { sitio, url } from '../data/sitio.js';
     <h2>Donaciones</h2>
     <p>Tu contribución nos permite seguir registrando identidades, consolidar los programas y el proyecto Quiénes Somos.</p>
     <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
+    <div class="botones"><Donar /></div>
   </section>
   <section class="seccion no-wix">
     <h2>Equipo y créditos</h2>

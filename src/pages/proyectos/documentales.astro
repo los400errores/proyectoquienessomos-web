@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Video from '../../components/Video.astro';
+import Donar from '../../components/Donar.astro';
 import { sitio } from '../../data/sitio.js';
 // Textos tomados tal cual del sitio Wix (páginas /documental, /quienes-somos-santiago y /selección-descarte).
 ---
@@ -45,5 +46,10 @@ import { sitio } from '../../data/sitio.js';
       <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a> si te gustaría verlo o tener una función pública.</p>
       <p>Descubre ReSources The Project: <a href="https://www.resourcestheproject.com/" rel="noopener">https://www.resourcestheproject.com/</a></p>
     </div>
+  </section>
+  <section class="seccion">
+    <h2>Donaciones</h2>
+    <p>Tu contribución nos permite seguir registrando identidades, consolidar los programas y el proyecto Quiénes Somos.</p>
+    <div class="botones"><Donar /></div>
   </section>
 </Base>

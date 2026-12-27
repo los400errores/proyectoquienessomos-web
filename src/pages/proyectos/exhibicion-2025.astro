@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Video from '../../components/Video.astro';
+import Donar from '../../components/Donar.astro';
 // Textos tomados tal cual del sitio Wix (página /una-exhibicion-de-quienes-somos-y-resources).
 ---
 <Base titulo="Una exhibición de Quiénes Somos y ReSources (2025)" descripcion="Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.">
@@ -67,5 +68,10 @@ import Video from '../../components/Video.astro';
       <Foto archivo="exhibicion-02.jpg" alt="Registro de la exhibición 2" />
       <Foto archivo="exhibicion-03.jpg" alt="Registro de la exhibición 3" />
     </div>
+  </section>
+  <section class="seccion">
+    <h2>Donaciones</h2>
+    <p>Tu contribución nos permite seguir registrando identidades, consolidar los programas y el proyecto Quiénes Somos.</p>
+    <div class="botones"><Donar /></div>
   </section>
 </Base>

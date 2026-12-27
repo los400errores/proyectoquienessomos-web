@@ -1,0 +1,9 @@
+---
+// Botón Donar. El link de pago se configura en un solo lugar: `linkDonacion` en src/data/sitio.js.
+// Mientras esté vacío, fuera de Apoyar lleva a Apoyar, y en Apoyar lleva a escribir un correo.
+import { sitio, url } from '../data/sitio.js';
+const { enApoyar = false, clase = 'boton lleno' } = Astro.props;
+const href = sitio.linkDonacion || (enApoyar ? `mailto:${sitio.correo}?subject=Quiero donar` : url('apoyar'));
+const texto = sitio.linkDonacion || !enApoyar ? 'Donar' : 'Escríbenos para donar';
+---
+<a class={clase} href={href} rel={sitio.linkDonacion ? 'noopener' : undefined}>{texto}</a>

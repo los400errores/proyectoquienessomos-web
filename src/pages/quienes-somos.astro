@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { url } from '../data/sitio.js';
 import { territorios } from '../data/archivo.js';
 import { encuadre } from '../data/focos.js';
+import Donar from '../components/Donar.astro';
 const lugares = territorios.filter((t) => t.grupo !== 'series');
 const series = territorios.filter((t) => t.grupo === 'series');
 const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`);
@@ -68,7 +69,7 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
 
     <section class="banda-apoyo" id="apoyar">
       <div><h2>Ayúdanos a expandir nuestro trabajo</h2><p>Quiénes Somos no sería posible sin el aporte de las personas. El dinero es la energía que nos permite expandir nuestro trabajo.</p></div>
-      <div><a class="boton" href={url('apoyar')}>Donar</a></div>
+      <div><Donar clase="boton" /></div>
     </section>
   </div>
 </Base>

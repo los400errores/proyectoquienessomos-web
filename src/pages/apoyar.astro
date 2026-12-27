@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { sitio } from '../data/sitio.js';
+import Donar from '../components/Donar.astro';
 import { niveles, montaje, tareas, meta } from '../data/apoyos.js';
 const pct = Math.min(100, Math.round((meta.reunido / meta.objetivo) * 100));
 const clp = (n) => n.toLocaleString('es-CL');
 // Textos tomados tal cual del sitio Wix (páginas /donaciones y /somos#donaciones).
-const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoyar`;
 ---
 <Base titulo="Apoyar" descripcion="Quiénes Somos no sería posible sin el aporte de las personas.">
   <section class="seccion">
@@ -14,7 +14,7 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
     <p class="bajada">Quiénes Somos no sería posible sin el aporte de las personas. El dinero es la energía que nos permite expandir nuestro trabajo.</p>
     <p>Tu contribución nos permite seguir registrando identidades, consolidar los programas y el proyecto Quiénes Somos.</p>
     <div class="botones">
-      <a class="boton lleno" href={enlace} rel="noopener">Donar</a>
+      <Donar enApoyar />
     </div>
     <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
   </section>
@@ -48,6 +48,7 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
     <dl class="ficha">
       {tareas.map((t) => <><dt>{t.titulo}</dt><dd>{t.texto}</dd></>)}
     </dl>
+    <div class="botones"><Donar enApoyar /></div>
   </section>
 
   <div class="oscura no-wix">
@@ -56,6 +57,7 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
       <h2>{meta.etiqueta}</h2>
       <div class="barra" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${pct}%`}></span></div>
       <p>${clp(meta.reunido)} reunidos de ${clp(meta.objetivo)}</p>
+      <div class="botones"><Donar enApoyar /></div>
     </section>
   </div>
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Video from '../../components/Video.astro';
+import Donar from '../../components/Donar.astro';
 import { url } from '../../data/sitio.js';
 import { territorios } from '../../data/archivo.js';
 export function getStaticPaths() {
@@ -35,6 +36,10 @@ const extra = textos[t.slug];
     <div class="videos">
       {t.videos.map((id, n) => <Video id={id} titulo={`${t.nombre}, testimonio ${n + 1}`} />)}
     </div>
+  </section>
+  <section class="seccion apoyo-archivo">
+    <p>Ayúdanos a expandir nuestro trabajo.</p>
+    <div class="botones"><Donar /></div>
   </section>
   <section class="seccion navegacion-archivo">
     {anterior ? <a href={url(`archivo/${anterior.slug}`)}>← {anterior.nombre}</a> : <span></span>}
