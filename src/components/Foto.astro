@@ -3,9 +3,12 @@
 // recuadro con el nombre de archivo esperado para que sea fácil reemplazarla.
 import fs from 'node:fs';
 import { url } from '../data/sitio.js';
+import { encuadre } from '../data/focos.js';
 const { archivo, alt = '', proporcion = '4 / 3' } = Astro.props;
 const existe = fs.existsSync(`public/fotos/${archivo}`);
+const [pa, pb] = String(proporcion).split('/').map(Number);
+const posicion = encuadre(archivo, pa / (pb || 1));
 ---
 {existe
-  ? <img src={url(`fotos/${archivo}`)} alt={alt} loading="lazy" style={`aspect-ratio:${proporcion}`} class="foto" />
+  ? <img src={url(`fotos/${archivo}`)} alt={alt} loading="lazy" style={`aspect-ratio:${proporcion}; object-position:${posicion}`} class="foto" />
   : <div class="foto foto-pendiente" style={`aspect-ratio:${proporcion}`} role="img" aria-label={alt}><span>{alt}<br /><small>fotos/{archivo}</small></span></div>}

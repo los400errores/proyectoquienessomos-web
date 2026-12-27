@@ -137,7 +137,12 @@ body.tema-negro { background: var(--tinta); color: var(--papel); }
 .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; height: 100svh; min-height: 30rem; position: relative; }
 .galeria::-webkit-scrollbar { display: none; }
 .rostro { flex: 0 0 100%; scroll-snap-align: start; position: relative; margin: 0; overflow: hidden; }
-.rostro img { width: 100%; height: 100%; object-fit: cover; }
+.rostro { order: var(--orden-h, 0); }
+.rostro img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-h, 50% 40%); }
+@media (orientation: portrait) {
+  .rostro { order: var(--orden-v, 0); }
+  .rostro img { object-position: var(--pos-v, 50% 40%); }
+}
 .rostro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,11,11,.3), rgba(12,11,11,.45) 50%, rgba(12,11,11,.9)); }
 .rostro figcaption { position: absolute; z-index: 2; left: clamp(1rem, 4vw, 2.5rem); right: clamp(1rem, 4vw, 2.5rem); bottom: 5.5rem; display: flex; justify-content: space-between; align-items: end; gap: .75rem; flex-wrap: wrap; font-size: .95rem; color: #d8d0d0; }
 .rostro figcaption a { color: var(--papel); font-family: var(--titulos); font-weight: 700; text-decoration: none; border-bottom: 1px solid; }

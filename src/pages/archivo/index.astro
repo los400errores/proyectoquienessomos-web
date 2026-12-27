@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { sitio, url } from '../../data/sitio.js';
 import { grupos, territorios } from '../../data/archivo.js';
+import { encuadre } from '../../data/focos.js';
 const total = new Set(territorios.flatMap((t) => t.videos)).size;
 const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`;
 ---
@@ -18,7 +19,7 @@ const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.
       <div class="rejilla territorios">
         {territorios.filter((t) => t.grupo === g.id).map((t) => (
           <a class="tarjeta" href={url(`archivo/${t.slug}`)}>
-            <img class="foto" src={portada(t)} alt="" loading="lazy" style="aspect-ratio: 4 / 3" />
+            <img class="foto" src={portada(t)} alt="" loading="lazy" style={`aspect-ratio: 4 / 3; object-position: ${encuadre(t.portada, 4 / 3)}`} />
             <span class="meta">{t.lugar} · {t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'}</span>
             <h3>{t.nombre}</h3>
           </a>
