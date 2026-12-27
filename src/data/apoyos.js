@@ -18,7 +18,8 @@ export const tareas = [
   { titulo: 'Preparación', texto: 'Elegir el lugar, coordinar y llegar a las personas.' },
   { titulo: 'Publicación', texto: 'Subir los videos, escribir los textos y responder mensajes en Instagram, TikTok y YouTube.' },
   { titulo: 'Archivo', texto: 'Ordenar, respaldar y mantener la página web.' },
-  { titulo: 'Vínculos', texto: 'Conversar con instituciones y contar en qué se usa cada aporte.' },
+  { titulo: 'Gestión', texto: 'Conversar con instituciones y contar en qué se usa cada aporte.' },
+  { titulo: 'Prensa', texto: 'Hablar con medios y difundir el proyecto.' },
 ];
 
 // Lo reunido hasta ahora. Actualizar a mano cuando lleguen aportes.
