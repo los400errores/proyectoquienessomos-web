@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { sitio } from '../data/sitio.js';
-import { niveles, montaje, meta } from '../data/apoyos.js';
+import { niveles, montaje, tareas, meta } from '../data/apoyos.js';
 const pct = Math.min(100, Math.round((meta.reunido / meta.objetivo) * 100));
 const clp = (n) => n.toLocaleString('es-CL');
 // Textos tomados tal cual del sitio Wix (páginas /donaciones y /somos#donaciones).
@@ -21,7 +21,7 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
   <section class="seccion no-wix">
     <h2>Qué financia tu aporte</h2>
     <h3>Grabación</h3>
-    <p>Una jornada completa de rodaje, con un camarógrafo y un sonidista, cuesta 300.000 pesos y nos permite registrar unos 30 testimonios.</p>
+    <p>Una jornada completa de rodaje, con un camarógrafo y un sonidista, cuesta 300.000 pesos, con el arriendo de equipos incluido, y nos permite registrar unos 30 testimonios.</p>
     <ul class="niveles">
       {niveles.map((n) => (
         <li>
@@ -43,6 +43,11 @@ const enlace = sitio.linkDonacion || `mailto:${sitio.correo}?subject=Quiero apoy
         </li>
       ))}
     </ul>
+    <h3 class="sub-niveles">Todo lo que hay detrás de un testimonio</h3>
+    <p>Grabar y editar es la parte visible. Quiénes Somos también se sostiene en estas tareas:</p>
+    <dl class="ficha">
+      {tareas.map((t) => <><dt>{t.titulo}</dt><dd>{t.texto}</dd></>)}
+    </dl>
   </section>
 
   <div class="oscura no-wix">
