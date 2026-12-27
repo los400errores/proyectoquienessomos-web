@@ -3,21 +3,27 @@ import Base from '../layouts/Base.astro';
 import Pantallas from '../components/Pantallas.astro';
 import { sitio, url } from '../data/sitio.js';
 import { territorios } from '../data/archivo.js';
-import { focos, encuadre } from '../data/focos.js';
-const rostros = territorios.filter((t) => t.portada);
-// En computador van primero las fotos horizontales; en celular, las verticales.
-const horizontal = (t) => { const f = focos[t.portada]; return !f || f.w > f.h; };
-// Primera foto en computador: la misma horizontal que usaba la portada del Wix.
-const primeraH = 'archivo/temuco.jpg';
-const ordenH = (t) => (t.portada === primeraH ? -1 : horizontal(t) ? 0 : 1);
+import { encuadre } from '../data/focos.js';
+// Orden de la galería, alternando mujeres y hombres, planos enteros y primeros planos.
+// La primera foto cambia: en computador una horizontal (Temuco), en celular una vertical (La Moneda).
+// Lo que no esté en la lista no aparece en la portada.
+const orden = ['barrio-franklin', 'independencia', 'parque-bustamante', 'cerro-chuno-arica', 'santiago-centro',
+  'providencia', 'nunoa', 'lota', 'barrio-universitario', 'cerro-navia', 'estacion-central', 'lo-barnechea',
+  'san-vicente', 'asuncion-paraguay', 'la-florida-macul', 'san-felipe', 'penalolen', 'cerro-el-pintor', 'artistas'];
+const primeraH = 'temuco', primeraV = 'la-moneda-paseo-ahumada';
+const lista = [primeraH, primeraV, ...orden];
+const rostros = lista.map((slug) => territorios.find((t) => t.slug === slug)).filter((t) => t && t.portada);
+// Posición en computador: Temuco 0, Franklin 1, La Moneda 2... En celular se intercambian Temuco y La Moneda.
+const posH = (t) => (t.slug === primeraH ? 0 : t.slug === primeraV ? 2 : orden.indexOf(t.slug) + (orden.indexOf(t.slug) === 0 ? 1 : 2));
+const posV = (t) => (t.slug === primeraV ? 0 : t.slug === primeraH ? 2 : posH(t));
 const activa = Boolean(sitio.pantallas);
 ---
 <Base tema="negro" descripcion="¿Quién eres? Desde 2016 Quiénes Somos hace esa pregunta en las calles de Santiago y de Chile. Un archivo de más de 800 testimonios.">
   <div class="escena">
     <div class="galeria" id="galeria" tabindex="0" aria-label="Retratos del archivo">
       {rostros.map((t, i) => (
-        <figure class="rostro" style={`--orden-h:${ordenH(t)};--orden-v:${horizontal(t) ? 1 : 0};--pos-h:${encuadre(t.portada, 16 / 9, 50, 32)};--pos-v:${encuadre(t.portada, 9 / 19.5, 50, 32)}`}>
-          <img src={url(`fotos/${t.portada}`)} alt={`Retrato en ${t.nombre}`} loading={i < 2 || t.portada === primeraH ? 'eager' : 'lazy'} />
+        <figure class="rostro" style={`--orden-h:${posH(t)};--orden-v:${posV(t)};--pos-h:${encuadre(t.portada, 16 / 9, 50, 32)};--pos-v:${encuadre(t.portada, 9 / 19.5, 50, 32)}`}>
+          <img src={url(`fotos/${t.portada}`)} alt={`Retrato en ${t.nombre}`} loading={i < 3 ? 'eager' : 'lazy'} />
           <figcaption><span>{t.nombre} · {t.lugar}</span><a href={url(`archivo/${t.slug}`)}>Ver {t.videos.length} testimonios →</a></figcaption>
         </figure>
       ))}
@@ -40,6 +46,10 @@ const activa = Boolean(sitio.pantallas);
     <p class="bajada no-wix">{activa
       ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'
       : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'}</p>
+    <div class="rejilla-resp" aria-hidden="true">
+      {Array.from({ length: 6 }, () => <div class="resp">Respuesta en video</div>)}
+    </div>
+    <p class="nota-resp no-wix">{activa ? 'Las respuestas aparecen aquí después de ser revisadas.' : 'Aquí aparecerán las respuestas, después de ser revisadas. Todavía no recibimos respuestas.'}</p>
     <div class="botones">
       <a class="boton lleno" href={url('archivo')}>Recorrer el archivo</a>
       <a class="boton" href={url('quienes-somos')}>Leer Quiénes somos</a>
