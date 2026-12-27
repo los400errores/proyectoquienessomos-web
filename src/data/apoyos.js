@@ -14,4 +14,5 @@ export const montaje = [
 ];
 
 // Lo reunido hasta ahora. Actualizar a mano cuando lleguen aportes.
-export const meta = { reunido: 0, objetivo: 3000000, etiqueta: '10 jornadas de rodaje en 2027' };
+// Meta confirmada por Samuel: 10 jornadas grabadas y editadas (300 testimonios).
+export const meta = { reunido: 0, objetivo: 4500000, etiqueta: '10 jornadas de rodaje y montaje en 2027: 300 testimonios' };
