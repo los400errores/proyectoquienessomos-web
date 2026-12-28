@@ -427,3 +427,14 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
 .visor-textos .cerrar { top: .5rem; right: .5rem; }
 .visor-textos .ant { left: .5rem; top: 50%; transform: translateY(-50%); }
 .visor-textos .sig { right: .5rem; top: 50%; transform: translateY(-50%); }
+/* Entrevistas de YouTube en Pantallas: miniatura y reproductor 16:9 recortados al centro del 4:5 */
+.collage-resp .cara-resp.yt img { object-position: 50% 40%; }
+.collage-resp .cara-resp.yt img.hq { transform: scale(1.36); }
+.collage-resp .cara-resp.yt:hover img.hq { transform: scale(1.4); }
+.collage-resp .cara-resp.yt iframe { inset: 0 auto auto 50%; width: auto; height: 100%; aspect-ratio: 16 / 9; transform: translateX(-50%); }
+/* Titular de la portada del diario: dos líneas en computador */
+@media (min-width: 801px) {
+  .diario-portada > div:first-child { container-type: inline-size; }
+  .diario-portada h1.dos-lineas { font-size: min(2.85rem, 5.6cqw); }
+  .diario-portada h1.dos-lineas span { display: block; white-space: nowrap; }
+}

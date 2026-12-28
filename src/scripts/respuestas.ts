@@ -1,8 +1,8 @@
 // Muestra las respuestas de Pantallas que Samuel marcó como "Publicar" en su planilla.
 // Videos: collage de rostros (la portada tomada al grabar o, si no hay, la miniatura de Drive).
 // Voz y texto: tarjetas aparte. El video se reproduce en su mismo recuadro.
-type Resp = { tipo: 'video' | 'audio' | 'texto'; id?: string; titulo?: string; texto?: string; portada?: string };
-type Opciones = { fuente: string; videos?: HTMLElement | null; voces?: HTMLElement | null; maxVideos?: number; maxVoces?: number };
+type Resp = { tipo: 'video' | 'audio' | 'texto' | 'youtube'; id?: string; titulo?: string; texto?: string; portada?: string };
+type Opciones = { fuente: string; videos?: HTMLElement | null; voces?: HTMLElement | null; maxVideos?: number; maxVoces?: number; youtube?: { id: string; titulo?: string }[] };
 
 const limpio = (v?: string) => String(v || '').replace(/[^-\w]/g, '');
 const miniatura = (id: string) => `https://drive.google.com/thumbnail?id=${limpio(id)}&sz=w800`;
@@ -114,6 +114,75 @@ function tarjetaVideo(r: Resp, fuente: string) {
   return caja;
 }
 
+
+// Entrevistas en YouTube: miniatura recortada a 4:5 (sin franjas) y el reproductor de YouTube
+// en el mismo recuadro, centrado. En celular el reproductor se carga antes, para que el primer toque sea el suyo.
+const tactil = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+const observador = tactil && 'IntersectionObserver' in window
+  ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { observador!.unobserve(e.target); (e.target as HTMLElement & { cargar?: () => void }).cargar?.(); } }), { rootMargin: '300px 0px' })
+  : null;
+
+function tarjetaYoutube(r: Resp) {
+  const id = limpio(r.id);
+  const caja = crear('div', 'cara-resp yt') as HTMLDivElement & { cargar?: () => void };
+  const img = crear('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  const respaldo = () => { if (!img.dataset.hq) { img.dataset.hq = '1'; img.classList.add('hq'); img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } };
+  img.addEventListener('load', () => { if (img.naturalWidth <= 120) respaldo(); });
+  img.addEventListener('error', respaldo);
+  const tocar = crear('button', 'tocar');
+  tocar.type = 'button';
+  tocar.setAttribute('aria-label', r.titulo ? `Reproducir: ${r.titulo}` : 'Reproducir entrevista en video');
+  tocar.append(crear('span', 'play'));
+  const ampliar = crear('button', 'ampliar', '⤢');
+  ampliar.type = 'button';
+  ampliar.setAttribute('aria-label', 'Ver en grande');
+  caja.append(img, tocar, ampliar);
+  if (r.titulo) caja.append(crear('span', 'nombre', r.titulo));
+  const marco = (auto: boolean) => {
+    const f = crear('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1${auto ? '&autoplay=1' : ''}`;
+    f.title = r.titulo || 'Entrevista en video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    return f;
+  };
+  const detener = () => {
+    const f = caja.querySelector('iframe');
+    if (!f) return;
+    if (tactil) f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+    else { f.remove(); caja.classList.remove('sonando'); }
+  };
+  const iniciar = () => {
+    if (enCurso && enCurso !== detener) enCurso();
+    enCurso = detener;
+    if (!caja.querySelector('iframe')) caja.append(marco(true));
+    caja.classList.add('sonando');
+  };
+  if (observador) {
+    // Celular: el reproductor queda puesto sobre la miniatura; el toque lo recibe YouTube.
+    caja.cargar = () => { caja.append(marco(false)); caja.classList.add('sonando', 'yt-listo'); };
+    observador.observe(caja);
+    caja.addEventListener('pointerdown', () => { if (enCurso && enCurso !== detener) enCurso(); enCurso = detener; });
+  }
+  tocar.addEventListener('click', iniciar);
+  ampliar.addEventListener('click', () => {
+    if (!caja.querySelector('iframe')) iniciar();
+    const f = caja.querySelector('iframe');
+    f?.requestFullscreen?.().catch(() => {});
+  });
+  return caja;
+}
+
+// Mezcla las entrevistas de YouTube con las respuestas de Drive, alternando.
+function mezclar<T>(a: T[], b: T[]) {
+  const out: T[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); }
+  return out;
+}
+
 function tarjetaVoz(r: Resp, fuente: string) {
   const el = crear('article', 'voz');
   el.append(crear('p', 'etiqueta-resp', 'Voz'), crear('h3', '', r.titulo || 'Respuesta en voz'));
@@ -161,11 +230,12 @@ export async function mostrarRespuestas(o: Opciones): Promise<Resp[]> {
   try {
     const d = await (await fetch(`${o.fuente}?accion=publicadas`)).json();
     lista = d && d.ok && Array.isArray(d.respuestas) ? d.respuestas : [];
-  } catch { return []; }
-  const videos = lista.filter((r) => r.tipo === 'video' && r.id);
+  } catch { lista = []; }
+  const deYoutube: Resp[] = (o.youtube || []).filter((v) => v.id).map((v) => ({ tipo: 'youtube', id: v.id, titulo: v.titulo }));
+  const videos = mezclar(deYoutube, lista.filter((r) => r.tipo === 'video' && r.id));
   const voces = lista.filter((r) => (r.tipo === 'audio' && r.id) || (r.tipo === 'texto' && r.texto));
   if (o.videos && videos.length) {
-    o.videos.replaceChildren(...videos.slice(0, o.maxVideos ?? Infinity).map((r) => tarjetaVideo(r, o.fuente)));
+    o.videos.replaceChildren(...videos.slice(0, o.maxVideos ?? Infinity).map((r) => (r.tipo === 'youtube' ? tarjetaYoutube(r) : tarjetaVideo(r, o.fuente))));
     o.videos.classList.add('con-respuestas');
     o.videos.removeAttribute('aria-hidden');
   }
@@ -173,5 +243,5 @@ export async function mostrarRespuestas(o: Opciones): Promise<Resp[]> {
     o.voces.replaceChildren(...voces.slice(0, o.maxVoces ?? Infinity).map((r) => (r.tipo === 'audio' ? tarjetaVoz(r, o.fuente) : tarjetaTexto(r))));
     o.voces.hidden = false;
   }
-  return lista;
+  return [...deYoutube, ...lista];
 }

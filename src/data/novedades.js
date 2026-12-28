@@ -10,10 +10,9 @@ export const novedades = [
     enlace: '#pantallas-portada',
     // Portada: entrevistas digitales de Samuel, como una videollamada (recortes en public/fotos/pantallas-portada/).
     mosaico: { columnas: 2, fotos: ['pantallas-portada/entrevista-1.jpg', 'pantallas-portada/entrevista-2.jpg', 'pantallas-portada/entrevista-3.jpg', 'pantallas-portada/entrevista-4.jpg'] },
-    rotulo: '¿Quién eres?',
   },
   {
-    titulo: '<mark class="obra">Textos</mark> en la ciudad.',
+    titulo: '<mark class="obra">Textos</mark> en la ciudad',
     texto: 'Las respuestas de <mark class="obra">Espejos</mark> vuelven a Santiago tras la experiencia en “<mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark>”. Cada papel, escrito a mano, vuelve a la calle.',
     enlace: 'proyectos/textos',
     // Dos papeles lado a lado, para que se lea cada uno completo en el formato horizontal.

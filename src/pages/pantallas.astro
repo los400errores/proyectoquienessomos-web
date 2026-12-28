@@ -27,6 +27,7 @@ const activa = Boolean(sitio.pantallas);
 
 <script>
   import { mostrarRespuestas } from '../scripts/respuestas';
+  import { pantallasYoutube } from '../data/pantallas-youtube.js';
   const caja = document.getElementById('respuestas')!;
   const voces = document.getElementById('voces')!;
   const fuente = caja.dataset.fuente;
@@ -41,6 +42,6 @@ const activa = Boolean(sitio.pantallas);
     document.getElementById('vacio')!.hidden = Boolean(hayAlgo);
   };
   document.querySelectorAll('.filtro').forEach((b) => b.addEventListener('click', () => filtrar((b as HTMLElement).dataset.filtro!)));
-  if (fuente) mostrarRespuestas({ fuente, videos: caja, voces }).then(() => filtrar('todo'));
+  if (fuente) mostrarRespuestas({ fuente, videos: caja, voces, youtube: pantallasYoutube }).then(() => filtrar('todo'));
   else filtrar('todo');
 </script>

@@ -64,10 +64,11 @@ const activa = Boolean(sitio.pantallas);
 
 <script>
   import { mostrarRespuestas } from '../scripts/respuestas';
+  import { pantallasYoutube } from '../data/pantallas-youtube.js';
   const caja = document.getElementById('respuestas');
   const fuente = caja?.dataset.fuente;
   if (fuente) {
-    mostrarRespuestas({ fuente, videos: caja, voces: document.getElementById('voces'), maxVideos: 12, maxVoces: 3 })
+    mostrarRespuestas({ fuente, videos: caja, voces: document.getElementById('voces'), maxVideos: 12, maxVoces: 3, youtube: pantallasYoutube })
       .then((lista) => { if (lista.length) document.getElementById('ver-todas')!.hidden = false; });
   }
 </script>
