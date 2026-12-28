@@ -1,15 +1,22 @@
 ---
-// Grabación de respuestas a ¿quién eres?. Solo se activa cuando sitio.pantallas
-// tiene la dirección del Apps Script (ver apps-script/LEEME.md).
+// Pantallas: el visitante responde ¿quién eres? con video, solo voz o por escrito.
+// Solo se activa cuando sitio.pantallas tiene la dirección del Apps Script (ver apps-script/LEEME.md).
 import { sitio } from '../data/sitio.js';
 const activa = Boolean(sitio.pantallas);
+// Si cambias este texto, cámbialo también en TEXTO_ACEPTADO de apps-script/pantallas.gs.
+const acepto = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuesta, la revise y decida si la publica en este sitio o en las redes de Quiénes Somos.';
 ---
 {activa && <dialog class="grabar" id="grabar" aria-label="Responder ¿quién eres?" data-destino={sitio.pantallas}>
   <div class="dentro">
     <button type="button" class="cerrar" id="g-cerrar" aria-label="Cerrar">×</button>
-    <ol class="pasos" id="g-pasos"><li>Grabar</li><li>Verte</li><li>Enviar</li></ol>
-    <div id="g-video">
-      <div class="visor">
+    <div class="modos" role="tablist" aria-label="Cómo quieres responder">
+      <button type="button" class="modo activo" data-modo="video">Video</button>
+      <button type="button" class="modo" data-modo="audio">Solo voz</button>
+      <button type="button" class="modo" data-modo="texto">Escribir</button>
+    </div>
+    <ol class="pasos" id="g-pasos"><li>Grabar</li><li>Revisar</li><li>Enviar</li></ol>
+    <div id="g-grabacion">
+      <div class="visor" id="g-visor">
         <video id="g-vivo" playsinline muted autoplay></video>
         <video id="g-repro" playsinline controls hidden></video>
         <div class="msg" id="g-msg" hidden></div>
@@ -17,7 +24,6 @@ const activa = Boolean(sitio.pantallas);
       </div>
       <div class="botones" id="g-acc1">
         <button type="button" class="boton lleno" id="g-grabar">Grabar</button>
-        <button type="button" class="boton" id="g-a-texto">Prefiero escribir</button>
       </div>
       <div class="botones" id="g-acc2" hidden>
         <button type="button" class="boton" id="g-repetir">Repetir</button>
@@ -28,101 +34,137 @@ const activa = Boolean(sitio.pantallas);
       <label for="g-escrito" class="nota" style="display:block;margin:0 0 .4rem">Tu respuesta</label>
       <textarea id="g-escrito" maxlength="600" placeholder="Soy…"></textarea>
       <div class="botones">
-        <button type="button" class="boton" id="g-a-video">Prefiero grabarme</button>
         <button type="button" class="boton lleno" id="g-enviar-t" disabled>Enviar</button>
       </div>
     </div>
+    <p class="estado-envio" id="g-estado" role="status" aria-live="polite"></p>
     <div class="trampa" aria-hidden="true"><label>No llenar <input id="g-web" tabindex="-1" autocomplete="off" /></label></div>
-    <label class="acepto"><input type="checkbox" id="g-ok" /> Acepto que Quiénes Somos publique mi respuesta en su archivo, después de revisarla.</label>
-    <p class="nota" id="g-nota">Hasta un minuto. Puedes repetir cuantas veces quieras.</p>
+    <label class="acepto"><input type="checkbox" id="g-ok" /> {acepto}</label>
+    <p class="nota" id="g-nota">Hasta un minuto. Puedes repetir cuantas veces quieras. Nada se publica sin revisión.</p>
   </div>
 </dialog>}
 
 {activa && <script>
-  const $ = (i) => document.getElementById(i);
+  const $ = (i: string) => document.getElementById(i)!;
   const dlg = $('grabar') as HTMLDialogElement;
   const destino = dlg.dataset.destino!;
   const vivo = $('g-vivo') as HTMLVideoElement, repro = $('g-repro') as HTMLVideoElement;
-  const msg = $('g-msg')!, rec = $('g-rec')!;
+  const msg = $('g-msg'), rec = $('g-rec'), estado = $('g-estado');
+  const MAX_MB = 30, MAX_S = 60;
+  let modo: 'video' | 'audio' | 'texto' = 'video';
   let stream: MediaStream | null = null, mr: MediaRecorder | null = null, partes: Blob[] = [];
-  let video: Blob | null = null, url = '', t0 = 0, tick = 0, duracion = 0, abierto = 0;
-  const MAX_MB = 25;
-  const pasos = (n: number) => [...$('g-pasos')!.children].forEach((li, i) => li.classList.toggle('hecho', i < n));
+  let grabacion: Blob | null = null, enlace = '', t0 = 0, tick = 0, duracion = 0, abierto = 0, cancelado = false;
+  const pasos = (n: number) => [...$('g-pasos').children].forEach((li, i) => li.classList.toggle('hecho', i < n));
+  const decir = (t: string) => { estado.textContent = t; };
   const listo = () => {
     const ok = ($('g-ok') as HTMLInputElement).checked;
-    ($('g-enviar') as HTMLButtonElement).disabled = !(video && ok);
+    ($('g-enviar') as HTMLButtonElement).disabled = !(grabacion && ok);
     ($('g-enviar-t') as HTMLButtonElement).disabled = !(($('g-escrito') as HTMLTextAreaElement).value.trim() && ok);
   };
-  $('g-ok')!.addEventListener('change', listo);
-  $('g-escrito')!.addEventListener('input', listo);
-  const aviso = (t: string) => { msg.hidden = false; msg.textContent = t; };
+  $('g-ok').addEventListener('change', listo);
+  $('g-escrito').addEventListener('input', listo);
   const parar = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; };
+  // Formato que entiende cada navegador: webm en Chrome y Firefox, mp4 en iPhone y Safari.
+  const formato = (tipo: 'video' | 'audio') => {
+    const op = tipo === 'video'
+      ? ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']
+      : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+    return op.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported?.(m)) ?? '';
+  };
   async function encender() {
-    pasos(0); video = null; listo(); repro.hidden = true; vivo.hidden = false; msg.hidden = true;
-    $('g-acc1')!.hidden = false; $('g-acc2')!.hidden = true; ($('g-grabar') as HTMLButtonElement).disabled = false;
+    pasos(0); grabacion = null; listo(); decir(''); repro.hidden = true; msg.hidden = true;
+    $('g-acc1').hidden = false; $('g-acc2').hidden = true;
+    const boton = $('g-grabar') as HTMLButtonElement; boton.disabled = false;
+    parar();
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 } }, audio: true });
-      vivo.srcObject = stream;
+      stream = await navigator.mediaDevices.getUserMedia(modo === 'video'
+        ? { video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: true }
+        : { audio: true });
+      if (modo === 'video') { vivo.hidden = false; vivo.srcObject = stream; }
+      else { vivo.hidden = true; msg.hidden = false; msg.textContent = 'Te escuchamos. Pulsa Grabar y responde: ¿quién eres?'; }
     } catch {
-      vivo.hidden = true; ($('g-grabar') as HTMLButtonElement).disabled = true;
-      aviso('No pudimos usar tu cámara. Revisa los permisos del navegador o responde por escrito.');
+      vivo.hidden = true; boton.disabled = true; msg.hidden = false;
+      msg.textContent = modo === 'video'
+        ? 'No pudimos usar tu cámara. Revisa los permisos del navegador, prueba Solo voz o responde por escrito.'
+        : 'No pudimos usar tu micrófono. Revisa los permisos del navegador o responde por escrito.';
     }
   }
   function revisar() {
-    pasos(2); parar(); vivo.hidden = true;
-    if (video) { url && URL.revokeObjectURL(url); url = URL.createObjectURL(video); repro.src = url; repro.hidden = false; }
-    $('g-acc1')!.hidden = true; $('g-acc2')!.hidden = false; listo();
+    pasos(2); parar(); vivo.hidden = true; msg.hidden = true;
+    if (grabacion) { enlace && URL.revokeObjectURL(enlace); enlace = URL.createObjectURL(grabacion); repro.src = enlace; repro.hidden = false; }
+    $('g-acc1').hidden = true; $('g-acc2').hidden = false; listo();
+    if (grabacion && grabacion.size > MAX_MB * 1048576) decir('La grabación quedó muy pesada. Prueba una respuesta más corta.');
+    if (grabacion && grabacion.size < 2000) { grabacion = null; listo(); decir('La grabación quedó vacía. Pulsa Repetir e inténtalo otra vez.'); }
   }
   function terminar() {
-    clearInterval(tick); rec.classList.remove('on'); $('g-grabar')!.textContent = 'Grabar';
-    duracion = Math.round((Date.now() - t0) / 1000);
+    clearInterval(tick); rec.classList.remove('on'); $('g-grabar').textContent = 'Grabar';
+    duracion = Math.max(1, Math.round((Date.now() - t0) / 1000));
     if (mr && mr.state === 'recording') mr.stop();
   }
-  $('g-grabar')!.addEventListener('click', () => {
+  $('g-grabar').addEventListener('click', () => {
     if (rec.classList.contains('on')) return terminar();
-    if (!stream || !window.MediaRecorder) return aviso('Este navegador no permite grabar. Puedes responder por escrito.');
-    pasos(1); partes = [];
-    mr = new MediaRecorder(stream, { videoBitsPerSecond: 1_000_000 });
-    mr.ondataavailable = (e) => e.data.size && partes.push(e.data);
-    mr.onstop = () => { video = new Blob(partes, { type: mr!.mimeType || 'video/webm' }); revisar(); };
-    mr.start(); t0 = Date.now(); rec.classList.add('on'); $('g-grabar')!.textContent = 'Detener';
+    if (!stream || !window.MediaRecorder) return decir('Este navegador no permite grabar. Puedes responder por escrito.');
+    pasos(1); partes = []; cancelado = false;
+    const mime = formato(modo as 'video' | 'audio');
+    const opciones: MediaRecorderOptions = { audioBitsPerSecond: 96_000 };
+    if (modo === 'video') opciones.videoBitsPerSecond = 1_200_000;
+    if (mime) opciones.mimeType = mime;
+    try { mr = new MediaRecorder(stream, opciones); } catch { mr = new MediaRecorder(stream); }
+    mr.ondataavailable = (e) => { if (e.data.size) partes.push(e.data); };
+    mr.onstop = () => {
+      if (cancelado) return;
+      const tipo = (mr!.mimeType || mime || (modo === 'video' ? 'video/mp4' : 'audio/mp4'));
+      grabacion = new Blob(partes, { type: tipo }); revisar();
+    };
+    mr.start(1000); t0 = Date.now(); rec.classList.add('on'); $('g-grabar').textContent = 'Detener';
     tick = window.setInterval(() => {
-      const s = Math.floor((Date.now() - t0) / 1000);
-      $('g-tiempo')!.textContent = `0:${String(Math.min(s, 60)).padStart(2, '0')}`;
-      if (s >= 60) terminar();
+      const s = Math.min(MAX_S, Math.floor((Date.now() - t0) / 1000));
+      $('g-tiempo').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      if (s >= MAX_S) terminar();
     }, 250);
   });
-  $('g-repetir')!.addEventListener('click', encender);
-  $('g-a-texto')!.addEventListener('click', () => { parar(); $('g-video')!.hidden = true; $('g-texto')!.hidden = false; $('g-nota')!.textContent = 'Hasta 600 caracteres.'; listo(); });
-  $('g-a-video')!.addEventListener('click', () => { $('g-video')!.hidden = false; $('g-texto')!.hidden = true; $('g-nota')!.textContent = 'Hasta un minuto. Puedes repetir cuantas veces quieras.'; encender(); });
-  const aBase64 = (b: Blob) => new Promise<string>((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(b); });
-  async function enviar(tipo: 'video' | 'texto') {
-    const boton = $(tipo === 'video' ? 'g-enviar' : 'g-enviar-t') as HTMLButtonElement;
-    if (tipo === 'video' && video && video.size > MAX_MB * 1024 * 1024) return aviso('El video es muy pesado. Prueba una respuesta más corta.');
-    boton.disabled = true; boton.textContent = 'Enviando…';
+  $('g-repetir').addEventListener('click', encender);
+  function cambiarModo(nuevo: typeof modo) {
+    modo = nuevo; cancelado = true; clearInterval(tick); rec.classList.remove('on');
+    if (mr?.state === 'recording') mr.stop();
+    document.querySelectorAll('.grabar .modo').forEach((b) => b.classList.toggle('activo', (b as HTMLElement).dataset.modo === nuevo));
+    const escribir = nuevo === 'texto';
+    $('g-grabacion').hidden = escribir; $('g-texto').hidden = !escribir; $('g-pasos').hidden = escribir;
+    $('g-nota').textContent = escribir ? 'Hasta 600 caracteres. Nada se publica sin revisión.' : 'Hasta un minuto. Puedes repetir cuantas veces quieras. Nada se publica sin revisión.';
+    decir('');
+    if (escribir) { parar(); listo(); } else encender();
+  }
+  document.querySelectorAll('.grabar .modo').forEach((b) => b.addEventListener('click', () => cambiarModo((b as HTMLElement).dataset.modo as typeof modo)));
+  const aBase64 = (b: Blob) => new Promise<string>((ok, mal) => { const r = new FileReader(); r.onload = () => { const t = String(r.result); ok(t.slice(t.indexOf('base64,') + 7)); }; r.onerror = mal; r.readAsDataURL(b); });
+  async function enviar(escrito: boolean) {
+    const boton = $(escrito ? 'g-enviar-t' : 'g-enviar') as HTMLButtonElement;
+    if (!escrito && grabacion && grabacion.size > MAX_MB * 1048576) return decir('La grabación quedó muy pesada. Prueba una respuesta más corta.');
+    boton.disabled = true; boton.textContent = 'Enviando…'; decir('Enviando tu respuesta. No cierres esta ventana.');
     try {
       const cuerpo = {
-        tipo, acepto: true, web: ($('g-web') as HTMLInputElement).value, segundos: Math.round((Date.now() - abierto) / 1000),
-        texto: tipo === 'texto' ? ($('g-escrito') as HTMLTextAreaElement).value.trim() : '',
-        mime: video?.type ?? '', duracion, datos: tipo === 'video' && video ? await aBase64(video) : '',
+        tipo: escrito ? 'texto' : modo, acepto: true, web: ($('g-web') as HTMLInputElement).value,
+        segundos: Math.round((Date.now() - abierto) / 1000),
+        texto: escrito ? ($('g-escrito') as HTMLTextAreaElement).value.trim() : '',
+        mime: escrito ? '' : grabacion?.type ?? '', duracion: escrito ? 0 : duracion,
+        datos: !escrito && grabacion ? await aBase64(grabacion) : '',
       };
       const r = await fetch(destino, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) });
       const j = await r.json();
-      if (!j.ok) { aviso(j.error || 'No pudimos enviar tu respuesta.'); return; }
+      if (!j.ok) { decir(j.error || 'No pudimos enviar tu respuesta.'); return; }
       parar(); dlg.close();
-      document.querySelector('.pregunta h1')!.textContent = 'Gracias.';
-      $('abrir-grabar')!.textContent = 'Responder otra vez';
+      const h1 = document.querySelector('.pregunta h1'); if (h1) h1.textContent = 'Gracias.';
+      document.querySelectorAll('.abrir-grabar').forEach((b) => (b.textContent = 'Responder otra vez'));
       ($('g-ok') as HTMLInputElement).checked = false; ($('g-escrito') as HTMLTextAreaElement).value = '';
     } catch {
-      aviso('No pudimos enviar tu respuesta. Inténtalo de nuevo en un rato.');
+      decir('No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.');
     } finally { boton.textContent = 'Enviar'; listo(); }
   }
-  $('g-enviar')!.addEventListener('click', () => enviar('video'));
-  $('g-enviar-t')!.addEventListener('click', () => enviar('texto'));
-  const cerrar = () => { clearInterval(tick); if (mr?.state === 'recording') mr.stop(); parar(); dlg.close(); };
-  $('g-cerrar')!.addEventListener('click', cerrar);
-  dlg.addEventListener('cancel', () => { clearInterval(tick); parar(); });
-  $('abrir-grabar')?.addEventListener('click', () => {
-    abierto = Date.now(); $('g-video')!.hidden = false; $('g-texto')!.hidden = true; dlg.showModal(); encender();
-  });
+  $('g-enviar').addEventListener('click', () => enviar(false));
+  $('g-enviar-t').addEventListener('click', () => enviar(true));
+  const cerrar = () => { cancelado = true; clearInterval(tick); rec.classList.remove('on'); if (mr?.state === 'recording') mr.stop(); parar(); dlg.close(); };
+  $('g-cerrar').addEventListener('click', cerrar);
+  dlg.addEventListener('cancel', cerrar);
+  document.querySelectorAll('.abrir-grabar').forEach((b) => b.addEventListener('click', () => {
+    abierto = Date.now(); dlg.showModal(); cambiarModo('video');
+  }));
 </script>}

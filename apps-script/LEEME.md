@@ -27,7 +27,7 @@ persona y el estado "Por revisar". Nada se publica solo.
 ## Qué protege
 
 - Solo acepta envíos con la casilla de aceptación marcada; el texto aceptado queda en la planilla.
-- Videos de hasta 65 segundos y 25 MB; respuestas escritas de hasta 600 caracteres.
+- Videos o grabaciones de voz de hasta un minuto y 30 MB; respuestas escritas de hasta 600 caracteres.
 - Descarta envíos de robots (campo trampa y envíos en menos de 3 segundos).
 - Máximo 30 envíos por hora y 150 por día en total. Se cambia en `LIMITES` al comienzo del script.
 

@@ -32,7 +32,7 @@ const activa = Boolean(sitio.pantallas);
       <h1>¿Quién eres?</h1>
       <div class="botones">
         {activa
-          ? <button type="button" class="boton lleno" id="abrir-grabar">Responder</button>
+          ? <button type="button" class="boton lleno abrir-grabar" id="abrir-grabar">Responder</button>
           : <a class="boton lleno" href="#pantallas">Responder</a>}
         <button type="button" class="boton" id="seguir">Seguir mirando</button>
       </div>
@@ -51,7 +51,8 @@ const activa = Boolean(sitio.pantallas);
     </div>
     <p class="nota-resp no-wix">{activa ? 'Las respuestas aparecen aquí después de ser revisadas.' : 'Aquí aparecerán las respuestas, después de ser revisadas. Todavía no recibimos respuestas.'}</p>
     <div class="botones">
-      <a class="boton lleno" href={url('archivo')}>Recorrer el archivo</a>
+      {activa && <button type="button" class="boton lleno abrir-grabar">Responder</button>}
+      <a class={activa ? 'boton' : 'boton lleno'} href={url('archivo')}>Recorrer el archivo</a>
       <a class="boton" href={url('quienes-somos')}>Leer Quiénes somos</a>
     </div>
   </section>

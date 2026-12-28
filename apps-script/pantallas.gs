@@ -7,7 +7,7 @@
  */
 
 const LIMITES = {
-  maxMB: 25,            // tamaño máximo del video ya decodificado
+  maxMB: 30,            // tamaño máximo de la grabación ya decodificada
   maxSegundos: 65,      // duración máxima declarada (el sitio corta a los 60)
   maxTexto: 600,        // caracteres de una respuesta escrita
   minSegundos: 3,       // menos que esto desde abrir el formulario = robot
@@ -15,7 +15,10 @@ const LIMITES = {
   porDia: 150           // envíos aceptados por día, en total
 };
 
-const TIPOS_VIDEO = ['video/webm', 'video/mp4', 'video/quicktime', 'video/x-matroska'];
+const TIPOS = {
+  video: ['video/webm', 'video/mp4', 'video/quicktime', 'video/x-matroska'],
+  audio: ['audio/webm', 'audio/mp4', 'audio/aac', 'audio/ogg', 'audio/mpeg', 'audio/x-m4a']
+};
 
 /** Ejecuta esto UNA vez desde el editor: crea la carpeta y la planilla. */
 function configurar() {
@@ -48,7 +51,7 @@ function doPost(e) {
     if (d.web) return respuesta({ ok: true });                 // trampa para robots: fingimos éxito
     if (!(Number(d.segundos) >= LIMITES.minSegundos)) return error('Envío demasiado rápido.');
     if (d.acepto !== true) return error('Falta aceptar las condiciones.');
-    if (d.tipo !== 'video' && d.tipo !== 'texto') return error('Tipo no válido.');
+    if (['video', 'audio', 'texto'].indexOf(d.tipo) === -1) return error('Tipo no válido.');
     if (!cupoDisponible()) return error('Recibimos muchas respuestas en este momento. Intenta más tarde.');
 
     const props = PropertiesService.getScriptProperties();
@@ -65,14 +68,14 @@ function doPost(e) {
       if (texto.length > LIMITES.maxTexto) return error('La respuesta es muy larga.');
     } else {
       const mime = String(d.mime || '').split(';')[0];
-      if (TIPOS_VIDEO.indexOf(mime) === -1) return error('Formato de video no válido.');
+      if (TIPOS[d.tipo].indexOf(mime) === -1) return error('Formato no válido.');
       duracion = Number(d.duracion) || 0;
-      if (duracion <= 0 || duracion > LIMITES.maxSegundos) return error('El video es muy largo.');
+      if (duracion <= 0 || duracion > LIMITES.maxSegundos) return error('La grabación es muy larga.');
       const base64 = String(d.datos || '');
-      if (base64.length > LIMITES.maxMB * 1024 * 1024 * 4 / 3 + 16) return error('El video es muy pesado.');
+      if (base64.length > LIMITES.maxMB * 1024 * 1024 * 4 / 3 + 16) return error('La grabación es muy pesada.');
       const bytes = Utilities.base64Decode(base64);
-      if (!bytes.length || bytes.length > LIMITES.maxMB * 1024 * 1024) return error('El video es muy pesado.');
-      const ext = mime === 'video/mp4' ? 'mp4' : mime === 'video/quicktime' ? 'mov' : 'webm';
+      if (!bytes.length || bytes.length > LIMITES.maxMB * 1024 * 1024) return error('La grabación es muy pesada.');
+      const ext = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/x-matroska': 'mkv', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'audio/ogg': 'ogg', 'audio/mpeg': 'mp3', 'audio/webm': 'weba' }[mime] || 'webm';
       const blob = Utilities.newBlob(bytes, mime, nombreBase + '.' + ext);
       const f = carpeta.createFile(blob);       // hereda los permisos de la carpeta: privado
       archivo = f.getUrl();
@@ -88,7 +91,7 @@ function doPost(e) {
 }
 
 /** El texto que la persona acepta en el sitio; se copia en cada fila como registro. */
-const TEXTO_ACEPTADO = 'Acepto que Quiénes Somos publique mi respuesta en su archivo, después de revisarla.'; // igual al del sitio
+const TEXTO_ACEPTADO = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuesta, la revise y decida si la publica en este sitio o en las redes de Quiénes Somos.'; // igual al del sitio
 
 function cupoDisponible() {
   const lock = LockService.getScriptLock();

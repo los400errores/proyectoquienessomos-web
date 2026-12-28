@@ -4,6 +4,8 @@ import { url } from '../data/sitio.js';
 import { territorios } from '../data/archivo.js';
 import { encuadre } from '../data/focos.js';
 import Donar from '../components/Donar.astro';
+import { novedades } from '../data/novedades.js';
+const enlaceNovedad = (e) => (e === '#pantallas-portada' ? url('') + '#pantallas' : e.startsWith('http') ? e : url(e));
 const lugares = territorios.filter((t) => t.grupo !== 'series');
 const series = territorios.filter((t) => t.grupo === 'series');
 const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`);
@@ -24,6 +26,24 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
         <article><a href={url('proyectos/exhibicion-2025')}><p class="etiqueta"><b>Exhibición</b></p><h2>Una exhibición de Quiénes Somos y ReSources (2025)</h2></a><p>Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.</p></article>
       </div>
     </article>
+
+    <section class="franja no-wix" id="novedades">
+      <div class="franja-tit"><h2>Novedades</h2></div>
+      <div class="novedades">
+        {novedades.map((n) => (
+          <a class="novedad" href={enlaceNovedad(n.enlace)}>
+            {n.foto
+              ? <img class="foto" src={url(`fotos/${n.foto}`)} alt="" loading="lazy" style={`aspect-ratio:16/10; object-position:${encuadre(n.foto, 16 / 10)}`} />
+              : <div class="foto portada-negra" aria-hidden="true">{n.portadaNegra}</div>}
+            <div>
+              <p class="etiqueta"><b>{n.etiqueta}</b></p>
+              <h3>{n.titulo}</h3>
+              <p>{n.texto}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
 
     <section class="franja" id="barrios">
       <div class="franja-tit"><h2>Barrios</h2><a href={url('archivo')}>Todo el archivo →</a></div>

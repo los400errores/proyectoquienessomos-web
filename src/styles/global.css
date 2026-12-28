@@ -273,3 +273,21 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 .pieza:hover .pie-pieza, .pieza:focus-visible .pie-pieza { opacity: 1; }
 
 @media (max-width: 600px) { .mosaico-archivo { --alto: 8.5rem; gap: 5px; } }
+
+/* Pantallas: elegir cómo responder */
+.grabar .modos { display: flex; gap: .4rem; margin: 0 2.5rem 1rem 0; flex-wrap: wrap; }
+.grabar .modo { font: inherit; font-size: .9rem; background: transparent; color: #b8b0b0; border: 1px solid #444; border-radius: 2rem; padding: .35rem .9rem; cursor: pointer; }
+.grabar .modo.activo { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+.grabar .estado-envio { min-height: 1.2em; margin: .6rem 0 0; color: var(--papel); font-size: .95rem; }
+
+[hidden] { display: none !important; }
+dialog.grabar { overflow-y: auto; }
+
+/* Novedades de la portada blanca */
+.novedades { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem 2rem; }
+.novedad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem; text-decoration: none; color: inherit; }
+.novedad h3 { margin: .2rem 0 .4rem; font-size: 1.35rem; line-height: 1.15; }
+.novedad p { margin: 0 0 .4rem; }
+.novedad:hover h3 { text-decoration: underline; }
+.portada-negra { aspect-ratio: 16 / 10; background: var(--tinta); color: var(--papel); display: grid; place-content: center; font-family: var(--titulos); font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.8rem); text-align: center; }
+@media (max-width: 520px) { .novedad { grid-template-columns: 1fr; } }
