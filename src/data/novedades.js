@@ -1,23 +1,24 @@
 // Novedades de la columna lateral de la portada "Quiénes somos", la más nueva primero.
 // Para sumar una, agrega un objeto al comienzo de la lista.
 //   titulo y texto: admiten <mark class="obra">…</mark> para el nombre de una obra (resaltado amarillo);
-//   enlace (ruta interna o https://); foto (de public/fotos/) o rostros (mosaico de fotos del archivo).
+//   enlace (ruta interna o https://); foto (de public/fotos/) o mosaico { columnas, fotos }; rotulo (opcional, sobre el mosaico).
+//   Todas las imágenes de la columna van en 2:1.
 export const novedades = [
   {
     titulo: '<mark class="obra">Pantallas</mark>: ¿quién eres?',
     texto: '100% digital. Responde la pregunta de Quiénes Somos desde tu casa, en tu celular o computador: con un video, con tu voz o por escrito. Tu testimonio es parte del archivo.',
     enlace: '#pantallas-portada',
-    // Rostros del archivo (no respuestas de visitantes, que pueden retirarse).
-    rostros: ['archivo/nunoa.jpg', 'archivo/lota.jpg', 'archivo/independencia.jpg', 'archivo/barrio-franklin.jpg', 'archivo/cerro-chuno-arica.jpg', 'archivo/temuco.jpg'],
+    // Portada: entrevistas digitales de Samuel, como una videollamada (recortes en public/fotos/pantallas-portada/).
+    mosaico: { columnas: 2, fotos: ['pantallas-portada/entrevista-1.jpg', 'pantallas-portada/entrevista-2.jpg', 'pantallas-portada/entrevista-3.jpg', 'pantallas-portada/entrevista-4.jpg'] },
     rotulo: '¿Quién eres?',
   },
   {
     titulo: '<mark class="obra">Textos</mark> en la ciudad.',
     texto: 'Las respuestas de <mark class="obra">Espejos</mark> vuelven a Santiago tras la experiencia en “<mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark>”. Cada papel, escrito a mano, vuelve a la calle.',
     enlace: 'proyectos/textos',
-    foto: 'textos/texto-01.jpg',
-    alta: true, // 4:3 para que se lea el papel completo
-    alt: 'Papel escrito a mano pegado en un muro: “Solo trato de ser buena persona”',
+    // Dos papeles lado a lado, para que se lea cada uno completo en el formato horizontal.
+    mosaico: { columnas: 2, fotos: ['textos/texto-01-mini.jpg', 'textos/texto-02-mini.jpg'] },
+    alt: 'Papeles escritos a mano pegados en la ciudad: “Solo trato de ser buena persona” y “Amor, respeto, igualdad”',
   },
   {
     titulo: 'Quiénes Somos en tu empresa o institución',
@@ -25,7 +26,6 @@ export const novedades = [
     enlace: 'programas',
     // Portada del programa (recorte 4:3 de la diapositiva). Para cambiarla, reemplaza public/fotos/programa-portada.jpg.
     foto: 'programa-portada.jpg',
-    alta: true,
     alt: 'Programa Exposiciones de Identidad de Quiénes Somos',
   },
 ];
