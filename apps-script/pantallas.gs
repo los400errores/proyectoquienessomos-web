@@ -47,12 +47,13 @@ function configurar() {
  * Lo que el sitio puede leer. Solo entrega respuestas con Estado "Publicar":
  *  ?accion=publicadas        lista de respuestas aprobadas (sin datos de la planilla)
  *  ?accion=audio&id=...      el audio de una respuesta aprobada
+ *  ?accion=video&id=...      el video de una respuesta aprobada (para verlo dentro del sitio)
  */
 function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
     if (p.accion === 'publicadas') return respuesta({ ok: true, respuestas: publicadas() });
-    if (p.accion === 'audio') return audioPublicado(String(p.id || ''));
+    if (p.accion === 'audio' || p.accion === 'video') return archivoPublicado(String(p.id || ''), p.accion);
     return respuesta({ ok: true, servicio: 'pantallas' });
   } catch (err) {
     console.error(err);
@@ -262,11 +263,11 @@ function publicadas() {
   try { return aplicarRevision(); } finally { lock.releaseLock(); }
 }
 
-/** Entrega el audio solo si su respuesta está aprobada. El archivo sigue privado en tu Drive. */
-function audioPublicado(id) {
+/** Entrega el audio o el video solo si su respuesta está aprobada. */
+function archivoPublicado(id, tipo) {
   publicadas();
   const aprobadas = JSON.parse(PropertiesService.getScriptProperties().getProperty('PUBLICADAS') || '{}');
-  if (!id || aprobadas[id] !== 'audio') return error('No disponible.');
+  if (!id || aprobadas[id] !== tipo) return error('No disponible.');
   const blob = DriveApp.getFileById(id).getBlob();
   return respuesta({ ok: true, mime: blob.getContentType(), datos: Utilities.base64Encode(blob.getBytes()) });
 }

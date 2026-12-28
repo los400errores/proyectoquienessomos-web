@@ -320,15 +320,21 @@ dialog.grabar { overflow-y: auto; }
 .collage-resp .cara-resp img, .collage-resp .cara-resp video, .collage-resp .cara-resp iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; border: 0; }
 .collage-resp .cara-resp img { transition: transform .4s; }
 .collage-resp .cara-resp:hover img { transform: scale(1.04); }
-.collage-resp .cara-resp video { background: #000; z-index: 2; }
-.collage-resp .cara-resp iframe { z-index: 2; }
-.collage-resp .tocar { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit; }
+.collage-resp .cara-resp video { background: #000; z-index: 0; }
+.collage-resp .cara-resp img { z-index: 1; }
+.collage-resp .sonando img { opacity: 0; pointer-events: none; }
+.collage-resp .sonando video { z-index: 2; }
+.collage-resp .cara-resp iframe { z-index: 3; }
+.collage-resp .con-drive video { visibility: hidden; }
+.collage-resp .cargando { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .3rem .7rem; border-radius: 1rem; background: rgba(0,0,0,.6); font-size: .8rem; display: none; pointer-events: none; }
+.collage-resp .esperando .cargando { display: block; }
+.collage-resp .tocar { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit; }
 .collage-resp .tocar .play { position: absolute; top: 8px; right: 10px; font-size: .8rem; opacity: .85; text-shadow: 0 1px 4px #000; }
 .collage-resp .sonando .tocar { display: none; }
-.collage-resp .ampliar { position: absolute; z-index: 3; top: 6px; left: 6px; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; display: none; }
+.collage-resp .ampliar { position: absolute; z-index: 4; top: 6px; left: 6px; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; display: none; }
 .collage-resp .sonando .ampliar { display: block; }
 @media (hover: hover) { .collage-resp .cara-resp:hover .ampliar { display: block; } }
-.collage-resp .cara-resp .nombre { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.6rem .6rem .5rem; font-size: .85rem; line-height: 1.25; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.75)); pointer-events: none; }
+.collage-resp .cara-resp .nombre { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 1.6rem .6rem .5rem; font-size: .85rem; line-height: 1.25; text-align: left; background: linear-gradient(transparent, rgba(0,0,0,.75)); pointer-events: none; }
 .collage-resp .sonando .nombre { display: none; }
 .voces-resp { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: 10px; margin-top: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
 .voces-resp article { scroll-snap-align: start; background: #1b1919; border: 1px solid #2c2828; padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .6rem; min-height: 10rem; }
