@@ -8,7 +8,7 @@ export const sitio = {
   linkDonacion: 'https://link.mercadopago.cl/aporteaquienessomos',
   // Dirección del Apps Script que recibe las respuestas de Pantallas (ver
   // apps-script/LEEME.md). Mientras esté vacía, Pantallas se muestra como "muy pronto".
-  pantallas: '',
+  pantallas: 'https://script.google.com/macros/s/AKfycbwUuTuKSabE03t28Q_--0sZJ51gZNRah_TYzWUQUmB9tu3PHhEdznGusTz6UwFTHVHj/exec',
   // true cuando el script instalado es la versión con 'Solo voz' (apps-script/pantallas.gs de hoy).
   pantallasVoz: false,
   cifras: [
