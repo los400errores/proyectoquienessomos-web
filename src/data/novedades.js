@@ -13,7 +13,7 @@ export const novedades = [
   },
   {
     titulo: '<mark class="obra">Textos</mark> en la ciudad.',
-    texto: 'Las respuestas de Espejos vuelven a la calle tras la experiencia en “<mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark>”. Cada papel, escrito a mano, vuelve a la calle.',
+    texto: 'Las respuestas de <mark class="obra">Espejos</mark> vuelven a Santiago tras la experiencia en “<mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark>”. Cada papel, escrito a mano, vuelve a la calle.',
     enlace: 'proyectos/textos',
     foto: 'textos/texto-01.jpg',
     alta: true, // 4:3 para que se lea el papel completo
@@ -21,9 +21,11 @@ export const novedades = [
   },
   {
     titulo: 'Quiénes Somos en tu empresa o institución',
-    texto: 'Con el programa Exposiciones de Identidad creamos, diseñamos y producimos exhibiciones con los relatos reales de tu comunidad o territorio.',
+    texto: 'Con el programa <mark class="obra">Exposiciones de Identidad</mark> creamos, diseñamos y producimos exhibiciones con los relatos reales de tu comunidad, para aportar a la cultura de tu empresa o institución.',
     enlace: 'programas',
-    foto: 'programa-cousino-2025.jpg',
-    alt: 'Visitantes en la exhibición del Museo Palacio Cousiño',
+    // Portada del programa (recorte 4:3 de la diapositiva). Para cambiarla, reemplaza public/fotos/programa-portada.jpg.
+    foto: 'programa-portada.jpg',
+    alta: true,
+    alt: 'Programa Exposiciones de Identidad de Quiénes Somos',
   },
 ];
