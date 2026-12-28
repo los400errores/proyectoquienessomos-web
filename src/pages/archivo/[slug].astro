@@ -23,6 +23,8 @@ const textos = {
   },
 };
 const extra = textos[t.slug];
+// Prueba: barrios que muestran 3 testimonios por fila en computador (más grandes). Para todos, usar la clase .tres siempre.
+const tresPorFila = ['cerro-chuno-arica'];
 ---
 <Base titulo={`${t.nombre} · Archivo`} descripcion={`${t.videos.length} testimonios de Quiénes Somos en ${t.nombre}, ${t.lugar}.`}>
   <section class="seccion">
@@ -33,7 +35,7 @@ const extra = textos[t.slug];
     {extra && <><p><strong>Ficha técnica:</strong></p><ul class="ficha-wix">{extra.ficha.map((l) => <li>{l}</li>)}</ul></>}
   </section>
   <section class="seccion">
-    <div class="videos">
+    <div class={tresPorFila.includes(t.slug) ? "videos tres" : "videos"}>
       {t.videos.map((id, n) => <Video id={id} titulo={`${t.nombre}, testimonio ${n + 1}`} />)}
     </div>
   </section>

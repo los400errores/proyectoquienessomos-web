@@ -361,3 +361,6 @@ dialog.grabar { overflow-y: auto; }
 .titulo-resp { display: block; margin: 1rem 0 .35rem; font-size: .95rem; }
 .titulo-resp small { color: #8d8585; }
 .campo-titulo { width: 100%; font: inherit; font-size: 16px; padding: .5rem .7rem; border: 1px solid #5a5454; background: transparent; color: inherit; border-radius: 6px; }
+
+/* Archivo por lugar: 3 testimonios por fila en computador (prueba) */
+@media (min-width: 801px) { .videos.tres { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
