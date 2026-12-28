@@ -9,7 +9,10 @@ import { novedades } from '../data/novedades.js';
 const enlaceNovedad = (e) => (e === '#pantallas-portada' ? url('') + '#pantallas' : e.startsWith('http') ? e : url(e));
 const lugares = territorios.filter((t) => t.grupo !== 'series');
 const series = territorios.filter((t) => t.grupo === 'series' && t.slug !== 'te-falta-calle');
-const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`);
+// Fotos propias de esta página, para no repetir la de la nota principal.
+const portadaDiario = { 'santiago-centro': 'barrio-santiago-centro.jpg' };
+const fotoDe = (t) => portadaDiario[t.slug] ?? t.portada;
+const portada = (t) => (fotoDe(t) ? url(`fotos/${fotoDe(t)}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`);
 ---
 <Base titulo="Quiénes somos" descripcion="QS un archivo contemporáneo de identidad.">
   <div class="diario">
@@ -50,7 +53,7 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
       <div class="barrios">
         {lugares.map((t) => (
           <a class="barrio" href={url(`archivo/${t.slug}`)}>
-            <img class="foto" src={portada(t)} alt="" loading="lazy" style={`object-position: ${encuadre(t.portada, 4 / 5)}`} />
+            <img class="foto" src={portada(t)} alt="" loading="lazy" style={`object-position: ${encuadre(fotoDe(t), 4 / 5)}`} />
             <h3>{t.nombre}</h3><span>{t.lugar} · {t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'}</span>
           </a>
         ))}

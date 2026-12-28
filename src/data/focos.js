@@ -1,6 +1,7 @@
 // Encuadre de cada foto de public/fotos/: tamaño y punto del rostro (x, y en % de la foto).
 // Para una foto nueva, agrega su línea; si falta, se centra.
 export const focos = {
+  'barrio-santiago-centro.jpg': { w: 960, h: 1200, x: 52, y: 28 },
   'colab-todo-por-la-meta-h.jpg': { w: 951, h: 535, x: 50, y: 50 },
   'programa-portada.jpg': { w: 1459, h: 892, x: 60, y: 45 },
   'textos/texto-01-mini.jpg': { w: 640, h: 800, x: 50, y: 47 },
