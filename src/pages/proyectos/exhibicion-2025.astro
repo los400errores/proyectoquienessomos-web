@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Video from '../../components/Video.astro';
 import Donar from '../../components/Donar.astro';
+import GaleriaFotos from '../../components/GaleriaFotos.astro';
+import { fotosExhibicion } from '../../data/exhibicion-fotos.js';
 // Textos tomados tal cual del sitio Wix (página /una-exhibicion-de-quienes-somos-y-resources).
 ---
 <Base titulo="Una exhibición de Quiénes Somos y ReSources (2025)" descripcion="Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.">
@@ -19,7 +21,7 @@ import Donar from '../../components/Donar.astro';
         <li>FONDART Nacional 2025.</li>
       </ul>
     </div>
-    <Foto archivo="exhibicion-2025.jpg" alt="Vista de la exhibición en la Galería Cava" proporcion="4 / 5" />
+    <Foto archivo="exhibicion-portada.jpg" alt="Columna de Quiénes Somos con los papeles escritos por los visitantes en la Galería Cava" proporcion="4 / 5" />
   </section>
 
   <section class="seccion curatorial">
@@ -42,6 +44,9 @@ import Donar from '../../components/Donar.astro';
       <Video id="fHB_vddYKIU" titulo="Tráiler de Selección Descarte" />
     </div>
   </section>
+  <section class="seccion">
+    <GaleriaFotos fotos={fotosExhibicion.conversatorio} carpeta="exhibicion" etiqueta="Conversatorio, foto" />
+  </section>
 
   <div class="oscura">
     <section class="seccion curatorial">
@@ -49,6 +54,9 @@ import Donar from '../../components/Donar.astro';
       <p>Son espontáneos. A veces brutalmente honestos, crudos en su verdad. Algunas son vacilantes y tímidas, mientras que otras son seguras y firmes. Algunas inquietan, otras conmueven o provocan sonrisas. Pero todos, sin excepción, son profundamente humanos. Estos son los testimonios que Quiénes Somos ha recogido a lo largo de diez años. Historias de personas atrapadas en medio del bullicio de la ciudad, la calma del campo o la intimidad de sus hogares, enfrentadas a una única pregunta: ¿Quién eres?</p>
       <p>Gracias a la apertura de los entrevistados, este registro documental se ha convertido en un espacio de búsqueda y reflexión sobre lo que nos define como personas (o lo que elegimos, creemos o sentimos que nos define), la realidad social del país, la psicología humana y la existencia misma. Un rincón que ha dado lugar a un diálogo desde una perspectiva más empática y conciliadora.</p>
       <p>Quiénes Somos nos enfrenta al espejo más desafiante, más difícil: el nuestro. El de la autoexploración. Y en ella, relato a relato, ha tejido una memoria colectiva sobre la identidad, tanto individual como colectiva.</p>
+    </section>
+    <section class="seccion">
+      <GaleriaFotos fotos={fotosExhibicion.qs} carpeta="exhibicion" etiqueta="Quiénes Somos en la exhibición, foto" />
     </section>
   </div>
 
@@ -62,12 +70,7 @@ import Donar from '../../components/Donar.astro';
   </section>
 
   <section class="seccion">
-    <h2>Registro</h2>
-    <div class="rejilla">
-      <Foto archivo="exhibicion-01.jpg" alt="Registro de la exhibición 1" />
-      <Foto archivo="exhibicion-02.jpg" alt="Registro de la exhibición 2" />
-      <Foto archivo="exhibicion-03.jpg" alt="Registro de la exhibición 3" />
-    </div>
+    <GaleriaFotos fotos={fotosExhibicion.resources} carpeta="exhibicion" etiqueta="ReSources en la exhibición, foto" />
   </section>
   <section class="seccion">
     <h2>Donaciones</h2>

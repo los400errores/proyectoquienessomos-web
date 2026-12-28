@@ -1,0 +1,37 @@
+---
+// Galería de fotos en filas parejas; al tocar una se abre en grande (con flechas y deslizando en celular).
+// fotos: [{ foto, w, h }] dentro de carpeta (public/fotos/<carpeta>/<foto>.jpg y <foto>-mini.jpg).
+import { url } from '../data/sitio.js';
+const { fotos, carpeta, etiqueta = 'Foto' } = Astro.props;
+---
+<div class="galeria-fotos" data-galeria>
+  {fotos.map((f, i) => (
+    <a class="pieza-foto" href={url(`fotos/${carpeta}/${f.foto}.jpg`)} style={`--r:${(f.w / f.h).toFixed(3)}`}>
+      <img src={url(`fotos/${carpeta}/${f.foto}-mini.jpg`)} alt={`${etiqueta} ${i + 1} de ${fotos.length}`} width={f.w} height={f.h} loading="lazy" />
+    </a>
+  ))}
+  <dialog class="visor-textos" aria-label="Foto ampliada">
+    <img alt="" />
+    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <button type="button" class="ant" aria-label="Foto anterior">←</button>
+    <button type="button" class="sig" aria-label="Foto siguiente">→</button>
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((g) => {
+    const enlaces = [...g.querySelectorAll<HTMLAnchorElement>('a.pieza-foto')];
+    const visor = g.querySelector('dialog')!;
+    const img = visor.querySelector('img')!;
+    let actual = 0;
+    const mostrar = (i: number) => { actual = (i + enlaces.length) % enlaces.length; img.src = enlaces[actual].href; img.alt = enlaces[actual].querySelector('img')!.alt; };
+    enlaces.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); mostrar(i); visor.showModal(); }));
+    visor.querySelector('.cerrar')!.addEventListener('click', () => visor.close());
+    visor.querySelector('.ant')!.addEventListener('click', () => mostrar(actual - 1));
+    visor.querySelector('.sig')!.addEventListener('click', () => mostrar(actual + 1));
+    visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+    visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') mostrar(actual - 1); if (e.key === 'ArrowRight') mostrar(actual + 1); });
+    let x0 = 0;
+    visor.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    visor.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1)); });
+  });
+</script>
