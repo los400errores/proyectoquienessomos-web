@@ -291,3 +291,4 @@ dialog.grabar { overflow-y: auto; }
 .novedad:hover h3 { text-decoration: underline; }
 .portada-negra { aspect-ratio: 16 / 10; background: var(--tinta); color: var(--papel); display: grid; place-content: center; font-family: var(--titulos); font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.8rem); text-align: center; }
 @media (max-width: 520px) { .novedad { grid-template-columns: 1fr; } }
+.carta p { max-width: 44rem; }
