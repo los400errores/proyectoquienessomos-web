@@ -34,10 +34,12 @@ function abrirVideo(r: Resp) {
   visor.showModal();
 }
 
+// Archivo del video servido directo desde Drive, para reproducirlo en su propio recuadro.
+const archivoVideo = (id: string) => `https://drive.usercontent.google.com/download?id=${limpio(id)}&export=download`;
+let enCurso: (() => void) | null = null;
+
 function tarjetaVideo(r: Resp) {
-  const b = crear('button', 'cara-resp');
-  b.type = 'button';
-  b.setAttribute('aria-label', r.titulo ? `Ver video: ${r.titulo}` : 'Ver respuesta en video');
+  const caja = crear('div', 'cara-resp');
   const img = crear('img');
   img.alt = '';
   img.loading = 'lazy';
@@ -45,10 +47,69 @@ function tarjetaVideo(r: Resp) {
   img.src = miniatura(r.portada || r.id!);
   // Si la portada no carga, prueba con la miniatura del video; si tampoco, queda el recuadro oscuro.
   img.addEventListener('error', () => { if (r.portada && !img.dataset.otra) { img.dataset.otra = '1'; img.src = miniatura(r.id!); } else img.remove(); });
-  b.append(img, crear('span', 'play', '▶'));
-  if (r.titulo) b.append(crear('span', 'nombre', r.titulo));
-  b.addEventListener('click', () => abrirVideo(r));
-  return b;
+  const tocar = crear('button', 'tocar');
+  tocar.type = 'button';
+  tocar.setAttribute('aria-label', r.titulo ? `Reproducir: ${r.titulo}` : 'Reproducir respuesta en video');
+  tocar.append(crear('span', 'play', '▶'));
+  const ampliar = crear('button', 'ampliar', '⤢');
+  ampliar.type = 'button';
+  ampliar.setAttribute('aria-label', 'Ver en grande');
+  caja.append(img, tocar, ampliar);
+  if (r.titulo) caja.append(crear('span', 'nombre', r.titulo));
+
+  let video: HTMLVideoElement | null = null;
+  let respaldo = false; // true cuando se usa el reproductor de Drive porque el archivo directo no cargó
+  const detener = () => {
+    video?.pause();
+    video?.remove(); video = null;
+    caja.querySelector('iframe')?.remove();
+    caja.classList.remove('sonando');
+  };
+  const usarDrive = () => {
+    if (respaldo) return;
+    respaldo = true;
+    detener();
+    caja.classList.add('sonando');
+    const f = crear('iframe');
+    f.src = `https://drive.google.com/file/d/${limpio(r.id)}/preview`;
+    f.title = r.titulo || 'Respuesta en video';
+    f.allow = 'autoplay; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    caja.append(f);
+  };
+  tocar.addEventListener('click', () => {
+    if (enCurso && enCurso !== detener) enCurso();
+    enCurso = detener;
+    if (respaldo) return usarDrive();
+    caja.classList.add('sonando');
+    video = crear('video');
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.controls = true;
+    video.preload = 'auto';
+    if (img.isConnected && img.complete) video.poster = img.src;
+    video.src = archivoVideo(r.id!);
+    caja.insertBefore(video, tocar);
+    const v = video;
+    let arranco = false;
+    v.addEventListener('playing', () => { arranco = true; }, { once: true });
+    v.addEventListener('ended', () => { if (video === v) detener(); });
+    v.addEventListener('error', () => { if (video === v) usarDrive(); });
+    // Si en 8 segundos no empezó (Drive no entrega el archivo directo), se cambia al reproductor de Drive.
+    setTimeout(() => { if (video === v && !arranco && v.readyState < 2) usarDrive(); }, 8000);
+    v.play().catch(() => {});
+  });
+  ampliar.addEventListener('click', () => {
+    const v = video as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    if (v && !respaldo) {
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+      else v.webkitEnterFullscreen?.();
+      return;
+    }
+    if (enCurso) enCurso();
+    abrirVideo(r);
+  });
+  return caja;
 }
 
 function tarjetaVoz(r: Resp, fuente: string) {

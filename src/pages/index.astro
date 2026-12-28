@@ -44,8 +44,8 @@ const activa = Boolean(sitio.pantallas);
     {!activa && <span class="estado">Muy pronto</span>}
     <h2>Pantallas</h2>
     <p class="bajada no-wix">{activa
-      ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, en video, con tu voz o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'
-      : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'}</p>
+      ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, en video, con tu voz o por escrito.'
+      : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito.'}</p>
     <div class="collage-resp" id="respuestas" data-fuente={activa ? sitio.pantallas : ''} aria-hidden="true">
       {Array.from({ length: 6 }, () => <div class="resp">Respuesta en video</div>)}
     </div>
