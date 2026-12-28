@@ -2,15 +2,11 @@
 import Donar from '../components/Donar.astro';
 import '../styles/global.css';
 import { sitio, menu, url } from '../data/sitio.js';
-import { territorios } from '../data/archivo.js';
 const { tema = 'blanco', titulo, descripcion = 'Quiénes Somos es un archivo contemporáneo de identidad: desde 2016 preguntamos ¿quién eres? en las calles de Santiago de Chile.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | ${sitio.lema}`;
 const actual = Astro.url.pathname;
 const rutas = menu.flatMap((m) => [m.href, ...(m.sub ?? []).map((x) => x.href)]);
 const rutaActual = rutas.filter((h) => actual.includes(`/${h}`)).sort((a, b) => b.length - a.length)[0];
-// Barrios del buscador bajo Archivo QS (sin las series, que no son lugares).
-const series = ['artistas', 'te-falta-calle', 'sesiones'];
-const barrios = territorios.filter((t) => !series.includes(t.slug)).map((t) => ({ n: t.nombre, l: t.lugar === 'Santiago' ? '' : t.lugar, h: url(`archivo/${t.slug}`) }));
 const enMenu = menu.find((m) => m.href === rutaActual || (m.sub ?? []).some((x) => x.href === rutaActual));
 // Museo (licencia web de Fontspring a nombre de Samuel). Los archivos NO están en el
 // repositorio: la publicación automática los toma de los secretos MUSEO_500_WOFF2 y
@@ -55,15 +51,6 @@ const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 70
                 {m.sub && (
                   <ul class="sub">
                     {m.sub.map((x) => <li><a href={url(x.href)} aria-current={rutaActual === x.href && enMenu === m ? 'page' : undefined}>{x.texto}</a></li>)}
-                    {m.href === 'archivo' && (
-                      <li class="buscar-barrio">
-                        <form role="search" data-barrios={JSON.stringify(barrios)}>
-                          <label class="oculto" for="buscar-barrio">Buscar barrio</label>
-                          <input id="buscar-barrio" type="search" placeholder="Buscar barrio" autocomplete="off" enterkeyhint="go" aria-autocomplete="list" aria-controls="sugerencias-barrio" />
-                          <ul id="sugerencias-barrio" role="listbox" hidden></ul>
-                        </form>
-                      </li>
-                    )}
                   </ul>
                 )}
               </li>
@@ -87,38 +74,6 @@ const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 70
       </div>
       <p class="pie-legal">© 2016–2026 Quiénes Somos</p>
     </footer>
-  <script>
-      // Buscador de barrios: sugiere solo los lugares que tienen página, sin importar tildes ni mayúsculas.
-      const form = document.querySelector('.buscar-barrio form');
-      if (form) {
-        const barrios = JSON.parse(form.dataset.barrios || '[]');
-        const input = form.querySelector('input');
-        const lista = form.querySelector('ul');
-        const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-        let actuales = [];
-        const mostrar = () => {
-          const q = norm(input.value);
-          actuales = q ? barrios.filter((b) => norm(b.n + ' ' + b.l).split(/[\s,]+/).some((p) => p.startsWith(q)) || norm(b.n + ' ' + b.l).includes(q)) : [];
-          lista.replaceChildren(...actuales.map((b) => {
-            const li = document.createElement('li');
-            const a = document.createElement('a');
-            a.href = b.h;
-            a.textContent = b.l ? b.n + ' · ' + b.l : b.n;
-            li.append(a);
-            return li;
-          }));
-          if (q && !actuales.length) {
-            const li = document.createElement('li');
-            li.className = 'sin-resultado';
-            li.textContent = 'No hay un barrio con ese nombre en el archivo.';
-            lista.append(li);
-          }
-          lista.hidden = !q;
-        };
-        input.addEventListener('input', mostrar);
-        form.addEventListener('submit', (e) => { e.preventDefault(); if (actuales[0]) location.href = actuales[0].h; });
-        input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; mostrar(); } });
-      }
-    </script>
+  
   </body>
 </html>

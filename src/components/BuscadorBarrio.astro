@@ -1,0 +1,47 @@
+---
+// Buscador de barrios: sugiere solo los lugares que tienen página en el Archivo.
+import { url } from '../data/sitio.js';
+import { territorios } from '../data/archivo.js';
+const series = ['artistas', 'te-falta-calle', 'sesiones'];
+const barrios = territorios.filter((t) => !series.includes(t.slug)).map((t) => ({ n: t.nombre, l: t.lugar === 'Santiago' ? '' : t.lugar, h: url(`archivo/${t.slug}`) }));
+---
+<div class="buscar-barrio">
+  <form role="search" data-barrios={JSON.stringify(barrios)}>
+    <label class="oculto" for="buscar-barrio">Buscar barrio</label>
+    <input id="buscar-barrio" type="search" placeholder="Buscar barrio" autocomplete="off" enterkeyhint="go" aria-autocomplete="list" aria-controls="sugerencias-barrio" />
+    <ul id="sugerencias-barrio" role="listbox" hidden></ul>
+  </form>
+</div>
+<script>
+      // Sin importar tildes ni mayúsculas.
+      const form = document.querySelector('.buscar-barrio form');
+      if (form) {
+        const barrios = JSON.parse(form.dataset.barrios || '[]');
+        const input = form.querySelector('input');
+        const lista = form.querySelector('ul');
+        const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        let actuales = [];
+        const mostrar = () => {
+          const q = norm(input.value);
+          actuales = q ? barrios.filter((b) => norm(b.n + ' ' + b.l).split(/[\s,]+/).some((p) => p.startsWith(q)) || norm(b.n + ' ' + b.l).includes(q)) : [];
+          lista.replaceChildren(...actuales.map((b) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = b.h;
+            a.textContent = b.l ? b.n + ' · ' + b.l : b.n;
+            li.append(a);
+            return li;
+          }));
+          if (q && !actuales.length) {
+            const li = document.createElement('li');
+            li.className = 'sin-resultado';
+            li.textContent = 'No hay un barrio con ese nombre en el archivo.';
+            lista.append(li);
+          }
+          lista.hidden = !q;
+        };
+        input.addEventListener('input', mostrar);
+        form.addEventListener('submit', (e) => { e.preventDefault(); if (actuales[0]) location.href = actuales[0].h; });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; mostrar(); } });
+      }
+    </script>
