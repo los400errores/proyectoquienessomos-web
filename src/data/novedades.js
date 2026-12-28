@@ -14,11 +14,13 @@ export const novedades = [
       : 'Muy pronto podrás responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito.',
     enlace: '#pantallas-portada',
     portadaNegra: '¿Quién eres?',
+    // Rostros del archivo (no respuestas de visitantes, que pueden retirarse).
+    rostros: ['archivo/nunoa.jpg', 'archivo/lota.jpg', 'archivo/independencia.jpg', 'archivo/barrio-franklin.jpg'],
   },
   {
-    etiqueta: 'Exposición · Próximamente',
+    etiqueta: 'Exposición',
     titulo: 'Textos',
-    texto: 'Las respuestas escritas a mano en la exhibición de 2025 salen a la calle: los textos se irán pegando en la ciudad y exponiendo en nuestras redes sociales.',
+    texto: 'Las respuestas escritas a mano en la exhibición de 2025 salen a la calle: los textos se pegan en la ciudad y se exponen en nuestras redes sociales.',
     enlace: 'proyectos/exhibicion-2025',
     foto: 'textos-pared.jpg', // la pared de papeles de la exhibición, sin el título
   },

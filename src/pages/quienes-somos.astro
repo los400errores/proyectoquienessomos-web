@@ -17,32 +17,34 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
       <div>
         <a href={url('archivo')}><img class="foto" src={url('fotos/archivo/santiago-centro.jpg')} alt="Retrato en Santiago Centro" style={`object-position: ${encuadre('archivo/santiago-centro.jpg', 16 / 10)}`} /></a>
         <p class="etiqueta"><b>Somos</b> · 2016 - 2026</p>
-        <h1>QS un archivo contemporáneo de identidad</h1>
+        <h1 class="no-wix">10 años de Quiénes Somos, un archivo contemporáneo de identidad</h1>
         <p class="bajada">Quiénes Somos es una plataforma cultural que registra y visibiliza testimonios de personas que responden a la pregunta “¿quién eres?”. Busca observar cómo nos reconocemos y autopercibimos y, entonces, nos definimos a nosotros mismos.</p>
         <div class="botones"><a class="boton lleno" href={url('archivo')}>Archivo QS</a> <a class="boton" href={url('somos')}>Somos</a></div>
       </div>
-      <div class="lateral">
-        <article><a href={url('proyectos/documentales')}><p class="etiqueta"><b>Documental</b></p><h2>Quiénes Somos: Santiago de Chile (2026)</h2></a><p>Quiénes Somos recorre diez años de testimonios en Santiago, donde distintas personas responden la pregunta: ¿quién eres? Entre vivencias y contingencias, la ciudad y sus habitantes se entrelazan, revelando identidades y el pulso de la década de Chile.</p></article>
-        <article><a href={url('proyectos/documentales#seleccion-descarte')}><p class="etiqueta"><b>Documental</b></p><h2>Selección Descarte (2026)</h2></a><p>"Selección Descarte", filmado en Las Ventanas, en el que convergen identidad, desperdicio y territorio, en un ensayo audiovisual de 35 minutos, punto de encuentro de la colaboración de Quiénes Somos y ReSources.</p></article>
-        <article><a href={url('proyectos/exhibicion-2025')}><p class="etiqueta"><b>Exhibición</b></p><h2>Una exhibición de Quiénes Somos y ReSources (2025)</h2></a><p>Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.</p></article>
-      </div>
-    </article>
-
-    <section class="franja no-wix" id="novedades">
-      <div class="franja-tit"><h2>Novedades</h2></div>
-      <div class="novedades">
+      <div class="lateral no-wix">
         {novedades.map((n) => (
-          <a class="novedad" href={enlaceNovedad(n.enlace)}>
-            {n.foto
-              ? <img class="foto" src={url(`fotos/${n.foto}`)} alt="" loading="lazy" style={`aspect-ratio:16/10; object-position:${encuadre(n.foto, 16 / 10)}`} />
-              : <div class="foto portada-negra" aria-hidden="true">{n.portadaNegra}</div>}
+          <a class="novedad-lateral" href={enlaceNovedad(n.enlace)}>
+            {n.rostros
+              ? <div class="mini-rostros" aria-hidden="true">{n.rostros.map((f) => <img src={url(`fotos/${f}`)} alt="" style={`object-position:${encuadre(f, 1)}`} />)}<span>{n.portadaNegra}</span></div>
+              : n.foto
+                ? <img class="foto" src={url(`fotos/${n.foto}`)} alt="" style={`object-position:${encuadre(n.foto, 1)}`} />
+                : <div class="foto portada-negra" aria-hidden="true">{n.portadaNegra}</div>}
             <div>
               <p class="etiqueta"><b>{n.etiqueta}</b></p>
-              <h3>{n.titulo}</h3>
+              <h2>{n.titulo}</h2>
               <p>{n.texto}</p>
             </div>
           </a>
         ))}
+      </div>
+    </article>
+
+    <section class="franja" id="obras">
+      <div class="franja-tit"><h2>Obras</h2><a href={url('proyectos')}>Todas las obras →</a></div>
+      <div class="tres">
+        <a href={url('proyectos/exhibicion-2025')}><img class="foto" src={url('fotos/programa-cousino-2025.jpg')} alt="Visitantes en la exhibición del Museo Palacio Cousiño" style={`aspect-ratio:4/3; object-position: ${encuadre('programa-cousino-2025.jpg', 4 / 3)}`} /><p class="etiqueta"><b>Exhibición</b></p><h3>Una exhibición de Quiénes Somos y ReSources (2025)</h3><p>Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.</p></a>
+        <a href={url('proyectos/documentales#seleccion-descarte')}><img class="foto" src={url('fotos/seleccion-descarte.jpg')} alt="Selección Descarte" style={`aspect-ratio:4/3; object-position: ${encuadre('seleccion-descarte.jpg', 4 / 3)}`} /><p class="etiqueta"><b>Documental</b></p><h3>Selección Descarte (2026)</h3><p>"Selección Descarte", filmado en Las Ventanas, en el que convergen identidad, desperdicio y territorio, en un ensayo audiovisual de 35 minutos, punto de encuentro de la colaboración de Quiénes Somos y ReSources.</p></a>
+        <a href={url('proyectos/documentales')}><img class="foto" src={url('fotos/afiche-santiago.jpg')} alt="Afiche de Quiénes Somos: Santiago de Chile" style={`aspect-ratio:4/3; object-position: ${encuadre('afiche-santiago.jpg', 4 / 3)}`} /><p class="etiqueta"><b>Documental</b></p><h3>Quiénes Somos: Santiago de Chile (2026)</h3><p>Quiénes Somos recorre diez años de testimonios en Santiago, donde distintas personas responden la pregunta: ¿quién eres? Entre vivencias y contingencias, la ciudad y sus habitantes se entrelazan, revelando identidades y el pulso de la década de Chile.</p></a>
       </div>
     </section>
 
@@ -55,15 +57,6 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
             <h3>{t.nombre}</h3><span>{t.lugar} · {t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'}</span>
           </a>
         ))}
-      </div>
-    </section>
-
-    <section class="franja" id="obras">
-      <div class="franja-tit"><h2>Obras</h2><a href={url('proyectos')}>Todas las obras →</a></div>
-      <div class="tres">
-        <a href={url('proyectos/exhibicion-2025')}><img class="foto" src={url('fotos/exhibicion-2025.jpg')} alt="Exhibición en el Museo Palacio Cousiño" style={`aspect-ratio:4/3; object-position: ${encuadre('exhibicion-2025.jpg', 4 / 3)}`} /><p class="etiqueta"><b>Exhibición</b></p><h3>Una exhibición de Quiénes Somos y ReSources (2025)</h3></a>
-        <a href={url('proyectos/documentales#seleccion-descarte')}><img class="foto" src={url('fotos/seleccion-descarte.jpg')} alt="Selección Descarte" style={`aspect-ratio:4/3; object-position: ${encuadre('seleccion-descarte.jpg', 4 / 3)}`} /><p class="etiqueta"><b>Documental</b> · Tráiler</p><h3>Selección Descarte (2026)</h3></a>
-        <a href={url('proyectos/documentales')}><p class="cifra-grande">180</p><p class="etiqueta"><b>minutos</b> · Tráiler</p><h3>Quiénes Somos: Santiago de Chile (2026)</h3></a>
       </div>
     </section>
 
