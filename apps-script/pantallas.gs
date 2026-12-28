@@ -111,7 +111,8 @@ function doPost(e) {
       }
     }
 
-    hoja.appendRow([fecha, d.tipo, archivo, texto, duracion, mb, 'Sí', TEXTO_ACEPTADO, 'Por revisar', titulo, portada]);
+    // Lo que escribe el visitante (texto y título) se guarda como texto literal, nunca como fórmula.
+    hoja.appendRow([fecha, d.tipo, archivo, literal(texto), duracion, mb, 'Sí', TEXTO_ACEPTADO, 'Por revisar', literal(titulo), portada]);
     return respuesta({ ok: true });
   } catch (err) {
     console.error(err);
@@ -164,6 +165,15 @@ function error(mensaje) {
 const ESTADOS = ['Por revisar', 'Publicar', 'Descartar'];
 const ENCABEZADOS = ['Fecha', 'Tipo', 'Archivo', 'Respuesta escrita', 'Duración (s)', 'Tamaño (MB)', 'Aceptó condiciones', 'Texto aceptado', 'Estado', 'Título', 'Portada'];
 const COL = { fecha: 1, tipo: 2, archivo: 3, texto: 4, estado: 9, titulo: 10, portada: 11 };
+
+/**
+ * Sheets toma como fórmula lo que empieza con = + - @ (y algunos caracteres invisibles).
+ * El apóstrofo inicial lo deja como texto: no se ve en la planilla ni lo devuelve getValues().
+ */
+function literal(v) {
+  const t = String(v || '');
+  return /^[=+\-@\s\u0000-\u001f\u007f-\u00a0\u200b-\u200f\u2028-\u202f\u2060\ufeff]/.test(t) ? "'" + t : t;
+}
 
 function limpiarTitulo(t) {
   return String(t || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, LIMITES.maxTitulo);
