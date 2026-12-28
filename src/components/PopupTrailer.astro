@@ -17,9 +17,9 @@ import { url } from '../data/sitio.js';
   const pv = document.getElementById('popup-video') as HTMLVideoElement;
   const sonido = document.getElementById('popup-sonido')!;
   const cerrarPopup = () => { pv.pause(); popup.close(); };
-  if (popup && !location.hash && !sessionStorage.getItem('qs-popup-blanco')) {
+  if (popup && !location.hash && !sessionStorage.getItem('qs-popup-archivo')) {
     const abrir = () => setTimeout(() => {
-      sessionStorage.setItem('qs-popup-blanco', '1');
+      sessionStorage.setItem('qs-popup-archivo', '1');
       pv.src = pv.dataset.src!;
       popup.showModal();
       pv.play().catch(() => {});

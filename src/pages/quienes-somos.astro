@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import PopupTrailer from '../components/PopupTrailer.astro';
 import { url } from '../data/sitio.js';
 import { territorios } from '../data/archivo.js';
 import { encuadre } from '../data/focos.js';
@@ -86,7 +85,6 @@ const portada = (t) => (fotoDe(t) ? url(`fotos/${fotoDe(t)}`) : `https://i.ytimg
       <div><Donar clase="boton" /></div>
     </section>
   </div>
-  <PopupTrailer />
 </Base>
 <script>
   // El titular va en dos líneas en computador: si con la letra instalada no cabe, se achica hasta que quepa.

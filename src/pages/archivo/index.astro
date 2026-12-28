@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BuscadorBarrio from '../../components/BuscadorBarrio.astro';
+import PopupTrailer from '../../components/PopupTrailer.astro';
 import { sitio, url } from '../../data/sitio.js';
 import { territorios } from '../../data/archivo.js';
 import { focos } from '../../data/focos.js';
@@ -41,4 +42,5 @@ const proporcion = (foto) => { const f = focos[foto]; return f ? f.w / f.h : 1.5
       </a>
     ))}
   </div>
+  <PopupTrailer />
 </Base>
