@@ -1,22 +1,84 @@
 ---
-// Video de YouTube que solo carga el reproductor al hacer clic, para que las
-// páginas con muchos testimonios sean livianas.
+// Video de YouTube. En computador muestra la miniatura y carga el reproductor al hacer clic (páginas livianas).
+// En celular, el reproductor de YouTube se carga solo al acercarse a la pantalla: así el primer toque
+// es el de YouTube y el video parte con sonido (iPhone no deja partir con sonido un video cargado después del toque).
 const { id, titulo = 'Testimonio', vertical = false } = Astro.props;
 ---
 <button type="button" class:list={['video-facade', { vertical }]} data-yt={id} aria-label={`Reproducir: ${titulo}`}>
-  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+  <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} data-respaldo={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="1280" height="720" />
   <span class="play" aria-hidden="true"></span>
 </button>
 <script>
-  document.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.video-facade');
-    if (!b) return;
+  const reproductor = (b: HTMLElement, partir: boolean) => {
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?rel=0&playsinline=1${partir ? '&autoplay=1' : ''}`;
     f.title = b.getAttribute('aria-label') ?? 'Video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     f.className = 'video-frame';
+    f.loading = 'lazy';
     b.replaceWith(f);
+  };
+  // Miniaturas: la grande (sin barras) y, si no existe, la normal; luego se recortan las barras negras que traiga.
+  const quitarBarras = (img: HTMLImageElement) => {
+    // Se analiza una copia pedida con permiso de lectura; si YouTube no lo da, la miniatura queda como está.
+    const copia = new Image();
+    copia.crossOrigin = 'anonymous';
+    copia.onload = () => recortar(img, copia);
+    copia.src = img.currentSrc || img.src;
+  };
+  const recortar = (img: HTMLImageElement, fuente: HTMLImageElement) => {
+    try {
+      const w = fuente.naturalWidth, h = fuente.naturalHeight;
+      if (!w || !h) return;
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = Math.round(64 * h / w);
+      const ctx = c.getContext('2d', { willReadFrequently: true })!;
+      ctx.drawImage(fuente, 0, 0, c.width, c.height);
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      const oscura = (x0: number, y0: number, x1: number, y1: number) => {
+        let s = 0, n = 0;
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * c.width + x) * 4; s += d[i] + d[i + 1] + d[i + 2]; n++; }
+        return s / n / 3 < 18;
+      };
+      let arriba = 0; while (arriba < c.height * .45 && oscura(0, arriba, c.width, arriba + 1)) arriba++;
+      let abajo = 0; while (abajo < c.height * .45 && oscura(0, c.height - abajo - 1, c.width, c.height - abajo)) abajo++;
+      let izq = 0; while (izq < c.width * .45 && oscura(izq, 0, izq + 1, c.height)) izq++;
+      let der = 0; while (der < c.width * .45 && oscura(c.width - der - 1, 0, c.width - der, c.height)) der++;
+      if (arriba + abajo + izq + der < 2) return;
+      // La muestra es chica: se recorta una columna o fila más para no dejar un borde negro.
+      if (arriba) arriba++; if (abajo) abajo++; if (izq) izq++; if (der) der++;
+      // Se reemplaza la miniatura por la misma imagen sin las barras; el recuadro la recorta al centro sin deformarla.
+      const sx = izq / c.width * w, sy = arriba / c.height * h;
+      const sw = w - sx - der / c.width * w, sh = h - sy - abajo / c.height * h;
+      const out = document.createElement('canvas');
+      out.width = Math.round(sw); out.height = Math.round(sh);
+      out.getContext('2d')!.drawImage(fuente, sx, sy, sw, sh, 0, 0, out.width, out.height);
+      img.dataset.listo = '1';
+      img.src = out.toDataURL('image/jpeg', 0.88);
+      if (sw / sh < 1.2) img.style.objectPosition = '50% 30%'; // video vertical: deja el rostro dentro
+    } catch { /* la imagen no permite leerla: se deja como está */ }
+  };
+  document.querySelectorAll<HTMLImageElement>('.video-facade img').forEach((img) => {
+    const listo = () => {
+      if (img.dataset.listo) return;
+      // YouTube responde con una imagen de 120 px cuando no tiene la versión grande.
+      if (img.naturalWidth <= 120 && img.dataset.respaldo) { const r = img.dataset.respaldo; delete img.dataset.respaldo; img.src = r; return; }
+      quitarBarras(img);
+    };
+    img.addEventListener('load', listo);
+    img.addEventListener('error', () => { if (img.dataset.respaldo) { const r = img.dataset.respaldo; delete img.dataset.respaldo; img.src = r; } });
+    if (img.complete && img.naturalWidth) listo();
+  });
+  const tactil = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (tactil && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (e.isIntersecting) { obs.unobserve(e.target); reproductor(e.target as HTMLElement, false); }
+    }), { rootMargin: '300px 0px' });
+    document.querySelectorAll('.video-facade').forEach((b) => obs.observe(b));
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.video-facade');
+    if (b) reproductor(b, true);
   });
 </script>

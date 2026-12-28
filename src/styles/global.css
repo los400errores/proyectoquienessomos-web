@@ -98,10 +98,12 @@ a.tarjeta:hover h3 { text-decoration: underline; }
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
 .video-facade, .video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: #000; }
 .video-facade { position: relative; padding: 0; cursor: pointer; overflow: hidden; }
-.video-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: opacity .2s, transform .4s; }
-.video-facade:hover img { opacity: 1; transform: scale(1.03); }
-.video-facade .play { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem; border-radius: 50%; background: rgba(249,244,244,.92); }
-.video-facade .play::after { content: ''; position: absolute; left: 1.45rem; top: 1.1rem; border-style: solid; border-width: .7rem 0 .7rem 1.15rem; border-color: transparent transparent transparent var(--tinta); }
+.video-facade img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transition: transform .4s; }
+.video-facade:hover img { transform: scale(1.03); }
+/* Botón de reproducir discreto, en una esquina, para que se vea el rostro. Todo el recuadro reproduce. */
+.video-facade .play, .collage-resp .tocar .play { position: absolute; right: 8px; bottom: 8px; top: auto; width: 2rem; height: 2rem; margin: 0; border-radius: 50%; background: rgba(12,11,11,.38); border: 1px solid rgba(255,255,255,.55); opacity: .8; font-size: 0; text-shadow: none; transition: opacity .2s; }
+.video-facade .play::after, .collage-resp .tocar .play::after { content: ''; position: absolute; left: .74rem; top: .56rem; border-style: solid; border-width: .42rem 0 .42rem .66rem; border-color: transparent transparent transparent #fff; }
+.video-facade:hover .play, .collage-resp .cara-resp:hover .tocar .play { opacity: 1; }
 .navegacion-archivo { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .lugares { list-style: none; padding: 0; margin: 1.5rem 0 0; columns: 15rem; column-gap: 2rem; }
 .lugares li { break-inside: avoid; display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--linea); }
@@ -329,7 +331,6 @@ dialog.grabar { overflow-y: auto; }
 .collage-resp .cargando { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .3rem .7rem; border-radius: 1rem; background: rgba(0,0,0,.6); font-size: .8rem; display: none; pointer-events: none; }
 .collage-resp .esperando .cargando { display: block; }
 .collage-resp .tocar { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit; }
-.collage-resp .tocar .play { position: absolute; top: 8px; right: 10px; font-size: .8rem; opacity: .85; text-shadow: 0 1px 4px #000; }
 .collage-resp .sonando .tocar { display: none; }
 .collage-resp .ampliar { position: absolute; z-index: 4; top: 6px; left: 6px; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; display: none; }
 .collage-resp .sonando .ampliar { display: block; }
@@ -362,5 +363,7 @@ dialog.grabar { overflow-y: auto; }
 .titulo-resp small { color: #8d8585; }
 .campo-titulo { width: 100%; font: inherit; font-size: 16px; padding: .5rem .7rem; border: 1px solid #5a5454; background: transparent; color: inherit; border-radius: 6px; }
 
-/* Archivo por lugar: 3 testimonios por fila en computador (prueba) */
+/* Archivo por lugar: 3 testimonios por fila en computador */
 @media (min-width: 801px) { .videos.tres { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.collage-resp .tocar .play { bottom: auto; top: 8px; }
+.video-facade .play { bottom: auto; top: 8px; }

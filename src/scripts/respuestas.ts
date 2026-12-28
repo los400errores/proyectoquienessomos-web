@@ -43,7 +43,7 @@ function tarjetaVideo(r: Resp, fuente: string) {
   const tocar = crear('button', 'tocar');
   tocar.type = 'button';
   tocar.setAttribute('aria-label', r.titulo ? `Reproducir: ${r.titulo}` : 'Reproducir respuesta en video');
-  tocar.append(crear('span', 'play', '▶'));
+  tocar.append(crear('span', 'play'));
   const cargando = crear('span', 'cargando', 'Cargando…');
   const ampliar = crear('button', 'ampliar', '⤢');
   ampliar.type = 'button';
