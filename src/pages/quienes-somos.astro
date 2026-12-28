@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PopupTrailer from '../components/PopupTrailer.astro';
 import { url } from '../data/sitio.js';
 import { territorios } from '../data/archivo.js';
 import { encuadre } from '../data/focos.js';
@@ -92,4 +93,5 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
       <div><Donar clase="boton" /></div>
     </section>
   </div>
+  <PopupTrailer />
 </Base>

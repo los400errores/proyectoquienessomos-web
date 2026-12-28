@@ -1,0 +1,35 @@
+---
+// Pop-up con el tráiler. Va en la portada blanca: sale una vez por visita, sin sonido al partir.
+import { url } from '../data/sitio.js';
+---
+<dialog class="popup-inicio" id="popup-inicio" aria-label="Tráiler de Quiénes Somos">
+  <button type="button" class="cerrar" id="popup-cerrar" aria-label="Cerrar">×</button>
+  <p class="popup-titulo">Y tú,<br />¿quién eres?</p>
+  <div class="popup-video">
+    <video id="popup-video" muted playsinline controls preload="none" poster={url('video/trailer-quienes-somos.jpg')} data-src={url('video/trailer-quienes-somos.mp4')}></video>
+    <button type="button" class="sonido" id="popup-sonido">🔊 Activar sonido</button>
+  </div>
+</dialog>
+
+<script>
+  // Pop-up con el tráiler: una vez por visita, parte sin sonido (los navegadores no permiten otra cosa).
+  const popup = document.getElementById('popup-inicio') as HTMLDialogElement;
+  const pv = document.getElementById('popup-video') as HTMLVideoElement;
+  const sonido = document.getElementById('popup-sonido')!;
+  const cerrarPopup = () => { pv.pause(); popup.close(); };
+  if (popup && !location.hash && !sessionStorage.getItem('qs-popup-blanco')) {
+    const abrir = () => setTimeout(() => {
+      sessionStorage.setItem('qs-popup-blanco', '1');
+      pv.src = pv.dataset.src!;
+      popup.showModal();
+      pv.play().catch(() => {});
+    }, 700);
+    if (document.readyState === 'complete') abrir(); else addEventListener('load', abrir, { once: true });
+  }
+  sonido.addEventListener('click', () => { pv.muted = false; pv.volume = 1; pv.play().catch(() => {}); sonido.hidden = true; });
+  pv.addEventListener('volumechange', () => { if (!pv.muted) sonido.hidden = true; });
+  pv.addEventListener('ended', cerrarPopup);
+  document.getElementById('popup-cerrar')!.addEventListener('click', cerrarPopup);
+  popup.addEventListener('click', (e) => { if (e.target === popup) cerrarPopup(); });
+  popup.addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); });
+</script>

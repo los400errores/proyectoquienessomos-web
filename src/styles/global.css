@@ -370,10 +370,10 @@ dialog.grabar { overflow-y: auto; }
 .video-facade .play { bottom: auto; top: 8px; }
 
 /* Pop-up de inicio con el tráiler */
-.popup-inicio { padding: 0; border: 0; background: transparent; color: #f2eeee; width: min(92vw, 62rem); max-width: none; max-height: 96svh; overflow: visible; }
-.popup-inicio::backdrop { background: rgba(0,0,0,.78); }
-.popup-titulo { font-family: var(--serif); font-weight: 700; font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.05; text-align: center; margin: 0 0 .8rem; }
+.popup-inicio { padding: 0; border: 0; background: transparent; color: #f2eeee; width: min(92vw, 54rem); max-width: none; max-height: 96svh; overflow: visible; }
+.popup-inicio::backdrop { background: rgba(0,0,0,.5); }
+.popup-titulo { display: table; margin: 0 auto .7rem; padding: .25em .6em .3em; border-radius: .25em; background: rgba(12,11,11,.8); font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 4.4vw, 2.8rem); line-height: 1.05; text-align: center; }
 .popup-video { position: relative; background: #000; }
-.popup-video video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 72svh; background: #000; }
+.popup-video video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 64svh; background: #000; }
 .popup-inicio .sonido { position: absolute; left: 50%; top: 1rem; transform: translateX(-50%); padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.7); background: rgba(12,11,11,.6); color: #fff; font: inherit; font-size: .95rem; cursor: pointer; }
-.popup-inicio .cerrar { position: absolute; top: -.2rem; right: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); background: rgba(12,11,11,.6); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.popup-inicio .cerrar { position: absolute; top: -.2rem; right: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); background: rgba(12,11,11,.75); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
