@@ -9,6 +9,8 @@ export const sitio = {
   // Dirección del Apps Script que recibe las respuestas de Pantallas (ver
   // apps-script/LEEME.md). Mientras esté vacía, Pantallas se muestra como "muy pronto".
   pantallas: '',
+  // true cuando el script instalado es la versión con 'Solo voz' (apps-script/pantallas.gs de hoy).
+  pantallasVoz: false,
   cifras: [
     { valor: '10', texto: 'años escuchando a Santiago (2016–2026)' },
     { valor: '800+', texto: 'testimonios audiovisuales en el archivo' },

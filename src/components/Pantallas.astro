@@ -4,14 +4,18 @@
 import { sitio } from '../data/sitio.js';
 const activa = Boolean(sitio.pantallas);
 // Si cambias este texto, cámbialo también en TEXTO_ACEPTADO de apps-script/pantallas.gs.
-const acepto = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuesta, la revise y decida si la publica en este sitio o en las redes de Quiénes Somos.';
+const voz = Boolean(sitio.pantallasVoz);
+// La primera versión del script registra otro texto de aceptación y acepta hasta 25 MB.
+const acepto = voz
+  ? 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuesta, la revise y decida si la publica en este sitio o en las redes de Quiénes Somos.'
+  : 'Acepto que Quiénes Somos publique mi respuesta en su archivo, después de revisarla.';
 ---
-{activa && <dialog class="grabar" id="grabar" aria-label="Responder ¿quién eres?" data-destino={sitio.pantallas}>
+{activa && <dialog class="grabar" id="grabar" aria-label="Responder ¿quién eres?" data-destino={sitio.pantallas} data-max={voz ? 30 : 25}>
   <div class="dentro">
     <button type="button" class="cerrar" id="g-cerrar" aria-label="Cerrar">×</button>
     <div class="modos" role="tablist" aria-label="Cómo quieres responder">
       <button type="button" class="modo activo" data-modo="video">Video</button>
-      <button type="button" class="modo" data-modo="audio">Solo voz</button>
+      {voz && <button type="button" class="modo" data-modo="audio">Solo voz</button>}
       <button type="button" class="modo" data-modo="texto">Escribir</button>
     </div>
     <ol class="pasos" id="g-pasos"><li>Grabar</li><li>Revisar</li><li>Enviar</li></ol>
@@ -41,6 +45,7 @@ const acepto = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuest
     <div class="trampa" aria-hidden="true"><label>No llenar <input id="g-web" tabindex="-1" autocomplete="off" /></label></div>
     <label class="acepto"><input type="checkbox" id="g-ok" /> {acepto}</label>
     <p class="nota" id="g-nota">Hasta un minuto. Puedes repetir cuantas veces quieras. Nada se publica sin revisión.</p>
+    <p class="nota">Tu respuesta llega directamente a Samuel Astorga, quien la revisa antes de decidir si se publica.</p>
   </div>
 </dialog>}
 
@@ -50,7 +55,7 @@ const acepto = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuest
   const destino = dlg.dataset.destino!;
   const vivo = $('g-vivo') as HTMLVideoElement, repro = $('g-repro') as HTMLVideoElement;
   const msg = $('g-msg'), rec = $('g-rec'), estado = $('g-estado');
-  const MAX_MB = 30, MAX_S = 60;
+  const MAX_MB = Number(dlg.dataset.max) || 25, MAX_S = 60;
   let modo: 'video' | 'audio' | 'texto' = 'video';
   let stream: MediaStream | null = null, mr: MediaRecorder | null = null, partes: Blob[] = [];
   let grabacion: Blob | null = null, enlace = '', t0 = 0, tick = 0, duracion = 0, abierto = 0, cancelado = false;
@@ -85,7 +90,7 @@ const acepto = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuest
     } catch {
       vivo.hidden = true; boton.disabled = true; msg.hidden = false;
       msg.textContent = modo === 'video'
-        ? 'No pudimos usar tu cámara. Revisa los permisos del navegador, prueba Solo voz o responde por escrito.'
+        ? 'No pudimos usar tu cámara. Revisa los permisos del navegador o elige otra forma de responder.'
         : 'No pudimos usar tu micrófono. Revisa los permisos del navegador o responde por escrito.';
     }
   }
