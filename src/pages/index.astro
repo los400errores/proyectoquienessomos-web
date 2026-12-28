@@ -9,7 +9,7 @@ import { encuadre } from '../data/focos.js';
 // Lo que no esté en la lista no aparece en la portada.
 const orden = ['barrio-franklin', 'independencia', 'parque-bustamante', 'cerro-chuno-arica', 'santiago-centro',
   'providencia', 'nunoa', 'lota', 'barrio-universitario', 'cerro-navia', 'estacion-central', 'lo-barnechea',
-  'san-vicente', 'asuncion-paraguay', 'la-florida-macul', 'san-felipe', 'penalolen', 'cerro-el-pintor', 'artistas'];
+  'san-vicente', 'asuncion-paraguay', 'la-florida-macul', 'san-felipe', 'las-condes', 'penalolen', 'cerro-el-pintor', 'artistas'];
 const primeraH = 'temuco', primeraV = 'la-moneda-paseo-ahumada';
 const lista = [primeraH, primeraV, ...orden];
 const rostros = lista.map((slug) => territorios.find((t) => t.slug === slug)).filter((t) => t && t.portada);

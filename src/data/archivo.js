@@ -493,7 +493,7 @@ export const territorios = [
     "lugar": "Santiago",
     "grupo": "santiago",
     "rutaWix": "qs-lascondes",
-    "portada": null,
+    "portada": "archivo/las-condes.jpg",
     "videos": [
       "syKSEG8VWRo",
       "ULIYdr0VmTI",

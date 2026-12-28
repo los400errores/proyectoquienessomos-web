@@ -25,13 +25,18 @@ export const sitio = {
 };
 
 export const menu = [
-  { href: 'archivo', texto: 'Barrios' },
-  { href: 'proyectos', texto: 'Obras' },
-  { href: 'proyectos/colaboraciones', texto: 'Colaboraciones' },
+  {
+    href: 'archivo', texto: 'Archivo QS',
+    sub: [
+      { href: 'archivo', texto: 'Barrios' },
+      { href: 'proyectos', texto: 'Obras' },
+      { href: 'proyectos/colaboraciones', texto: 'Colaboraciones' },
+    ],
+  },
   { href: 'programas', texto: 'Programas' },
   { href: 'somos', texto: 'Somos' },
-  { href: 'prensa', texto: 'Prensa' },
   { href: 'apoyar', texto: 'Apoyar' },
+  // Prensa queda fuera por ahora: la página está en src/pages/_prensa.astro (quitar el "_" para reponerla).
 ];
 
 // Arma una URL interna respetando la "base" del sitio.

@@ -5,7 +5,9 @@ import { sitio, menu, url } from '../data/sitio.js';
 const { tema = 'blanco', titulo, descripcion = 'Quiénes Somos es un archivo contemporáneo de identidad: desde 2016 preguntamos ¿quién eres? en las calles de Santiago de Chile.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | ${sitio.lema}`;
 const actual = Astro.url.pathname;
-const enMenu = menu.filter((m) => actual.includes(`/${m.href}`)).sort((a, b) => b.href.length - a.href.length)[0];
+const rutas = menu.flatMap((m) => [m.href, ...(m.sub ?? []).map((x) => x.href)]);
+const rutaActual = rutas.filter((h) => actual.includes(`/${h}`)).sort((a, b) => b.length - a.length)[0];
+const enMenu = menu.find((m) => m.href === rutaActual || (m.sub ?? []).some((x) => x.href === rutaActual));
 // Museo (licencia web de Fontspring a nombre de Samuel). Los archivos NO están en el
 // repositorio: la publicación automática los toma de los secretos MUSEO_500_WOFF2 y
 // MUSEO_700_WOFF2 (ver README). Si faltan, se usa Kreon (libre, OFL).
@@ -44,7 +46,14 @@ const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 70
         <nav aria-label="Secciones">
           <ul>
             {menu.map((m) => (
-              <li><a href={url(m.href)} aria-current={enMenu === m ? 'page' : undefined}>{m.texto}</a></li>
+              <li class={m.sub ? 'con-sub' : undefined}>
+                <a href={url(m.href)} aria-current={enMenu === m ? 'page' : undefined}>{m.texto}</a>
+                {m.sub && (
+                  <ul class="sub">
+                    {m.sub.map((x) => <li><a href={url(x.href)} aria-current={rutaActual === x.href && enMenu === m ? 'page' : undefined}>{x.texto}</a></li>)}
+                  </ul>
+                )}
+              </li>
             ))}
           </ul>
         </nav>

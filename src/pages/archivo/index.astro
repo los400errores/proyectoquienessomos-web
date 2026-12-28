@@ -1,31 +1,43 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { sitio, url } from '../../data/sitio.js';
-import { grupos, territorios } from '../../data/archivo.js';
-import { encuadre } from '../../data/focos.js';
+import { url } from '../../data/sitio.js';
+import { territorios } from '../../data/archivo.js';
+import { focos } from '../../data/focos.js';
 const total = new Set(territorios.flatMap((t) => t.videos)).size;
-const portada = (t) => t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`;
+const lugar = (slug) => territorios.find((t) => t.slug === slug);
+const deLugar = (slug) => {
+  const t = lugar(slug);
+  return { foto: t.portada, titulo: t.nombre, pie: t.lugar, href: `archivo/${t.slug}` };
+};
+// Obras y colaboraciones que se mezclan con los barrios, como en la galería del Wix.
+const otras = {
+  exhibicion: { foto: 'exhibicion-2025.jpg', titulo: 'Una exhibición de Quiénes Somos y ReSources', pie: '2025', href: 'proyectos/exhibicion-2025' },
+  descarte: { foto: 'seleccion-descarte.jpg', titulo: 'Selección Descarte', pie: 'Las Ventanas', href: 'proyectos/documentales#seleccion-descarte' },
+  meta: { foto: 'colab-todo-por-la-meta.jpg', titulo: 'Todo por la Meta', pie: 'Con Panorama Deportivo', href: 'proyectos/colaboraciones' },
+  presidente: { foto: 'colab-world-vision.jpg', titulo: 'Si yo fuera Presidente', pie: 'Con World Vision Chile', href: 'proyectos/colaboraciones' },
+};
+// Orden de la galería. Lo que empieza con "*" es una obra o colaboración; lo demás, un lugar del archivo.
+const orden = ['la-moneda-paseo-ahumada', 'nunoa', 'independencia', 'lota', '*exhibicion', 'estacion-central', 'cerro-navia',
+  'cerro-el-pintor', 'providencia', '*descarte', 'parque-bustamante', 'san-felipe', 'barrio-universitario', 'artistas',
+  'asuncion-paraguay', 'penalolen', 'te-falta-calle', 'santiago-centro', 'barrio-franklin', 'temuco', 'sesiones',
+  'cerro-chuno-arica', 'lo-barnechea', 'la-florida-macul', '*meta', 'san-vicente', 'las-condes', '*presidente'];
+const piezas = orden.map((k) => (k.startsWith('*') ? otras[k.slice(1)] : deLugar(k))).filter((p) => p && p.foto);
+// Lugares que quedaran fuera de la lista se agregan al final, para que ninguno se pierda.
+for (const t of territorios) if (t.portada && !orden.includes(t.slug)) piezas.push(deLugar(t.slug));
+const proporcion = (foto) => { const f = focos[foto]; return f ? f.w / f.h : 1.5; };
 ---
-<Base titulo="Archivo" descripcion="Archivo Quiénes Somos: testimonios en video, por lugar.">
-  <section class="seccion">
-    <p class="antetitulo">El archivo</p>
+<Base titulo="Archivo QS" descripcion="Archivo Quiénes Somos: testimonios en video, por lugar.">
+  <section class="seccion archivo-cabeza">
     <h1>Archivo QS</h1>
     <p class="bajada no-wix">{total} testimonios en video, por lugar.</p>
   </section>
-
-  {grupos.map((g) => (
-    <section class="seccion">
-      <h2>{g.nombre}</h2>
-      <div class="rejilla territorios">
-        {territorios.filter((t) => t.grupo === g.id).map((t) => (
-          <a class="tarjeta" href={url(`archivo/${t.slug}`)}>
-            <img class="foto" src={portada(t)} alt="" loading="lazy" style={`aspect-ratio: 4 / 3; object-position: ${encuadre(t.portada, 4 / 3)}`} />
-            <span class="meta">{t.lugar} · {t.videos.length} {t.videos.length === 1 ? 'testimonio' : 'testimonios'}</span>
-            <h3>{t.nombre}</h3>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
-
+  <div class="mosaico-archivo">
+    {piezas.map((p, i) => (
+      <a class="pieza" href={url(p.href)} style={`--r:${proporcion(p.foto).toFixed(3)}`}>
+        <i style={`padding-bottom:${(100 / proporcion(p.foto)).toFixed(2)}%`}></i>
+        <img src={url(`fotos/${p.foto}`)} alt="" loading={i < 8 ? 'eager' : 'lazy'} />
+        <span class="pie-pieza"><b>{p.titulo}</b> · {p.pie}</span>
+      </a>
+    ))}
+  </div>
 </Base>

@@ -247,3 +247,29 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 .nota-tarifa { font-size: .9rem; color: var(--suave); margin-top: 1rem; max-width: 42rem; }
 .sub-niveles { margin-top: 2.5rem; }
 .aviso-cuenta { font-size: .95rem; border-left: 2px solid var(--tinta); padding-left: 1rem; max-width: 42rem; margin-top: 1.5rem; }
+
+/* Menú: Archivo QS con Barrios, Obras y Colaboraciones debajo */
+.mancheta ul.sub { padding: 0; gap: .2rem; font-size: .9rem; }
+.mancheta .con-sub { position: relative; }
+@media (hover: hover) and (min-width: 701px) {
+  .mancheta ul.sub { display: none; position: absolute; z-index: 20; top: 100%; left: 50%; transform: translateX(-50%); flex-direction: column; align-items: flex-start; min-width: 11rem; padding: .7rem 1rem; margin-top: .35rem; background: var(--fondo, #fff); border: 1px solid var(--tinta); }
+  .mancheta ul.sub::before { content: ''; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }
+  .mancheta .con-sub:hover ul.sub, .mancheta .con-sub:focus-within ul.sub { display: flex; }
+}
+@media (hover: none), (max-width: 700px) {
+  .mancheta .con-sub { display: contents; }
+  .mancheta ul.sub { order: 99; flex-basis: 100%; display: flex; justify-content: center; gap: .1rem 1rem; padding: .1rem 0 0; font-size: .85rem; color: var(--suave); }
+}
+
+/* Archivo QS: galería que se acomoda a cada pantalla, con filas de igual alto */
+.archivo-cabeza { padding-bottom: 1rem; }
+.mosaico-archivo { --alto: clamp(8rem, 15vw, 15rem); display: flex; flex-wrap: wrap; gap: 8px; padding: 0 clamp(.5rem, 2vw, 1.5rem) 3rem; }
+.mosaico-archivo::after { content: ''; flex-grow: 999; }
+.pieza { position: relative; display: block; flex-grow: var(--r); flex-basis: calc(var(--r) * var(--alto)); overflow: hidden; background: #111; text-decoration: none; }
+.pieza i { display: block; }
+.pieza img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease, opacity .3s; }
+.pieza:hover img { transform: scale(1.03); }
+.pieza .pie-pieza { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem .8rem .6rem; color: var(--papel); font-size: .9rem; background: linear-gradient(transparent, rgba(12,11,11,.75)); opacity: 0; transition: opacity .25s; }
+.pieza:hover .pie-pieza, .pieza:focus-visible .pie-pieza { opacity: 1; }
+
+@media (max-width: 600px) { .mosaico-archivo { --alto: 8.5rem; gap: 5px; } }
