@@ -35,3 +35,16 @@ persona y el estado "Por revisar". Nada se publica solo.
 
 Después de editarlo: **Implementar → Gestionar implementaciones → editar (lápiz) →
 Versión: nueva → Implementar**. La URL no cambia.
+
+## Publicar respuestas en el sitio
+
+En la planilla, la columna **Estado** tiene tres opciones:
+
+- **Por revisar**: así llega cada respuesta. Es privada.
+- **Publicar**: aparece en la sección Pantallas del sitio. Si es video, el archivo se comparte solo para verlo, con el enlace.
+- **Descartar**: no aparece, y el archivo vuelve a ser privado.
+
+Si cambias una a Por revisar o Descartar, sale del sitio y su archivo vuelve a ser privado. Los cambios se ven en el sitio en menos de un minuto.
+Los audios nunca se comparten: el script los entrega al sitio solo mientras estén en Publicar.
+
+Después de actualizar el script, ejecuta una vez `prepararRevision` (pone la lista desplegable).

@@ -46,7 +46,7 @@ const activa = Boolean(sitio.pantallas);
     <p class="bajada no-wix">{activa
       ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'
       : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito. Cada respuesta se revisa antes de sumarse al archivo.'}</p>
-    <div class="rejilla-resp" aria-hidden="true">
+    <div class="rejilla-resp" id="respuestas" data-fuente={activa ? sitio.pantallas : ''} aria-hidden="true">
       {Array.from({ length: 6 }, () => <div class="resp">Respuesta en video</div>)}
     </div>
     <p class="nota-resp no-wix">{activa ? 'Las respuestas aparecen aquí después de ser revisadas.' : 'Aquí aparecerán las respuestas, después de ser revisadas. Todavía no recibimos respuestas.'}</p>
@@ -59,6 +59,70 @@ const activa = Boolean(sitio.pantallas);
 
   <Pantallas />
 </Base>
+
+<script>
+  // Respuestas aprobadas por Samuel (Estado "Publicar" en su planilla). Si no hay, quedan los recuadros vacíos.
+  const caja = document.getElementById('respuestas');
+  const fuente = caja?.dataset.fuente;
+  if (caja && fuente) {
+    fetch(fuente + '?accion=publicadas')
+      .then((r) => r.json())
+      .then((d) => {
+        const lista = (d && d.ok && Array.isArray(d.respuestas)) ? d.respuestas : [];
+        if (!lista.length) return;
+        caja.replaceChildren();
+        caja.removeAttribute('aria-hidden');
+        caja.classList.add('con-respuestas');
+        const nota = document.querySelector('.nota-resp');
+        if (nota) nota.textContent = 'Respuestas de visitantes, revisadas antes de publicarse.';
+        const limpio = (v) => String(v || '').replace(/[^-\w]/g, '');
+        lista.forEach((r) => {
+          const el = document.createElement('figure');
+          el.className = 'resp resp-' + r.tipo;
+          if (r.tipo === 'video') {
+            const f = document.createElement('iframe');
+            f.src = 'https://drive.google.com/file/d/' + limpio(r.id) + '/preview';
+            f.title = 'Respuesta en video';
+            f.loading = 'lazy';
+            f.allow = 'autoplay; fullscreen';
+            f.setAttribute('allowfullscreen', '');
+            el.append(f);
+          } else if (r.tipo === 'audio') {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'boton';
+            b.textContent = 'Escuchar respuesta';
+            b.addEventListener('click', () => {
+              b.disabled = true;
+              b.textContent = 'Cargando…';
+              fetch(fuente + '?accion=audio&id=' + encodeURIComponent(limpio(r.id)))
+                .then((x) => x.json())
+                .then((a) => {
+                  if (!a.ok) throw new Error();
+                  const bytes = Uint8Array.from(atob(a.datos), (c) => c.charCodeAt(0));
+                  const audio = document.createElement('audio');
+                  audio.controls = true;
+                  audio.setAttribute('playsinline', '');
+                  audio.src = URL.createObjectURL(new Blob([bytes], { type: a.mime }));
+                  b.replaceWith(audio);
+                  audio.play().catch(() => {});
+                })
+                .catch(() => { b.disabled = false; b.textContent = 'No se pudo cargar. Reintentar'; });
+            });
+            const t = document.createElement('figcaption');
+            t.textContent = 'Respuesta en voz';
+            el.append(t, b);
+          } else {
+            const q = document.createElement('blockquote');
+            q.textContent = r.texto;
+            el.append(q);
+          }
+          caja.append(el);
+        });
+      })
+      .catch(() => {});
+  }
+</script>
 
 <script>
   const gal = document.getElementById('galeria')!;

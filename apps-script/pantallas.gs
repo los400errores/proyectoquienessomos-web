@@ -36,11 +36,25 @@ function configurar() {
   hoja.appendRow(['Fecha', 'Tipo', 'Archivo', 'Respuesta escrita', 'Duración (s)', 'Tamaño (MB)', 'Aceptó condiciones', 'Texto aceptado', 'Estado']);
   hoja.setFrozenRows(1);
   props.setProperties({ CARPETA: porRevisar.getId(), PLANILLA: planilla.getId() });
+  ponerListaDeEstados(hoja);
   Logger.log('Listo. Carpeta "Pantallas/Por revisar" y planilla "Pantallas – registro" creadas en tu Drive (privadas).');
 }
 
-function doGet() {
-  return respuesta({ ok: true, servicio: 'pantallas' });
+/**
+ * Lo que el sitio puede leer. Solo entrega respuestas con Estado "Publicar":
+ *  ?accion=publicadas        lista de respuestas aprobadas (sin datos de la planilla)
+ *  ?accion=audio&id=...      el audio de una respuesta aprobada
+ */
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  try {
+    if (p.accion === 'publicadas') return respuesta({ ok: true, respuestas: publicadas() });
+    if (p.accion === 'audio') return audioPublicado(String(p.id || ''));
+    return respuesta({ ok: true, servicio: 'pantallas' });
+  } catch (err) {
+    console.error(err);
+    return error('No pudimos leer las respuestas.');
+  }
 }
 
 function doPost(e) {
@@ -121,4 +135,96 @@ function respuesta(obj) {
 }
 function error(mensaje) {
   return respuesta({ ok: false, error: mensaje });
+}
+
+// ---------- Revisión y publicación ----------
+// En la planilla, la columna "Estado" tiene tres opciones:
+//   Por revisar: queda privada (así llega cada respuesta).
+//   Publicar:    se muestra en el sitio; el video o audio se comparte solo para verlo.
+//   Descartar:   no se muestra y el archivo vuelve a ser privado.
+// Los cambios se aplican solos la próxima vez que alguien abre el sitio (en menos de un minuto).
+// Para aplicarlos al tiro, ejecuta aplicarRevision() desde el editor.
+
+const ESTADOS = ['Por revisar', 'Publicar', 'Descartar'];
+const COL = { fecha: 1, tipo: 2, archivo: 3, texto: 4, estado: 9 };
+
+/** Ejecuta esto UNA vez después de actualizar el script: agrega la lista desplegable y aplica los estados. */
+function prepararRevision() {
+  const hoja = hojaRegistro();
+  ponerListaDeEstados(hoja);
+  aplicarRevision();
+  Logger.log('Listo. En la columna Estado ya puedes elegir Por revisar, Publicar o Descartar.');
+}
+
+function ponerListaDeEstados(hoja) {
+  const regla = SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(false).build();
+  hoja.getRange(2, COL.estado, Math.max(hoja.getMaxRows() - 1, 1), 1).setDataValidation(regla);
+}
+
+function hojaRegistro() {
+  return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('PLANILLA')).getSheets()[0];
+}
+
+function idDeArchivo(enlace) {
+  const m = String(enlace || '').match(/[-\w]{25,}/);
+  return m ? m[0] : '';
+}
+
+/** Lee la planilla, deja compartido solo lo aprobado y devuelve la lista pública. */
+function aplicarRevision() {
+  const hoja = hojaRegistro();
+  const filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, COL.estado).getValues() : [];
+  const props = PropertiesService.getScriptProperties();
+  const compartidos = JSON.parse(props.getProperty('COMPARTIDOS') || '{}');
+  const lista = [], ahora = {};
+  filas.forEach(function (f) {
+    const estado = String(f[COL.estado - 1]).trim();
+    const tipo = String(f[COL.tipo - 1]);
+    const id = idDeArchivo(f[COL.archivo - 1]);
+    if (estado !== 'Publicar') return;
+    if (tipo === 'texto') {
+      const texto = String(f[COL.texto - 1] || '').trim();
+      if (texto) lista.push({ tipo: 'texto', texto: texto, fecha: fechaCorta(f[COL.fecha - 1]) });
+    } else if (id) {
+      ahora[id] = tipo;
+      lista.push({ tipo: tipo, id: id, fecha: fechaCorta(f[COL.fecha - 1]) });
+    }
+  });
+  // Compartir lo aprobado (solo ver, con el enlace) y volver a privado lo que ya no lo está.
+  Object.keys(ahora).forEach(function (id) {
+    if (ahora[id] === 'video' && !compartidos[id]) DriveApp.getFileById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  });
+  Object.keys(compartidos).forEach(function (id) {
+    if (!ahora[id] || ahora[id] !== 'video') {
+      try { DriveApp.getFileById(id).setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (err) { console.error(err); }
+    }
+  });
+  const nuevos = {};
+  Object.keys(ahora).forEach(function (id) { if (ahora[id] === 'video') nuevos[id] = 1; });
+  props.setProperty('COMPARTIDOS', JSON.stringify(nuevos));
+  props.setProperty('PUBLICADAS', JSON.stringify(ahora));
+  lista.reverse(); // la más nueva primero
+  CacheService.getScriptCache().put('publicadas', JSON.stringify(lista), 60);
+  return lista;
+}
+
+function publicadas() {
+  const guardada = CacheService.getScriptCache().get('publicadas');
+  if (guardada) return JSON.parse(guardada);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return aplicarRevision(); } finally { lock.releaseLock(); }
+}
+
+/** Entrega el audio solo si su respuesta está aprobada. El archivo sigue privado en tu Drive. */
+function audioPublicado(id) {
+  publicadas();
+  const aprobadas = JSON.parse(PropertiesService.getScriptProperties().getProperty('PUBLICADAS') || '{}');
+  if (!id || aprobadas[id] !== 'audio') return error('No disponible.');
+  const blob = DriveApp.getFileById(id).getBlob();
+  return respuesta({ ok: true, mime: blob.getContentType(), datos: Utilities.base64Encode(blob.getBytes()) });
+}
+
+function fechaCorta(f) {
+  return f instanceof Date ? Utilities.formatDate(f, 'America/Santiago', 'yyyy-MM-dd') : '';
 }

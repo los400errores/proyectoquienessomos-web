@@ -243,6 +243,12 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 /* Recuadros de Pantallas */
 .rejilla-resp { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 1.5rem; }
 .resp { aspect-ratio: 9 / 14; background: #1b1919; border: 1px dashed #3a3636; display: grid; place-content: center; text-align: center; color: #8d8585; font-size: .9rem; padding: 10px; }
+.con-respuestas .resp { border-style: solid; color: #f2eeee; padding: 0; margin: 0; overflow: hidden; }
+.con-respuestas .resp-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.con-respuestas .resp-audio, .con-respuestas .resp-texto { padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: .8rem; }
+.con-respuestas .resp-audio figcaption { color: #8d8585; font-size: .85rem; }
+.con-respuestas .resp-audio audio { width: 100%; }
+.con-respuestas .resp-texto blockquote { margin: 0; font-size: 1rem; line-height: 1.45; text-align: left; overflow-y: auto; max-height: 100%; white-space: pre-line; }
 .nota-resp { color: #8d8585; font-size: .9rem; margin-top: .75rem; }
 .nota-tarifa { font-size: .9rem; color: var(--suave); margin-top: 1rem; max-width: 42rem; }
 .sub-niveles { margin-top: 2.5rem; }
