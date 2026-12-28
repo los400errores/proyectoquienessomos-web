@@ -22,4 +22,11 @@ export const novedades = [
     enlace: 'proyectos/exhibicion-2025',
     foto: 'textos-pared.jpg', // la pared de papeles de la exhibición, sin el título
   },
+  {
+    etiqueta: 'Programas',
+    titulo: 'Lleva Quiénes Somos a tu institución o empresa',
+    texto: 'Con el programa Exposiciones de Identidad creamos, diseñamos y producimos exposiciones con relatos reales de una comunidad o territorio.',
+    enlace: 'programas',
+    foto: 'programa-exposiciones.jpg',
+  },
 ];

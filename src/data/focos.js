@@ -33,6 +33,8 @@ export const focos = {
   'exhibicion-2025.jpg': { w: 1400, h: 933, x: 50, y: 50 },
   'portada.jpg': { w: 1200, h: 742, x: 50, y: 40 },
   'seleccion-descarte.jpg': { w: 787, h: 1400, x: 50, y: 42 },
+  'programa-exposiciones.jpg': { w: 689, h: 998, x: 80, y: 40 },
+  'programa-cousino-2025.jpg': { w: 1125, h: 631, x: 50, y: 45 },
   'afiche-santiago.jpg': { w: 828, h: 1036, x: 50, y: 52 },
   'afiche-seleccion-descarte.jpg': { w: 1000, h: 1333, x: 50, y: 30 },
 };

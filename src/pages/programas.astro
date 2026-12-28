@@ -1,8 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
-import { sitio } from '../data/sitio.js';
-// Texto tomado tal cual del sitio Wix (página /exposiciones-de-identidad).
+import { sitio, url } from '../data/sitio.js';
+// El título, la bajada y el correo vienen tal cual del sitio Wix (página /exposiciones-de-identidad).
+// Lo demás viene del PDF "Programa Exposiciones de Identidad" de Samuel (va subrayado con .no-wix).
+const como = [
+  ['Enfoque documental', 'registramos relatos reales y espontáneos, sin guiones.'],
+  ['Respeto por cada historia', 'no intervenimos los relatos, resguardamos el valor y complejidad de cada uno.'],
+  ['Proceso humano', 'velamos por la comodidad de las personas en el proceso de registro y el cuidado de su contexto.'],
+  ['Diseñamos una experiencia', 'pensamos las exposiciones de tal forma que exista una relación entre las piezas y la audiencia.'],
+];
+const fases = ['Desarrollo conceptual y curatorial', 'Registro audiovisual de testimonios', 'Registro fotográfico — retratos', 'Curaduría y guion expositivo', 'Diseño expositivo', 'Producción y montaje', 'Registro final del proyecto'];
+const quienes = ['Instituciones culturales', 'Municipalidades', 'Fundaciones', 'Universidades', 'Organizaciones', 'Empresas'];
+const valor = ['Encuentro y reflexión', 'Empatía y/o identificación', 'Sentido de pertenencia', 'Amplificación de voces', 'Vínculo con comunidades', 'Memoria colectiva'];
+const cousino = ['Proyección de dos/tres horas de testimonios', 'Exhibición de 40 retratos + frase representativa de cada uno', 'Instalación: ¿Quién eres? y Descartes de obra', 'Participación de los visitantes', 'Conversación/interacción audiencia y autor'];
 ---
 <Base titulo="Programas" descripcion="Exposiciones documentales que abordan la identidad a partir de relatos reales de una comunidad o territorio.">
   <section class="seccion dos">
@@ -12,6 +23,50 @@ import { sitio } from '../data/sitio.js';
       <p class="bajada">Exposiciones documentales que abordan la identidad a partir de relatos reales de una comunidad o territorio, que se configuran como instancias de reflexión y conexión entre quienes fueron retratados, sus historias y la audiencia.</p>
       <p>Escríbenos a <a href={`mailto:${sitio.correo}?subject=Programas`}>{sitio.correo}</a></p>
     </div>
-    <Foto archivo="exposiciones-de-identidad.jpg" alt="Exposición de identidad" />
+    <Foto archivo="programa-exposiciones.jpg" alt="Programa Exposiciones de Identidad" proporcion="689 / 998" />
+  </section>
+
+  <section class="seccion programa no-wix">
+    <div class="dos">
+      <div>
+        <p class="antetitulo">02. Qué hacemos</p>
+        <p class="bajada">Creamos, diseñamos y producimos exposiciones que llevan relatos reales a experiencias que integran registro documental, mirada autoral y lenguaje visual.</p>
+      </div>
+      <div>
+        <p class="antetitulo">03. Cómo trabajamos</p>
+        <ul class="lista-programa">
+          {como.map(([t, d]) => <li><strong>{t}:</strong> {d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion programa no-wix">
+    <div class="tres-programa">
+      <div>
+        <p class="antetitulo">04. Fases</p>
+        <ul class="lista-programa">{fases.map((f) => <li>{f}</li>)}</ul>
+        <p class="nota-tarifa">*Cada exposición se diseña, desde su concepto, en función de cada proyecto y su contexto y se adapta a los distintos espacios, escalas y públicos.</p>
+      </div>
+      <div>
+        <p class="antetitulo">05. Para quiénes</p>
+        <ul class="lista-programa">{quienes.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <div>
+        <p class="antetitulo">06. Valor</p>
+        <ul class="lista-programa">{valor.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion dos programa no-wix">
+    <Foto archivo="programa-cousino-2025.jpg" alt="Visitantes frente a los retratos de la exposición en el Museo Palacio Cousiño" proporcion="16 / 9" />
+    <div>
+      <p class="antetitulo">Exposición de identidad</p>
+      <h2>Museo Palacio Cousiño</h2>
+      <p class="etiqueta">Santiago / Mayo 2025 · Fondart Nacional</p>
+      <ul class="lista-programa">{cousino.map((f) => <li>{f}</li>)}</ul>
+      <a class="boton" href={url('proyectos/exhibicion-2025')}>Ver la exhibición 2025</a>
+    </div>
   </section>
 </Base>

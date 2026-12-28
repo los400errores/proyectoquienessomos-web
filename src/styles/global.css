@@ -312,3 +312,10 @@ dialog.grabar { overflow-y: auto; }
 .carta p { max-width: 44rem; }
 .carta .llamado { font-family: var(--titulos); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.2; margin-top: 1.5rem; }
 .nota-pago { font-size: .9rem; color: var(--suave); max-width: 42rem; }
+
+/* Programa Exposiciones de Identidad */
+.programa .antetitulo { margin-bottom: .8rem; }
+.lista-programa { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.lista-programa li { padding: .45rem 0; border-top: 1px solid var(--linea, #d9d2d2); }
+.lista-programa li:last-child { border-bottom: 1px solid var(--linea, #d9d2d2); }
+.tres-programa { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
