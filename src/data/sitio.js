@@ -10,7 +10,7 @@ export const sitio = {
   // apps-script/LEEME.md). Mientras esté vacía, Pantallas se muestra como "muy pronto".
   pantallas: 'https://script.google.com/macros/s/AKfycbwUuTuKSabE03t28Q_--0sZJ51gZNRah_TYzWUQUmB9tu3PHhEdznGusTz6UwFTHVHj/exec',
   // true cuando el script instalado es la versión con 'Solo voz' (apps-script/pantallas.gs de hoy).
-  pantallasVoz: false,
+  pantallasVoz: true,
   cifras: [
     { valor: '10', texto: 'años escuchando a Santiago (2016–2026)' },
     { valor: '800+', texto: 'testimonios audiovisuales en el archivo' },
