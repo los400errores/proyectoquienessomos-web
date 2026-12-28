@@ -1,4 +1,5 @@
 ---
+import Comentarios from '../components/Comentarios.astro';
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { sitio, url } from '../data/sitio.js';
@@ -60,7 +61,7 @@ const cousino = ['Proyección de dos/tres horas de testimonios', 'Exhibición de
   </section>
 
   <section class="seccion dos programa no-wix">
-    <Foto archivo="programa-cousino-2025.jpg" alt="Visitantes frente a los retratos de la exposición en el Museo Palacio Cousiño" proporcion="16 / 9" />
+    <div class="con-barra"><Foto archivo="programa-cousino-2025.jpg" alt="Visitantes frente a los retratos de la exposición en el Museo Palacio Cousiño" proporcion="16 / 9" /></div>
     <div>
       <p class="antetitulo">Exposición de identidad</p>
       <h2>Museo Palacio Cousiño</h2>
@@ -69,4 +70,5 @@ const cousino = ['Proyección de dos/tres horas de testimonios', 'Exhibición de
       <a class="boton" href={url('proyectos/exhibicion-2025')}>Ver la exhibición 2025</a>
     </div>
   </section>
+  <Comentarios usuarios={['rebe_id', 'bryanponsk']} />
 </Base>

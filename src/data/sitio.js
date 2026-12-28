@@ -34,6 +34,7 @@ export const menu = [
     sub: [
       { href: 'proyectos', texto: 'Obras' },
       { href: 'proyectos/colaboraciones', texto: 'Colaboraciones' },
+      { href: 'proyectos/textos', texto: 'Textos' },
     ],
   },
   { href: 'programas', texto: 'Programas' },

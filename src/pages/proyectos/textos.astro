@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../data/sitio.js';
+import { textos } from '../../data/textos.js';
+const alt = (t) => `Papel escrito a mano pegado en la ciudad: “${t.dice}”`;
+---
+<Base titulo="Textos en la ciudad" descripcion="Las respuestas de Espejos vuelven a la calle tras la experiencia en “Una exhibición de Quiénes Somos y ReSources”.">
+  <section class="seccion">
+    <p class="antetitulo"><a href={url('proyectos')}>Obras</a></p>
+    <h1><mark class="obra">Textos</mark> en la ciudad.</h1>
+    <p class="bajada">Las respuestas de Espejos vuelven a la calle tras la experiencia en “<mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark>”. Cada papel, escrito a mano, vuelve a la calle.</p>
+  </section>
+  <section class="seccion">
+    <ul class="galeria-textos">
+      {textos.map((t, i) => (
+        <li class={i === 0 ? 'con-barra' : undefined}>
+          <a href={url(`fotos/textos/${t.foto}.jpg`)} data-i={i}>
+            <img src={url(`fotos/textos/${t.foto}-mini.jpg`)} alt={alt(t)} width="640" height="800" loading={i < 3 ? 'eager' : 'lazy'} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <dialog class="visor-textos" aria-label="Foto ampliada">
+    <img alt="" />
+    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <button type="button" class="ant" aria-label="Foto anterior">←</button>
+    <button type="button" class="sig" aria-label="Foto siguiente">→</button>
+  </dialog>
+</Base>
+<script>
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.galeria-textos a')];
+  const visor = document.querySelector<HTMLDialogElement>('.visor-textos')!;
+  const img = visor.querySelector('img')!;
+  let actual = 0;
+  const mostrar = (i: number) => {
+    actual = (i + enlaces.length) % enlaces.length;
+    const a = enlaces[actual];
+    img.src = a.href;
+    img.alt = a.querySelector('img')!.alt;
+  };
+  enlaces.forEach((a, i) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    mostrar(i);
+    visor.showModal();
+  }));
+  visor.querySelector('.cerrar')!.addEventListener('click', () => visor.close());
+  visor.querySelector('.ant')!.addEventListener('click', () => mostrar(actual - 1));
+  visor.querySelector('.sig')!.addEventListener('click', () => mostrar(actual + 1));
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(actual - 1);
+    if (e.key === 'ArrowRight') mostrar(actual + 1);
+  });
+  // Deslizar en celular
+  let x0 = 0;
+  visor.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+</script>

@@ -1,6 +1,7 @@
 // Encuadre de cada foto de public/fotos/: tamaño y punto del rostro (x, y en % de la foto).
 // Para una foto nueva, agrega su línea; si falta, se centra.
 export const focos = {
+  'textos/texto-01.jpg': { w: 1600, h: 2000, x: 50, y: 43 },
   'textos-pared.jpg': { w: 602, h: 933, x: 50, y: 40 },
   'archivo/las-condes.jpg': { w: 1200, h: 675, x: 50, y: 45 },
   'colab-todo-por-la-meta.jpg': { w: 559, h: 756, x: 50, y: 50 },
@@ -25,7 +26,7 @@ export const focos = {
   'archivo/san-felipe.jpg': { w: 1200, h: 801, x: 50, y: 40 },
   'archivo/san-vicente.jpg': { w: 801, h: 1200, x: 51, y: 24 },
   'archivo/santiago-centro.jpg': { w: 1200, h: 801, x: 50, y: 30 },
-  'archivo/sesiones.jpg': { w: 960, h: 1200, x: 55, y: 75 },
+  'archivo/sesiones.jpg': { w: 1440, h: 810, x: 46, y: 22 },
   'archivo/te-falta-calle.jpg': { w: 1080, h: 1080, x: 62, y: 72 },
   'archivo/temuco.jpg': { w: 1200, h: 742, x: 50, y: 40 },
   'colab-te-falta-calle.jpg': { w: 1080, h: 1080, x: 62, y: 72 },

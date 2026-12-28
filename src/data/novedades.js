@@ -1,34 +1,29 @@
-// Novedades de la portada "Quiénes somos", la más nueva primero.
+// Novedades de la columna lateral de la portada "Quiénes somos", la más nueva primero.
 // Para sumar una, agrega un objeto al comienzo de la lista.
-//   etiqueta: texto corto sobre el título; titulo; texto; enlace (ruta interna o https://);
-//   foto (opcional, de public/fotos/); portadaNegra (opcional): recuadro negro con esa frase en vez de foto.
-import { sitio } from './sitio.js';
-const pantallasActiva = Boolean(sitio.pantallas);
-
+//   titulo y texto: admiten <mark class="obra">…</mark> para el nombre de una obra (resaltado amarillo);
+//   enlace (ruta interna o https://); foto (de public/fotos/) o rostros (mosaico de fotos del archivo).
 export const novedades = [
   {
-    etiqueta: pantallasActiva ? 'Nuevo' : 'Muy pronto',
-    titulo: 'Pantallas: ¿quién eres?, desde tu celular o tu computador',
-    texto: pantallasActiva
-      ? 'Ahora puedes responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito.'
-      : 'Muy pronto podrás responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito.',
+    titulo: '<mark class="obra">Pantallas</mark>: ¿quién eres?',
+    texto: '100% digital. Responde la pregunta de Quiénes Somos desde tu casa, en tu celular o computador: con un video, con tu voz o por escrito. Tu testimonio es parte del archivo.',
     enlace: '#pantallas-portada',
-    portadaNegra: '¿Quién eres?',
     // Rostros del archivo (no respuestas de visitantes, que pueden retirarse).
-    rostros: ['archivo/nunoa.jpg', 'archivo/lota.jpg', 'archivo/independencia.jpg', 'archivo/barrio-franklin.jpg'],
+    rostros: ['archivo/nunoa.jpg', 'archivo/lota.jpg', 'archivo/independencia.jpg', 'archivo/barrio-franklin.jpg', 'archivo/cerro-chuno-arica.jpg', 'archivo/temuco.jpg'],
+    rotulo: '¿Quién eres?',
   },
   {
-    etiqueta: 'Exposición',
-    titulo: 'Textos',
-    texto: 'Las respuestas escritas a mano en la exhibición de 2025 salen a la calle: los textos se pegan en la ciudad y se exponen en nuestras redes sociales.',
-    enlace: 'proyectos/exhibicion-2025',
-    foto: 'textos-pared.jpg', // la pared de papeles de la exhibición, sin el título
+    titulo: '<mark class="obra">Textos</mark> en la ciudad.',
+    texto: 'Las respuestas de Espejos vuelven a la calle tras la experiencia en “<mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark>”. Cada papel, escrito a mano, vuelve a la calle.',
+    enlace: 'proyectos/textos',
+    foto: 'textos/texto-01.jpg',
+    alta: true, // 4:3 para que se lea el papel completo
+    alt: 'Papel escrito a mano pegado en un muro: “Solo trato de ser buena persona”',
   },
   {
-    etiqueta: 'Programas',
-    titulo: 'Lleva Quiénes Somos a tu institución o empresa',
-    texto: 'Con el programa Exposiciones de Identidad creamos, diseñamos y producimos exposiciones con relatos reales de una comunidad o territorio.',
+    titulo: 'Quiénes Somos en tu empresa o institución',
+    texto: 'Con el programa Exposiciones de Identidad creamos, diseñamos y producimos exhibiciones con los relatos reales de tu comunidad o territorio.',
     enlace: 'programas',
-    foto: 'programa-exposiciones.jpg',
+    foto: 'programa-cousino-2025.jpg',
+    alt: 'Visitantes en la exhibición del Museo Palacio Cousiño',
   },
 ];

@@ -1,4 +1,5 @@
 ---
+import Comentarios from '../components/Comentarios.astro';
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { sitio, url } from '../data/sitio.js';
@@ -50,10 +51,11 @@ import Donar from '../components/Donar.astro';
     </div>
     <Foto archivo="historia.jpg" alt="Rodaje en las calles de Santiago" proporcion="4 / 5" />
   </section>
+  <Comentarios usuarios={['arynauta', 'luis_barrales']} />
 
   <div class="oscura">
     <section class="seccion">
-      <h2>Una exhibición de Quiénes Somos y ReSources (2025)</h2>
+      <h2><mark class="obra">Una exhibición de Quiénes Somos y ReSources</mark> (2025)</h2>
       <p>Quiénes Somos se ha caracterizado por trabajar en colaboración con otros proyectos y entidades y, en ese contexto, nos asociamos a <a href="https://www.resourcestheproject.com/" rel="noopener">ReSources The Project</a> para levantar una exposición en la Galería Cava del Museo Palacio Cousiño, en Santiago. En ella desplegamos 10 años de historia de ReSources y el registro de cientos de testimonios de Quiénes Somos en video, fotografía e instalación.</p>
       <p>Una exhibición de Quiénes Somos y ReSources, que se presentó durante un mes, convocó a miles de personas, a quienes se les invitó a participar y reflexionar in situ con las preguntas “¿quién eres?” y “¿qué es el desperdicio?”. Ese registro de puño y letra de las personas que visitaron la muestra, finalmente, quedó para la historia.</p>
       <p>La exposición fue financiada por el FONDART NACIONAL 2025 del Ministerio de las Culturas, las Artes y el Patrimonio.</p>
