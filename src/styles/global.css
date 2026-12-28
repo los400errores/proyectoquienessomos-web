@@ -292,3 +292,5 @@ dialog.grabar { overflow-y: auto; }
 .portada-negra { aspect-ratio: 16 / 10; background: var(--tinta); color: var(--papel); display: grid; place-content: center; font-family: var(--titulos); font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.8rem); text-align: center; }
 @media (max-width: 520px) { .novedad { grid-template-columns: 1fr; } }
 .carta p { max-width: 44rem; }
+.carta .llamado { font-family: var(--titulos); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.2; margin-top: 1.5rem; }
+.nota-pago { font-size: .9rem; color: var(--suave); max-width: 42rem; }
