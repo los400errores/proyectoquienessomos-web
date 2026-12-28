@@ -10,8 +10,8 @@ export const novedades = [
     etiqueta: pantallasActiva ? 'Nuevo' : 'Muy pronto',
     titulo: 'Pantallas: ¿quién eres?, desde tu celular o tu computador',
     texto: pantallasActiva
-      ? 'Ahora puedes responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito. Samuel Astorga revisa cada respuesta antes de publicarla.'
-      : 'Muy pronto podrás responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito. Samuel Astorga revisará cada respuesta antes de publicarla.',
+      ? 'Ahora puedes responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito.'
+      : 'Muy pronto podrás responder la pregunta de Quiénes Somos en este sitio: en video, solo con tu voz o por escrito.',
     enlace: '#pantallas-portada',
     portadaNegra: '¿Quién eres?',
   },

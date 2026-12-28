@@ -48,3 +48,9 @@ Si cambias una a Por revisar o Descartar, sale del sitio y su archivo vuelve a s
 Los audios nunca se comparten: el script los entrega al sitio solo mientras estén en Publicar.
 
 Después de actualizar el script, ejecuta una vez `prepararRevision` (pone la lista desplegable).
+
+## Título y portada
+
+Cada respuesta puede traer un título (el nombre o una frase que pone la persona). Queda en la columna **Título**, donde puedes corregirlo o ponerle uno a las que no tienen. Al publicar, el archivo en Drive toma ese nombre.
+Los videos traen una portada (un cuadro 4:5 con el rostro, tomado al grabar) en la columna **Portada**. Si no hay, el sitio usa la miniatura que hace Drive.
+Después de actualizar el script, ejecuta otra vez `prepararRevision` para agregar las columnas Título y Portada.

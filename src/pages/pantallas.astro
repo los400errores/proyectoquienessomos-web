@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Pantallas from '../components/Pantallas.astro';
+import { sitio, url } from '../data/sitio.js';
+const activa = Boolean(sitio.pantallas);
+---
+<Base tema="negro" titulo="Pantallas" descripcion="Respuestas de visitantes a la pregunta ¿quién eres?, en video, voz y texto.">
+  <section class="seccion pantallas todas-resp">
+    <p class="antetitulo"><a href={url('') + '#pantallas'}>¿Quién eres?</a></p>
+    <h1>Pantallas</h1>
+    <div class="filtros" role="group" aria-label="Mostrar">
+      <button type="button" class="filtro activo" data-filtro="todo">Todo</button>
+      <button type="button" class="filtro" data-filtro="video">Video</button>
+      <button type="button" class="filtro" data-filtro="audio">Voz</button>
+      <button type="button" class="filtro" data-filtro="texto">Texto</button>
+    </div>
+    <div class="collage-resp" id="respuestas" data-fuente={activa ? sitio.pantallas : ''}></div>
+    <div class="voces-resp" id="voces" hidden></div>
+    <p class="nota-resp no-wix" id="vacio" hidden>Todavía no hay respuestas publicadas.</p>
+    <div class="botones">
+      {activa && <button type="button" class="boton lleno abrir-grabar">Responder</button>}
+      <a class="boton" href={url('archivo')}>Recorrer el archivo</a>
+    </div>
+  </section>
+  <Pantallas />
+</Base>
+
+<script>
+  import { mostrarRespuestas } from '../scripts/respuestas';
+  const caja = document.getElementById('respuestas')!;
+  const voces = document.getElementById('voces')!;
+  const fuente = caja.dataset.fuente;
+  const filtrar = (f: string) => {
+    document.querySelectorAll('.filtro').forEach((b) => b.classList.toggle('activo', (b as HTMLElement).dataset.filtro === f));
+    caja.hidden = !(f === 'todo' || f === 'video') || !caja.children.length;
+    voces.hidden = f === 'video' || !voces.children.length;
+    voces.querySelectorAll('article').forEach((a) => {
+      (a as HTMLElement).hidden = !(f === 'todo' || f === 'video' || a.classList.contains(f === 'audio' ? 'voz' : 'texto'));
+    });
+    const hayAlgo = (!caja.hidden && caja.children.length) || [...voces.querySelectorAll('article')].some((a) => !(a as HTMLElement).hidden && !voces.hidden);
+    document.getElementById('vacio')!.hidden = Boolean(hayAlgo);
+  };
+  document.querySelectorAll('.filtro').forEach((b) => b.addEventListener('click', () => filtrar((b as HTMLElement).dataset.filtro!)));
+  if (fuente) mostrarRespuestas({ fuente, videos: caja, voces }).then(() => filtrar('todo'));
+  else filtrar('todo');
+</script>

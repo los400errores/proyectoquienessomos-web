@@ -3,12 +3,9 @@
 // Solo se activa cuando sitio.pantallas tiene la dirección del Apps Script (ver apps-script/LEEME.md).
 import { sitio } from '../data/sitio.js';
 const activa = Boolean(sitio.pantallas);
-// Si cambias este texto, cámbialo también en TEXTO_ACEPTADO de apps-script/pantallas.gs.
 const voz = Boolean(sitio.pantallasVoz);
-// La primera versión del script registra otro texto de aceptación y acepta hasta 25 MB.
-const acepto = voz
-  ? 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuesta, la revise y decida si la publica en este sitio o en las redes de Quiénes Somos.'
-  : 'Acepto que Quiénes Somos publique mi respuesta en su archivo, después de revisarla.';
+// Único aviso del recorrido. Si cambias este texto, cámbialo también en TEXTO_ACEPTADO de apps-script/pantallas.gs.
+const acepto = 'Acepto que Quiénes Somos revise mi respuesta y pueda publicarla en este sitio y en sus redes.';
 ---
 {activa && <dialog class="grabar" id="grabar" aria-label="Responder ¿quién eres?" data-destino={sitio.pantallas} data-max={voz ? 30 : 25}>
   <div class="dentro">
@@ -22,6 +19,7 @@ const acepto = voz
     <div id="g-grabacion">
       <div class="visor" id="g-visor">
         <video id="g-vivo" playsinline muted autoplay></video>
+        <div class="guia" id="g-guia" aria-hidden="true"><span>Centra tu rostro</span></div>
         <video id="g-repro" playsinline controls hidden></video>
         <div class="msg" id="g-msg" hidden></div>
         <div class="rec" id="g-rec"><i></i><span id="g-tiempo">0:00</span> / 1:00</div>
@@ -41,11 +39,11 @@ const acepto = voz
         <button type="button" class="boton lleno" id="g-enviar-t" disabled>Enviar</button>
       </div>
     </div>
+    <label class="titulo-resp" for="g-titulo">Tu nombre o un título <small>(opcional, se publica con tu respuesta)</small></label>
+    <input type="text" id="g-titulo" class="campo-titulo" maxlength="80" autocomplete="off" />
     <p class="estado-envio" id="g-estado" role="status" aria-live="polite"></p>
     <div class="trampa" aria-hidden="true"><label>No llenar <input id="g-web" tabindex="-1" autocomplete="off" /></label></div>
     <label class="acepto"><input type="checkbox" id="g-ok" /> {acepto}</label>
-    <p class="nota" id="g-nota">Hasta un minuto. Puedes repetir cuantas veces quieras. Nada se publica sin revisión.</p>
-    <p class="nota">Tu respuesta llega directamente a Samuel Astorga, quien la revisa antes de decidir si se publica.</p>
   </div>
 </dialog>}
 
@@ -58,6 +56,30 @@ const acepto = voz
   const MAX_MB = Number(dlg.dataset.max) || 25, MAX_S = 60;
   let modo: 'video' | 'audio' | 'texto' = 'video';
   let stream: MediaStream | null = null, mr: MediaRecorder | null = null, partes: Blob[] = [];
+  let portada = '', lienzo: HTMLCanvasElement | null = null, cuadro = 0, grabable: MediaStream | null = null;
+  // Si la cámara no entrega 4:5, se recorta al centro en un lienzo y se graba eso: el archivo queda siempre en 4:5.
+  function prepararRecorte(s: MediaStream) {
+    cancelAnimationFrame(cuadro); grabable = s;
+    const conf = s.getVideoTracks()[0]?.getSettings() ?? {};
+    const w = conf.width ?? 0, h = conf.height ?? 0;
+    if (!w || !h || Math.abs(w / h - 0.8) <= 0.02) return;
+    const c = document.createElement('canvas');
+    if (!c.captureStream) return;
+    const ch = Math.min(h, w * 5 / 4), cw = ch * 4 / 5;
+    const escala = Math.min(1, 900 / ch);
+    c.width = Math.round(cw * escala / 2) * 2; c.height = Math.round(ch * escala / 2) * 2;
+    const ctx = c.getContext('2d')!;
+    const dibujar = () => {
+      if (vivo.videoWidth) {
+        const vw = vivo.videoWidth, vh = vivo.videoHeight, rh = Math.min(vh, vw * 5 / 4), rw = rh * 4 / 5;
+        ctx.drawImage(vivo, (vw - rw) / 2, (vh - rh) / 2, rw, rh, 0, 0, c.width, c.height);
+      }
+      cuadro = requestAnimationFrame(dibujar);
+    };
+    dibujar();
+    lienzo = c;
+    grabable = new MediaStream([...c.captureStream(30).getVideoTracks(), ...s.getAudioTracks()]);
+  }
   let grabacion: Blob | null = null, enlace = '', t0 = 0, tick = 0, duracion = 0, abierto = 0, cancelado = false;
   const pasos = (n: number) => [...$('g-pasos').children].forEach((li, i) => li.classList.toggle('hecho', i < n));
   const decir = (t: string) => { estado.textContent = t; };
@@ -68,25 +90,30 @@ const acepto = voz
   };
   $('g-ok').addEventListener('change', listo);
   $('g-escrito').addEventListener('input', listo);
-  const parar = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; };
+  const parar = () => {
+    cancelAnimationFrame(cuadro); lienzo = null;
+    grabable?.getTracks().forEach((t) => t.stop()); stream?.getTracks().forEach((t) => t.stop()); stream = null; grabable = null;
+  };
   // Formato que entiende cada navegador: webm en Chrome y Firefox, mp4 en iPhone y Safari.
   const formato = (tipo: 'video' | 'audio') => {
+    // Video: MP4 primero (sirve para Instagram); WebM solo si el navegador no graba MP4.
     const op = tipo === 'video'
-      ? ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']
+      ? [...(localStorage.getItem('qs-sin-mp4') ? [] : ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4']), 'video/webm;codecs=vp8,opus', 'video/webm']
       : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
     return op.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported?.(m)) ?? '';
   };
   async function encender() {
-    pasos(0); grabacion = null; listo(); decir(''); repro.hidden = true; msg.hidden = true;
+    pasos(0); grabacion = null; portada = ''; $('g-guia').hidden = true; listo(); decir(''); repro.hidden = true; msg.hidden = true;
     $('g-acc1').hidden = false; $('g-acc2').hidden = true;
     const boton = $('g-grabar') as HTMLButtonElement; boton.disabled = false;
     parar();
     try {
       stream = await navigator.mediaDevices.getUserMedia(modo === 'video'
-        ? { video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: true }
+        // Siempre vertical 4:5: se pide así a la cámara y, si no lo entrega, prepararRecorte() lo recorta al centro.
+        ? { video: { facingMode: 'user', aspectRatio: { ideal: 0.8 }, width: { ideal: 720 }, height: { ideal: 900 }, resizeMode: 'crop-and-scale' } as MediaTrackConstraints, audio: true }
         : { audio: true });
-      if (modo === 'video') { vivo.hidden = false; vivo.srcObject = stream; }
-      else { vivo.hidden = true; msg.hidden = false; msg.textContent = 'Te escuchamos. Pulsa Grabar y responde: ¿quién eres?'; }
+      if (modo === 'video') { vivo.hidden = false; vivo.srcObject = stream; $('g-guia').hidden = false; prepararRecorte(stream); }
+      else { grabable = stream; vivo.hidden = true; msg.hidden = false; msg.textContent = 'Te escuchamos. Pulsa Grabar y responde: ¿quién eres?'; }
     } catch {
       vivo.hidden = true; boton.disabled = true; msg.hidden = false;
       msg.textContent = modo === 'video'
@@ -95,11 +122,15 @@ const acepto = voz
     }
   }
   function revisar() {
-    pasos(2); parar(); vivo.hidden = true; msg.hidden = true;
+    pasos(2); parar(); vivo.hidden = true; msg.hidden = true; $('g-guia').hidden = true;
     if (grabacion) { enlace && URL.revokeObjectURL(enlace); enlace = URL.createObjectURL(grabacion); repro.src = enlace; repro.hidden = false; }
     $('g-acc1').hidden = true; $('g-acc2').hidden = false; listo();
     if (grabacion && grabacion.size > MAX_MB * 1048576) decir('La grabación quedó muy pesada. Prueba una respuesta más corta.');
-    if (grabacion && grabacion.size < 2000) { grabacion = null; listo(); decir('La grabación quedó vacía. Pulsa Repetir e inténtalo otra vez.'); }
+    if (grabacion && grabacion.size < 2000) {
+      // Si un navegador dice que graba MP4 pero entrega un archivo vacío, la próxima vez usa WebM.
+      if (grabacion.type.includes('mp4') && modo === 'video') localStorage.setItem('qs-sin-mp4', '1');
+      grabacion = null; listo(); decir('La grabación quedó vacía. Pulsa Repetir e inténtalo otra vez.');
+    }
   }
   function terminar() {
     clearInterval(tick); rec.classList.remove('on'); $('g-grabar').textContent = 'Grabar';
@@ -114,13 +145,15 @@ const acepto = voz
     const opciones: MediaRecorderOptions = { audioBitsPerSecond: 96_000 };
     if (modo === 'video') opciones.videoBitsPerSecond = 1_200_000;
     if (mime) opciones.mimeType = mime;
-    try { mr = new MediaRecorder(stream, opciones); } catch { mr = new MediaRecorder(stream); }
+    const origen = grabable ?? stream;
+    try { mr = new MediaRecorder(origen, opciones); } catch { mr = new MediaRecorder(origen); }
     mr.ondataavailable = (e) => { if (e.data.size) partes.push(e.data); };
     mr.onstop = () => {
       if (cancelado) return;
       const tipo = (mr!.mimeType || mime || (modo === 'video' ? 'video/mp4' : 'audio/mp4'));
       grabacion = new Blob(partes, { type: tipo }); revisar();
     };
+    if (modo === 'video') { setTimeout(tomarPortada, 1500); }
     mr.start(1000); t0 = Date.now(); rec.classList.add('on'); $('g-grabar').textContent = 'Detener';
     tick = window.setInterval(() => {
       const s = Math.min(MAX_S, Math.floor((Date.now() - t0) / 1000));
@@ -128,6 +161,17 @@ const acepto = voz
       if (s >= MAX_S) terminar();
     }, 250);
   });
+  // Portada del video: un cuadro 4:5 del centro de la imagen (lo mismo que se ve en el recuadro).
+  function tomarPortada() {
+    if (!rec.classList.contains('on') || !vivo.videoWidth) return;
+    const w = vivo.videoWidth, h = vivo.videoHeight;
+    const ch = Math.min(h, w * 5 / 4), cw = ch * 4 / 5;
+    const lienzo = document.createElement('canvas');
+    lienzo.width = 640; lienzo.height = 800;
+    lienzo.getContext('2d')!.drawImage(vivo, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, 640, 800);
+    const t = lienzo.toDataURL('image/jpeg', 0.82);
+    portada = t.slice(t.indexOf('base64,') + 7);
+  }
   $('g-repetir').addEventListener('click', encender);
   function cambiarModo(nuevo: typeof modo) {
     modo = nuevo; cancelado = true; clearInterval(tick); rec.classList.remove('on');
@@ -135,7 +179,6 @@ const acepto = voz
     document.querySelectorAll('.grabar .modo').forEach((b) => b.classList.toggle('activo', (b as HTMLElement).dataset.modo === nuevo));
     const escribir = nuevo === 'texto';
     $('g-grabacion').hidden = escribir; $('g-texto').hidden = !escribir; $('g-pasos').hidden = escribir;
-    $('g-nota').textContent = escribir ? 'Hasta 600 caracteres. Nada se publica sin revisión.' : 'Hasta un minuto. Puedes repetir cuantas veces quieras. Nada se publica sin revisión.';
     decir('');
     if (escribir) { parar(); listo(); } else encender();
   }
@@ -152,6 +195,8 @@ const acepto = voz
         texto: escrito ? ($('g-escrito') as HTMLTextAreaElement).value.trim() : '',
         mime: escrito ? '' : grabacion?.type ?? '', duracion: escrito ? 0 : duracion,
         datos: !escrito && grabacion ? await aBase64(grabacion) : '',
+        titulo: ($('g-titulo') as HTMLInputElement).value.trim().slice(0, 80),
+        portada: !escrito && modo === 'video' ? portada : '',
       };
       const r = await fetch(destino, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) });
       const j = await r.json();
@@ -159,7 +204,7 @@ const acepto = voz
       parar(); dlg.close();
       const h1 = document.querySelector('.pregunta h1'); if (h1) h1.textContent = 'Gracias.';
       document.querySelectorAll('.abrir-grabar').forEach((b) => (b.textContent = 'Responder otra vez'));
-      ($('g-ok') as HTMLInputElement).checked = false; ($('g-escrito') as HTMLTextAreaElement).value = '';
+      ($('g-ok') as HTMLInputElement).checked = false; ($('g-escrito') as HTMLTextAreaElement).value = ''; ($('g-titulo') as HTMLInputElement).value = '';
     } catch {
       decir('No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.');
     } finally { boton.textContent = 'Enviar'; listo(); }

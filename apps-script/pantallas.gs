@@ -11,6 +11,8 @@ const LIMITES = {
   maxMB: 30,            // tamaño máximo de la grabación ya decodificada
   maxSegundos: 65,      // duración máxima declarada (el sitio corta a los 60)
   maxTexto: 600,        // caracteres de una respuesta escrita
+  maxTitulo: 80,        // caracteres del título que pone la persona
+  maxPortadaKB: 400,    // tamaño máximo de la imagen de portada de un video
   minSegundos: 3,       // menos que esto desde abrir el formulario = robot
   porHora: 30,          // envíos aceptados por hora, en total
   porDia: 150           // envíos aceptados por día, en total
@@ -34,7 +36,7 @@ function configurar() {
   DriveApp.getFileById(planilla.getId()).moveTo(raiz);
   const hoja = planilla.getSheets()[0];
   hoja.setName('Envíos');
-  hoja.appendRow(['Fecha', 'Tipo', 'Archivo', 'Respuesta escrita', 'Duración (s)', 'Tamaño (MB)', 'Aceptó condiciones', 'Texto aceptado', 'Estado']);
+  hoja.appendRow(ENCABEZADOS);
   hoja.setFrozenRows(1);
   props.setProperties({ CARPETA: porRevisar.getId(), PLANILLA: planilla.getId() });
   ponerListaDeEstados(hoja);
@@ -73,9 +75,11 @@ function doPost(e) {
     const carpeta = DriveApp.getFolderById(props.getProperty('CARPETA'));
     const hoja = SpreadsheetApp.openById(props.getProperty('PLANILLA')).getSheets()[0];
     const fecha = new Date();
-    const nombreBase = Utilities.formatDate(fecha, 'America/Santiago', 'yyyy-MM-dd_HH-mm-ss') + '_' + Utilities.getUuid().slice(0, 6);
+    let nombreBase = Utilities.formatDate(fecha, 'America/Santiago', 'yyyy-MM-dd_HH-mm-ss') + '_' + Utilities.getUuid().slice(0, 6);
 
-    let archivo = '', texto = '', mb = '', duracion = '';
+    let archivo = '', texto = '', mb = '', duracion = '', portada = '';
+    const titulo = limpiarTitulo(d.titulo);
+    if (titulo) nombreBase += ' ' + titulo.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
 
     if (d.tipo === 'texto') {
       texto = String(d.texto || '').trim();
@@ -95,9 +99,19 @@ function doPost(e) {
       const f = carpeta.createFile(blob);       // hereda los permisos de la carpeta: privado
       archivo = f.getUrl();
       mb = (bytes.length / 1048576).toFixed(1);
+      // Portada del video: un cuadro con el rostro, tomado en el navegador al grabar.
+      const p64 = String(d.portada || '');
+      if (d.tipo === 'video' && p64 && p64.length < LIMITES.maxPortadaKB * 1024 * 4 / 3) {
+        try {
+          const img = Utilities.base64Decode(p64);
+          if (img.length > 2 && img[0] === -1 && img[1] === -40) { // empieza como un JPEG
+            portada = carpeta.createFile(Utilities.newBlob(img, 'image/jpeg', nombreBase + ' (portada).jpg')).getUrl();
+          }
+        } catch (err) { console.error(err); }
+      }
     }
 
-    hoja.appendRow([fecha, d.tipo, archivo, texto, duracion, mb, 'Sí', TEXTO_ACEPTADO, 'Por revisar']);
+    hoja.appendRow([fecha, d.tipo, archivo, texto, duracion, mb, 'Sí', TEXTO_ACEPTADO, 'Por revisar', titulo, portada]);
     return respuesta({ ok: true });
   } catch (err) {
     console.error(err);
@@ -106,7 +120,7 @@ function doPost(e) {
 }
 
 /** El texto que la persona acepta en el sitio; se copia en cada fila como registro. */
-const TEXTO_ACEPTADO = 'Acepto que Samuel Astorga, de Quiénes Somos, reciba mi respuesta, la revise y decida si la publica en este sitio o en las redes de Quiénes Somos.'; // igual al del sitio
+const TEXTO_ACEPTADO = 'Acepto que Quiénes Somos revise mi respuesta y pueda publicarla en este sitio y en sus redes.'; // igual al del sitio
 
 function cupoDisponible() {
   const lock = LockService.getScriptLock();
@@ -148,14 +162,21 @@ function error(mensaje) {
 // Para aplicarlos al tiro, ejecuta aplicarRevision() desde el editor.
 
 const ESTADOS = ['Por revisar', 'Publicar', 'Descartar'];
-const COL = { fecha: 1, tipo: 2, archivo: 3, texto: 4, estado: 9 };
+const ENCABEZADOS = ['Fecha', 'Tipo', 'Archivo', 'Respuesta escrita', 'Duración (s)', 'Tamaño (MB)', 'Aceptó condiciones', 'Texto aceptado', 'Estado', 'Título', 'Portada'];
+const COL = { fecha: 1, tipo: 2, archivo: 3, texto: 4, estado: 9, titulo: 10, portada: 11 };
+
+function limpiarTitulo(t) {
+  return String(t || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, LIMITES.maxTitulo);
+}
 
 /** Ejecuta esto UNA vez después de actualizar el script: agrega la lista desplegable y aplica los estados. */
 function prepararRevision() {
   const hoja = hojaRegistro();
+  // Agrega las columnas Título y Portada sin tocar las filas que ya existen.
+  ENCABEZADOS.forEach(function (t, i) { if (!hoja.getRange(1, i + 1).getValue()) hoja.getRange(1, i + 1).setValue(t); });
   ponerListaDeEstados(hoja);
   aplicarRevision();
-  Logger.log('Listo. En la columna Estado ya puedes elegir Por revisar, Publicar o Descartar.');
+  Logger.log('Listo. Columnas Título y Portada agregadas. En Estado puedes elegir Por revisar, Publicar o Descartar.');
 }
 
 function ponerListaDeEstados(hoja) {
@@ -175,36 +196,49 @@ function idDeArchivo(enlace) {
 /** Lee la planilla, deja compartido solo lo aprobado y devuelve la lista pública. */
 function aplicarRevision() {
   const hoja = hojaRegistro();
-  const filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, COL.estado).getValues() : [];
+  const filas = hoja.getLastRow() > 1 ? hoja.getRange(2, 1, hoja.getLastRow() - 1, COL.portada).getValues() : [];
   const props = PropertiesService.getScriptProperties();
   const compartidos = JSON.parse(props.getProperty('COMPARTIDOS') || '{}');
-  const lista = [], ahora = {};
+  const nombres = JSON.parse(props.getProperty('NOMBRES') || '{}');
+  const lista = [], aprobadas = {}, aCompartir = {}, nuevosNombres = {};
   filas.forEach(function (f) {
-    const estado = String(f[COL.estado - 1]).trim();
+    if (String(f[COL.estado - 1]).trim() !== 'Publicar') return;
     const tipo = String(f[COL.tipo - 1]);
-    const id = idDeArchivo(f[COL.archivo - 1]);
-    if (estado !== 'Publicar') return;
+    const titulo = limpiarTitulo(f[COL.titulo - 1]);
     if (tipo === 'texto') {
       const texto = String(f[COL.texto - 1] || '').trim();
-      if (texto) lista.push({ tipo: 'texto', texto: texto });
-    } else if (id) {
-      ahora[id] = tipo;
-      lista.push({ tipo: tipo, id: id });
+      if (texto) lista.push({ tipo: 'texto', titulo: titulo, texto: texto });
+      return;
     }
+    const id = idDeArchivo(f[COL.archivo - 1]);
+    if (!id) return;
+    aprobadas[id] = tipo;
+    const r = { tipo: tipo, titulo: titulo, id: id };
+    if (tipo === 'video') {
+      aCompartir[id] = 1;
+      const portada = idDeArchivo(f[COL.portada - 1]);
+      if (portada) { aCompartir[portada] = 1; r.portada = portada; }
+    }
+    // El nombre del archivo en Drive es el que se ve al abrir el video: usa el título.
+    const nombre = (titulo || 'Respuesta a ¿quién eres?') + (tipo === 'video' ? '' : ' (voz)');
+    nuevosNombres[id] = nombre;
+    if (nombres[id] !== nombre) {
+      try { const a = DriveApp.getFileById(id); const ext = (a.getName().match(/\.\w+$/) || [''])[0]; a.setName(nombre + ext); } catch (err) { console.error(err); }
+    }
+    lista.push(r);
   });
   // Compartir lo aprobado (solo ver, con el enlace) y volver a privado lo que ya no lo está.
-  Object.keys(ahora).forEach(function (id) {
-    if (ahora[id] === 'video' && !compartidos[id]) DriveApp.getFileById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  Object.keys(aCompartir).forEach(function (id) {
+    if (!compartidos[id]) DriveApp.getFileById(id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   });
   Object.keys(compartidos).forEach(function (id) {
-    if (!ahora[id] || ahora[id] !== 'video') {
+    if (!aCompartir[id]) {
       try { DriveApp.getFileById(id).setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (err) { console.error(err); }
     }
   });
-  const nuevos = {};
-  Object.keys(ahora).forEach(function (id) { if (ahora[id] === 'video') nuevos[id] = 1; });
-  props.setProperty('COMPARTIDOS', JSON.stringify(nuevos));
-  props.setProperty('PUBLICADAS', JSON.stringify(ahora));
+  props.setProperty('COMPARTIDOS', JSON.stringify(aCompartir));
+  props.setProperty('NOMBRES', JSON.stringify(Object.assign(nombres, nuevosNombres)));
+  props.setProperty('PUBLICADAS', JSON.stringify(aprobadas));
   lista.reverse(); // la más nueva primero
   CacheService.getScriptCache().put('publicadas', JSON.stringify(lista), 60);
   return lista;
