@@ -440,3 +440,24 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
 }
 @media (min-width: 801px) { .collage-resp { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .pie .redes + p { margin-top: .9rem; }
+/* Colaboraciones: galería simple (como en el Wix) y ficha al tocar */
+.galeria-colab { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; }
+@media (max-width: 900px) { .galeria-colab { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } }
+@media (max-width: 520px) { .galeria-colab { grid-template-columns: minmax(0, 1fr); } }
+.tarjeta-colab { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+.tarjeta-colab .foto { width: 100%; object-fit: cover; display: block; }
+.tarjeta-colab h2 { font-size: 1.2rem; margin: .8rem 0 .35rem; }
+.tarjeta-colab p { margin: 0; color: var(--suave); font-size: .95rem; line-height: 1.45; }
+.tarjeta-colab:hover h2, .tarjeta-colab:focus-visible h2 { text-decoration: underline; }
+.ficha-colab { width: min(92vw, 56rem); max-height: 90svh; padding: 0; border: 0; background: var(--papel); color: var(--tinta); overflow: auto; }
+.ficha-colab::backdrop { background: rgba(12,11,11,.7); }
+.ficha-colab[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.ficha-colab > div { padding: 1.75rem 1.75rem 1.5rem; }
+.ficha-colab .foto { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ficha-colab h2 { font-size: 1.5rem; margin: 0 0 .75rem; padding-right: 2rem; }
+.ficha-colab .cerrar { position: absolute; top: .5rem; right: .5rem; z-index: 1; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: rgba(12,11,11,.08); color: var(--tinta); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+@media (max-width: 700px) {
+  .ficha-colab[open] { grid-template-columns: minmax(0, 1fr); }
+  .ficha-colab .foto { height: 45svh; aspect-ratio: auto !important; object-fit: contain; background: var(--tinta); }
+  .ficha-colab .cerrar { background: rgba(249,244,244,.85); }
+}

@@ -2,25 +2,24 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import { url } from '../../data/sitio.js';
-// Textos tomados tal cual del sitio Wix (página /colaboracion y la página de cada colaboración).
+// Textos e imágenes tomados del sitio Wix (página /colaboracion y la página de cada colaboración).
 const colaboraciones = [
   {
-    titulo: 'Una exhibición de Quiénes Somos y ReSources', foto: 'exhibicion-2025.jpg', enlace: 'proyectos/exhibicion-2025',
+    titulo: 'Una exhibición de Quiénes Somos y ReSources', foto: 'colab-afiche-exhibicion.jpg', enlace: 'proyectos/exhibicion-2025', obra: true, ir: 'Ver la exhibición',
     texto: 'Quiénes Somos y ReSources invitan a la reflexión en temas tan urgentes como trascendentes para el mundo de hoy.',
   },
   {
-    titulo: 'Selección Descarte', foto: 'seleccion-descarte.jpg', enlace: 'proyectos/documentales#seleccion-descarte',
+    titulo: 'Selección Descarte', foto: 'colab-seleccion-descarte.jpg', enlace: 'proyectos/documentales#seleccion-descarte', obra: true, ir: 'Ver el documental',
     texto: '"Selección Descarte", filmado en Las Ventanas, en el que convergen identidad, desperdicio y territorio, en un ensayo audiovisual de 35 minutos, punto de encuentro de la colaboración de Quiénes Somos y ReSources.',
   },
   {
-    titulo: 'Todo por la Meta (2019 - 2024)', foto: 'colab-todo-por-la-meta-h.jpg', proporcion: '16 / 9', // los 9 recuadros completos, en dos filas
-   
+    titulo: 'Todo por la Meta (2019 - 2024)', foto: 'colab-todo-por-la-meta.jpg', // los 9 recuadros completos (la imagen ya es 3:4)
     texto: 'Todo Por La Meta son testimonios de deportistas amateurs o profesionales que relatan sus emociones al cruzar la meta. Es el encuentro entre Quiénes Somos y Panorama Deportivo.',
     ficha: ['Proyecto de RRSS.', 'Maratón de Santiago, Chile.', 'Realización: Camilo Zavala y Samuel Astorga.', 'Colaboración de Panorama Deportivo y Quiénes Somos'],
     redes: [['https://www.instagram.com/TODOPORLAMETA', 'Instagram de Todo por la Meta'], ['https://panoramadeportivo.cl/', 'Panorama Deportivo']],
   },
   {
-    titulo: 'Te Falta Calle (2024)', foto: 'colab-te-falta-calle.jpg', enlace: 'archivo/te-falta-calle',
+    titulo: 'Te Falta Calle (2024)', foto: 'colab-te-falta-calle-foto.jpg', enlace: 'archivo/te-falta-calle', ir: 'Ver los testimonios',
     texto: "Quiénes Somos y Te Falta Calle se unieron para recorrer el Barrio República y Parque O'Higgins reflexionando sobre nuestras calles, barrios e identidad.",
     ficha: ['Redes Sociales.', "Barrio República y Parque O'Higgins, Santiago, Chile.", 'Realización: Nicolás Vial y Samuel Astorga.', 'Colaboración de Te Falta Calle y Quiénes Somos.'],
     redes: [['https://www.instagram.com/tefaltacallee/', 'Instagram de Te Falta Calle']],
@@ -33,20 +32,41 @@ const colaboraciones = [
   },
 ];
 ---
-<Base titulo="Colaboración" descripcion="Colaboraciones de Quiénes Somos con ReSources, Panorama Deportivo, Te Falta Calle y World Vision Chile.">
+<Base titulo="Colaboraciones" descripcion="Colaboraciones de Quiénes Somos con ReSources, Panorama Deportivo, Te Falta Calle y World Vision Chile.">
   <section class="seccion">
-    <p class="antetitulo">Colaboración</p>
-    <h1>Colaboración</h1>
+    <h1>Colaboraciones</h1>
+    <p class="bajada">Ser un punto de encuentro es lo que nos da sentido. Entre personas a través de los testimonios. Y también entre proyectos y/o instituciones a través de las colaboraciones.</p>
   </section>
-  {colaboraciones.map((c) => (
-    <section class="seccion dos">
-      <Foto archivo={c.foto} alt={c.titulo} proporcion={c.proporcion} />
-      <div>
-        <h2>{c.enlace ? <a href={url(c.enlace)}>{c.titulo}</a> : c.titulo}</h2>
-        <p>{c.texto}</p>
-        {c.ficha && <><p><strong>Ficha técnica:</strong></p><ul class="ficha-wix">{c.ficha.map((l) => <li>{l}</li>)}</ul></>}
-        {c.redes && <p>{c.redes.map(([href, nombre], i) => <>{i > 0 && ' · '}<a href={href} rel="noopener">{nombre}</a></>)}</p>}
-      </div>
-    </section>
-  ))}
+  <section class="seccion">
+    <ul class="galeria-colab">
+      {colaboraciones.map((c, i) => (
+        <li>
+          <button type="button" class="tarjeta-colab" data-abre={`colab-${i}`} aria-haspopup="dialog">
+            <Foto archivo={c.foto} alt="" proporcion="3 / 4" />
+            <h2>{c.obra ? <mark class="obra">{c.titulo}</mark> : c.titulo}</h2>
+            <p>{c.texto}</p>
+          </button>
+          <dialog class="ficha-colab" id={`colab-${i}`} aria-label={c.titulo}>
+            <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+            <Foto archivo={c.foto} alt={c.titulo} proporcion="3 / 4" />
+            <div>
+              <h2>{c.obra ? <mark class="obra">{c.titulo}</mark> : c.titulo}</h2>
+              <p>{c.texto}</p>
+              {c.ficha && <><p><strong>Ficha técnica:</strong></p><ul class="ficha-wix">{c.ficha.map((l) => <li>{l}</li>)}</ul></>}
+              {c.redes && <p>{c.redes.map(([href, nombre], i) => <>{i > 0 && ' · '}<a href={href} rel="noopener">{nombre}</a></>)}</p>}
+              {c.enlace && <p><a class="boton" href={url(c.enlace)}>{c.ir}</a></p>}
+            </div>
+          </dialog>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-abre]').forEach((b) => {
+    const d = document.getElementById(b.dataset.abre!) as HTMLDialogElement;
+    b.addEventListener('click', () => d.showModal());
+    d.querySelector('.cerrar')!.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+</script>
