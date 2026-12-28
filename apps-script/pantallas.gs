@@ -1,7 +1,8 @@
 /**
  * Pantallas: recibe las respuestas a "¿Quién eres?" que llegan desde el sitio
  * y las guarda en una carpeta privada de tu Drive, con una fila por envío en
- * una planilla. Nada se publica: todo queda "por revisar".
+ * una planilla. Todo llega "Por revisar": solo se ve en el sitio lo que tú
+ * marcas como "Publicar" en la columna Estado.
  *
  * Instalación: ver LEEME.md en esta misma carpeta.
  */
@@ -140,7 +141,8 @@ function error(mensaje) {
 // ---------- Revisión y publicación ----------
 // En la planilla, la columna "Estado" tiene tres opciones:
 //   Por revisar: queda privada (así llega cada respuesta).
-//   Publicar:    se muestra en el sitio; el video o audio se comparte solo para verlo.
+//   Publicar:    se muestra en el sitio. El video se comparte solo para verlo, con el enlace;
+//                el audio sigue privado y el script lo entrega al sitio.
 //   Descartar:   no se muestra y el archivo vuelve a ser privado.
 // Los cambios se aplican solos la próxima vez que alguien abre el sitio (en menos de un minuto).
 // Para aplicarlos al tiro, ejecuta aplicarRevision() desde el editor.
@@ -184,10 +186,10 @@ function aplicarRevision() {
     if (estado !== 'Publicar') return;
     if (tipo === 'texto') {
       const texto = String(f[COL.texto - 1] || '').trim();
-      if (texto) lista.push({ tipo: 'texto', texto: texto, fecha: fechaCorta(f[COL.fecha - 1]) });
+      if (texto) lista.push({ tipo: 'texto', texto: texto });
     } else if (id) {
       ahora[id] = tipo;
-      lista.push({ tipo: tipo, id: id, fecha: fechaCorta(f[COL.fecha - 1]) });
+      lista.push({ tipo: tipo, id: id });
     }
   });
   // Compartir lo aprobado (solo ver, con el enlace) y volver a privado lo que ya no lo está.
@@ -223,8 +225,4 @@ function audioPublicado(id) {
   if (!id || aprobadas[id] !== 'audio') return error('No disponible.');
   const blob = DriveApp.getFileById(id).getBlob();
   return respuesta({ ok: true, mime: blob.getContentType(), datos: Utilities.base64Encode(blob.getBytes()) });
-}
-
-function fechaCorta(f) {
-  return f instanceof Date ? Utilities.formatDate(f, 'America/Santiago', 'yyyy-MM-dd') : '';
 }
