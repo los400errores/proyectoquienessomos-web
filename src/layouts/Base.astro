@@ -65,14 +65,14 @@ const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 70
     <footer class="pie">
       <div>
         <img class="pie-marca" src={url(tema === 'negro' ? "marca/qs-blanco.png" : "marca/qs.png")} alt="QS" width="246" height="164" />
-        <p>{sitio.lema}. Santiago de Chile, 2016–2026.</p>
+        <p>{sitio.lema}. Santiago de Chile, 2016–2027.</p>
       </div>
       <div>
-        <p><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
         <p><Donar clase="boton" /></p>
         <ul class="redes">{sitio.redes.map((r) => <li><a href={r.url} rel="noopener">{r.nombre}</a></li>)}</ul>
+        <p><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
       </div>
-      <p class="pie-legal">© 2016–2026 Quiénes Somos</p>
+      <p class="pie-legal">© 2016–2027 Quiénes Somos</p>
     </footer>
   
   </body>

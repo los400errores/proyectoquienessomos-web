@@ -439,3 +439,4 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
   .diario-portada h1.dos-lineas span { display: block; white-space: nowrap; }
 }
 @media (min-width: 801px) { .collage-resp { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pie .redes + p { margin-top: .9rem; }
