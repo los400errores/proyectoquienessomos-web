@@ -122,6 +122,11 @@ const observador = tactil && 'IntersectionObserver' in window
   ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { observador!.unobserve(e.target); (e.target as HTMLElement & { cargar?: () => void }).cargar?.(); } }), { rootMargin: '300px 0px' })
   : null;
 
+const cuandoCargue = new Promise<void>((listo) => {
+  const luego = () => setTimeout(listo, 1200);
+  if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
+});
+
 function tarjetaYoutube(r: Resp) {
   const id = limpio(r.id);
   const caja = crear('div', 'cara-resp yt') as HTMLDivElement & { cargar?: () => void };
@@ -164,7 +169,8 @@ function tarjetaYoutube(r: Resp) {
   if (observador) {
     // Celular: el reproductor queda puesto sobre la miniatura; el toque lo recibe YouTube.
     caja.cargar = () => { caja.append(marco(false)); caja.classList.add('sonando', 'yt-listo'); };
-    observador.observe(caja);
+    // Se esperan la carga de la página y un momento más, para que la portada aparezca rápido en celular.
+    cuandoCargue.then(() => observador.observe(caja));
     caja.addEventListener('pointerdown', () => { if (enCurso && enCurso !== detener) enCurso(); enCurso = detener; });
   }
   tocar.addEventListener('click', iniciar);

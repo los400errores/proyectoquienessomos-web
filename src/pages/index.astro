@@ -17,32 +17,15 @@ const rostros = lista.map((slug) => territorios.find((t) => t.slug === slug)).fi
 const posH = (t) => (t.slug === primeraH ? 0 : t.slug === primeraV ? 2 : orden.indexOf(t.slug) + (orden.indexOf(t.slug) === 0 ? 1 : 2));
 const posV = (t) => (t.slug === primeraV ? 0 : t.slug === primeraH ? 2 : posH(t));
 const activa = Boolean(sitio.pantallas);
+// Inicio del sitio: Pantallas arriba y la galería de retratos debajo (pedido de Samuel, 28 dic).
+// Para volver a abrir con la galería, poner false.
+const pantallasPrimero = true;
 ---
 <Base tema="negro" descripcion="¿Quién eres? Desde 2016 Quiénes Somos hace esa pregunta en las calles de Santiago y de Chile. Un archivo de 820 testimonios.">
-  <div class="escena">
-    <div class="galeria" id="galeria" tabindex="0" aria-label="Retratos del archivo">
-      {rostros.map((t, i) => (
-        <figure class="rostro" style={`--orden-h:${posH(t)};--orden-v:${posV(t)};--pos-h:${encuadre(t.portada, 16 / 9, 50, 32)};--pos-v:${encuadre(t.portada, 9 / 19.5, 50, 32)}`}>
-          <img src={url(`fotos/${t.portada}`)} alt={`Retrato en ${t.nombre}`} loading={i < 3 ? 'eager' : 'lazy'} />
-          <figcaption><span>{t.nombre} · {t.lugar}</span><a href={url(`archivo/${t.slug}`)}>Ver {t.videos.length} testimonios →</a></figcaption>
-        </figure>
-      ))}
-    </div>
-    <div class="pregunta" id="pregunta">
-      <h1>¿Quién eres?</h1>
-      <div class="botones">
-        {activa
-          ? <button type="button" class="boton lleno abrir-grabar" id="abrir-grabar">Responder</button>
-          : <a class="boton lleno" href="#pantallas">Responder</a>}
-        <button type="button" class="boton" id="seguir">Seguir mirando</button>
-      </div>
-    </div>
-    <div class="flechas"><button type="button" id="ant" aria-label="Retrato anterior">←</button><button type="button" id="sig" aria-label="Retrato siguiente">→</button></div>
-  </div>
-
-  <section class="seccion pantallas" id="pantallas">
+  {pantallasPrimero && <Fragment>
+  <section class="seccion pantallas primera" id="pantallas">
     {!activa && <span class="estado">Muy pronto</span>}
-    <h2><mark class="obra">Pantallas</mark></h2>
+    {pantallasPrimero ? <h1><mark class="obra">Pantallas</mark></h1> : <h2><mark class="obra">Pantallas</mark></h2>}
     <p class="bajada no-wix">{activa
       ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, en video, con tu voz o por escrito.'
       : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito.'}</p>
@@ -58,13 +41,56 @@ const activa = Boolean(sitio.pantallas);
     </div>
   </section>
 
+  </Fragment>}
+  <div class="escena">
+    <div class="galeria" id="galeria" tabindex="0" aria-label="Retratos del archivo">
+      {rostros.map((t, i) => (
+        <figure class="rostro" style={`--orden-h:${posH(t)};--orden-v:${posV(t)};--pos-h:${encuadre(t.portada, 16 / 9, 50, 32)};--pos-v:${encuadre(t.portada, 9 / 19.5, 50, 32)}`}>
+          <img src={url(`fotos/${t.portada}`)} alt={`Retrato en ${t.nombre}`} loading={i < 3 && !pantallasPrimero ? 'eager' : 'lazy'} />
+          <figcaption><span>{t.nombre} · {t.lugar}</span><a href={url(`archivo/${t.slug}`)}>Ver {t.videos.length} testimonios →</a></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="pregunta" id="pregunta">
+      {pantallasPrimero ? <h2 class="h1">¿Quién eres?</h2> : <h1>¿Quién eres?</h1>}
+      <div class="botones">
+        {activa
+          ? <button type="button" class="boton lleno abrir-grabar" id="abrir-grabar">Responder</button>
+          : <a class="boton lleno" href="#pantallas">Responder</a>}
+        <button type="button" class="boton" id="seguir">Seguir mirando</button>
+      </div>
+    </div>
+    <div class="flechas"><button type="button" id="ant" aria-label="Retrato anterior">←</button><button type="button" id="sig" aria-label="Retrato siguiente">→</button></div>
+  </div>
+
+  {!pantallasPrimero && <Fragment>
+  <section class="seccion pantallas" id="pantallas">
+    {!activa && <span class="estado">Muy pronto</span>}
+    {pantallasPrimero ? <h1><mark class="obra">Pantallas</mark></h1> : <h2><mark class="obra">Pantallas</mark></h2>}
+    <p class="bajada no-wix">{activa
+      ? 'Desde 2016 hacemos esta pregunta frente a una cámara. Ahora puedes responderla tú, en video, con tu voz o por escrito.'
+      : 'Desde 2016 hacemos esta pregunta frente a una cámara. Muy pronto podrás responderla tú, grabándote con tu celular o computador, o por escrito.'}</p>
+    <div class="collage-resp" id="respuestas" data-fuente={activa ? sitio.pantallas : ''} aria-hidden="true">
+      {Array.from({ length: 6 }, () => <div class="resp">Respuesta en video</div>)}
+    </div>
+    <div class="voces-resp" id="voces" hidden></div>
+    <div class="botones">
+      {activa && <button type="button" class="boton lleno abrir-grabar">Responder</button>}
+      <a class={activa ? 'boton' : 'boton lleno'} href={url('archivo')}>Recorrer el archivo</a>
+      <a class="boton" id="ver-todas" href={url('pantallas')} hidden>Ver todas las respuestas</a>
+      <a class="boton" href={url('quienes-somos')}>Leer Quiénes somos</a>
+    </div>
+  </section>
+
+  </Fragment>}
+
   <Pantallas />
 
 </Base>
 
 <script>
   import { mostrarRespuestas } from '../scripts/respuestas';
-  import { pantallasYoutube } from '../data/pantallas-youtube.js';
+  import { pantallasYoutube } from '../data/pantallas-entrevistas.js';
   const caja = document.getElementById('respuestas');
   const fuente = caja?.dataset.fuente;
   if (fuente) {

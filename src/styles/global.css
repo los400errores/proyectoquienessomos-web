@@ -151,7 +151,7 @@ body.tema-negro { background: var(--tinta); color: var(--papel); }
 .rostro figcaption a { color: var(--papel); font-family: var(--titulos); font-weight: 700; text-decoration: none; border-bottom: 1px solid; }
 .escena { position: relative; }
 .pregunta { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; text-align: center; padding: 1.5rem; pointer-events: none; transition: opacity .6s; }
-.pregunta h1 { font-size: clamp(3rem, 11vw, 8rem); line-height: 1; margin: 0 0 1.5rem; color: var(--papel); text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.pregunta h1, .pregunta .h1 { font-size: clamp(3rem, 11vw, 8rem); line-height: 1; margin: 0 0 1.5rem; color: var(--papel); text-shadow: 0 2px 30px rgba(0,0,0,.35); }
 .pregunta .botones { pointer-events: auto; justify-content: center; margin: 0; }
 .pregunta.oculta { opacity: 0; }
 .tema-negro .boton { color: var(--papel); }
@@ -462,3 +462,4 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
   .ficha-colab .cerrar { background: rgba(249,244,244,.85); }
 }
 @media (min-width: 1000px) { .bajada.una-linea { max-width: none; white-space: nowrap; font-size: min(1.4rem, 1.6vw); } }
+.seccion.pantallas.primera { border-top: 0; padding-top: clamp(5.5rem, 12vw, 7.5rem); }
