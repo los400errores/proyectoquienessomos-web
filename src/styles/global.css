@@ -264,9 +264,9 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 }
 
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.buscar-barrio { max-width: 22rem; margin-top: 1.25rem; }
+.buscar-barrio { max-width: 24rem; margin-top: 1.25rem; }
 .buscar-barrio form { position: relative; margin: 0; }
-.buscar-barrio input { font: inherit; font-size: 1rem; width: 100%; min-width: 12rem; padding: .35rem .6rem; border: 1px solid var(--tinta); border-radius: 0; background: transparent; color: inherit; -webkit-appearance: none; appearance: none; }
+.buscar-barrio input { font: inherit; font-size: 1rem; width: 100%; min-width: 16.5rem; padding: .35rem .6rem; border: 1px solid var(--tinta); border-radius: 0; background: transparent; color: inherit; -webkit-appearance: none; appearance: none; }
 .buscar-barrio ul { position: absolute; z-index: 15; left: 0; right: 0; top: 100%; background: var(--fondo, #f9f4f4); border: 1px solid var(--tinta); border-top: 0; list-style: none; margin: 0; padding: .3rem .6rem; display: flex; flex-direction: column; gap: .15rem; max-height: 16rem; overflow-y: auto; text-align: left; }
 .buscar-barrio li a { display: block; padding: .3rem 0; }
 .buscar-barrio .sin-resultado { color: var(--suave); font-size: .85rem; }
@@ -461,3 +461,4 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
   .ficha-colab .foto { height: 45svh; aspect-ratio: auto !important; object-fit: contain; background: var(--tinta); }
   .ficha-colab .cerrar { background: rgba(249,244,244,.85); }
 }
+@media (min-width: 1000px) { .bajada.una-linea { max-width: none; white-space: nowrap; font-size: min(1.4rem, 1.6vw); } }

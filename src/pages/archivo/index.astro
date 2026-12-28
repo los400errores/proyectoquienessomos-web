@@ -30,7 +30,7 @@ const proporcion = (foto) => { const f = focos[foto]; return f ? f.w / f.h : 1.5
 <Base titulo="Archivo QS" descripcion="Archivo Quiénes Somos: testimonios en video, por lugar.">
   <section class="seccion archivo-cabeza">
     <h1>Archivo QS</h1>
-    <p class="bajada no-wix">{sitio.testimonios} testimonios grabados desde 2016. Aquí puedes recorrerlos por lugar.</p>
+    <p class="bajada una-linea">{sitio.testimonios} testimonios grabados desde 2016. Aquí puedes recorrerlos por barrio, comuna o ciudad.</p>
     <BuscadorBarrio />
   </section>
   <div class="mosaico-archivo">
@@ -44,3 +44,17 @@ const proporcion = (foto) => { const f = focos[foto]; return f ? f.w / f.h : 1.5
   </div>
   <PopupTrailer />
 </Base>
+<script>
+  // La bajada va en una línea en computador: si con la letra instalada no cabe, se achica.
+  const b = document.querySelector<HTMLElement>('.una-linea');
+  const ajustar = () => {
+    if (!b) return;
+    b.style.fontSize = '';
+    if (!matchMedia('(min-width: 1000px)').matches) return;
+    let tam = parseFloat(getComputedStyle(b).fontSize);
+    while (b.scrollWidth > b.clientWidth + 1 && tam > 14) { tam *= 0.97; b.style.fontSize = `${tam}px`; }
+  };
+  document.fonts?.ready.then(ajustar);
+  ajustar();
+  addEventListener('resize', ajustar);
+</script>

@@ -7,8 +7,8 @@ const barrios = territorios.filter((t) => !series.includes(t.slug)).map((t) => (
 ---
 <div class="buscar-barrio">
   <form role="search" data-barrios={JSON.stringify(barrios)}>
-    <label class="oculto" for="buscar-barrio">Buscar barrio</label>
-    <input id="buscar-barrio" type="search" placeholder="Buscar barrio" autocomplete="off" enterkeyhint="go" aria-autocomplete="list" aria-controls="sugerencias-barrio" />
+    <label class="oculto" for="buscar-barrio">Buscar barrio, comuna o ciudad</label>
+    <input id="buscar-barrio" type="search" placeholder="Buscar barrio, comuna o ciudad" autocomplete="off" enterkeyhint="go" aria-autocomplete="list" aria-controls="sugerencias-barrio" />
     <ul id="sugerencias-barrio" role="listbox" hidden></ul>
   </form>
 </div>
