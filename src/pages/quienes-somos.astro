@@ -8,7 +8,7 @@ import Donar from '../components/Donar.astro';
 import { novedades } from '../data/novedades.js';
 const enlaceNovedad = (e) => (e === '#pantallas-portada' ? url('') + '#pantallas' : e.startsWith('http') ? e : url(e));
 const lugares = territorios.filter((t) => t.grupo !== 'series');
-const series = territorios.filter((t) => t.grupo === 'series');
+const series = territorios.filter((t) => t.grupo === 'series' && t.slug !== 'te-falta-calle');
 const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg.com/vi/${t.videos[0]}/hqdefault.jpg`);
 ---
 <Base titulo="Quiénes somos" descripcion="QS un archivo contemporáneo de identidad.">
@@ -63,8 +63,8 @@ const portada = (t) => (t.portada ? url(`fotos/${t.portada}`) : `https://i.ytimg
     <section class="franja" id="colaboraciones">
       <div class="franja-tit"><h2>Colaboraciones</h2><a href={url('proyectos/colaboraciones')}>Ver todas →</a></div>
       <div class="tres">
-        <div><p class="etiqueta"><b>Panorama Deportivo</b></p><h3>Todo por la Meta (2019 - 2024)</h3><p>Todo Por La Meta son testimonios de deportistas amateurs o profesionales que relatan sus emociones al cruzar la meta. Es el encuentro entre Quiénes Somos y Panorama Deportivo.</p></div>
-        <div><p class="etiqueta"><b>World Vision Chile</b></p><h3>Si yo fuera Presidente (2021)</h3><p>Junto a World Vision Chile, le preguntamos a los niños y niñas de Cerro Navia, Santiago, sus primeras medidas si fuesen Presidente de Chile.</p></div>
+        <a href={url('proyectos/colaboraciones')}><img class="foto" src={url('fotos/colab-todo-por-la-meta.jpg')} alt="Todo por la Meta" style={`aspect-ratio:16/9; object-position: ${encuadre('colab-todo-por-la-meta.jpg', 16 / 9)}`} /><p class="etiqueta"><b>Panorama Deportivo</b></p><h3>Todo por la Meta (2019 - 2024)</h3><p>Todo Por La Meta son testimonios de deportistas amateurs o profesionales que relatan sus emociones al cruzar la meta. Es el encuentro entre Quiénes Somos y Panorama Deportivo.</p></a>
+        <a href={url('proyectos/colaboraciones')}><img class="foto" src={url('fotos/colab-world-vision.jpg')} alt="Si yo fuera Presidente" style={`aspect-ratio:16/9; object-position: ${encuadre('colab-world-vision.jpg', 16 / 9)}`} /><p class="etiqueta"><b>World Vision Chile</b></p><h3>Si yo fuera Presidente (2021)</h3><p>Junto a World Vision Chile, le preguntamos a los niños y niñas de Cerro Navia, Santiago, sus primeras medidas si fuesen Presidente de Chile.</p></a>
         <a href={url('archivo/te-falta-calle')}><img class="foto" src={url('fotos/colab-te-falta-calle.jpg')} alt="Te Falta Calle" style={`aspect-ratio:16/9; object-position: ${encuadre('colab-te-falta-calle.jpg', 16 / 9)}`} /><p class="etiqueta"><b>Te Falta Calle</b></p><h3>Te Falta Calle (2024)</h3><p>Quiénes Somos y Te Falta Calle se unieron para recorrer el Barrio República y Parque O'Higgins reflexionando sobre nuestras calles, barrios e identidad.</p></a>
       </div>
     </section>
