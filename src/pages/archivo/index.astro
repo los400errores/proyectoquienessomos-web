@@ -1,9 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { url } from '../../data/sitio.js';
+import { sitio, url } from '../../data/sitio.js';
 import { territorios } from '../../data/archivo.js';
 import { focos } from '../../data/focos.js';
-const total = new Set(territorios.flatMap((t) => t.videos)).size;
 const lugar = (slug) => territorios.find((t) => t.slug === slug);
 const deLugar = (slug) => {
   const t = lugar(slug);
@@ -29,7 +28,7 @@ const proporcion = (foto) => { const f = focos[foto]; return f ? f.w / f.h : 1.5
 <Base titulo="Archivo QS" descripcion="Archivo Quiénes Somos: testimonios en video, por lugar.">
   <section class="seccion archivo-cabeza">
     <h1>Archivo QS</h1>
-    <p class="bajada no-wix">{total} testimonios en video, por lugar.</p>
+    <p class="bajada no-wix">{sitio.testimonios} testimonios grabados desde 2016. Aquí puedes recorrerlos por lugar.</p>
   </section>
   <div class="mosaico-archivo">
     {piezas.map((p, i) => (

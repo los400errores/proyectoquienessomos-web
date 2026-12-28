@@ -2,6 +2,8 @@
 export const sitio = {
   nombre: 'Quiénes Somos',
   lema: 'Un archivo contemporáneo de identidad',
+  // Total de testimonios grabados (más que los que hoy están en el Archivo por lugar).
+  testimonios: 820,
   correo: 'contacto@proyectoquienessomos.com',
   // Link de pago (Mercado Pago u otro). Mientras esté vacío, la página Apoyar
   // invita a escribir por correo.
@@ -13,7 +15,7 @@ export const sitio = {
   pantallasVoz: true,
   cifras: [
     { valor: '10', texto: 'años escuchando a Santiago (2016–2026)' },
-    { valor: '800+', texto: 'testimonios audiovisuales en el archivo' },
+    { valor: '820', texto: 'testimonios audiovisuales en el archivo' },
     { valor: '3.000+', texto: 'textos testimoniales reunidos en la exhibición 2025' },
     { valor: '47.000', texto: 'personas siguen el proyecto en redes' },
   ],
@@ -30,7 +32,6 @@ export const menu = [
   {
     href: 'archivo', texto: 'Archivo QS',
     sub: [
-      { href: 'archivo', texto: 'Barrios' },
       { href: 'proyectos', texto: 'Obras' },
       { href: 'proyectos/colaboraciones', texto: 'Colaboraciones' },
     ],
