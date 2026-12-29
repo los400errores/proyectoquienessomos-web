@@ -1,0 +1,64 @@
+---
+// Visor del PDF del programa: páginas como imágenes, con flechas, deslizar, número de página y pantalla completa.
+// Carga la página visible y la siguiente; las demás, solo al llegar a ellas.
+import { url } from '../data/sitio.js';
+import { programaPdf as pdf } from '../data/programa-pdf.js';
+const src = (n) => url(`programa-pdf/pagina-${String(n).padStart(2, '0')}.jpg`);
+const paginas = Array.from({ length: pdf.paginas }, (_, i) => i + 1);
+---
+<div class="visor-pdf" data-visor-pdf tabindex="0" role="region" aria-roledescription="visor de documento" aria-label={pdf.titulo} style={`--r:${pdf.ancho}/${pdf.alto}`}>
+  <div class="hoja">
+    {paginas.map((n) => (
+      <img data-src={src(n)} src={n === 1 ? src(n) : undefined} alt={`${pdf.titulo}, página ${n} de ${pdf.paginas}`} width={pdf.ancho} height={pdf.alto} hidden={n !== 1} decoding="async" />
+    ))}
+    <button type="button" class="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <button type="button" class="sig" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+  </div>
+  <div class="barra-pdf">
+    <span class="num" aria-live="polite">1 / {pdf.paginas}</span>
+    <button type="button" class="completa" aria-label="Ver en pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="abrir" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path class="cerrar" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg></button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-visor-pdf]').forEach((v) => {
+    const imgs = [...v.querySelectorAll<HTMLImageElement>('.hoja img')];
+    const num = v.querySelector('.num')!;
+    const ant = v.querySelector<HTMLButtonElement>('.ant')!;
+    const sig = v.querySelector<HTMLButtonElement>('.sig')!;
+    const completa = v.querySelector<HTMLButtonElement>('.completa')!;
+    let i = 0;
+    const cargar = (k: number) => { const im = imgs[k]; if (im && !im.getAttribute('src')) im.src = im.dataset.src!; };
+    const ir = (k: number) => {
+      i = Math.max(0, Math.min(imgs.length - 1, k));
+      imgs.forEach((im, n) => { im.hidden = n !== i; });
+      cargar(i); cargar(i + 1);
+      num.textContent = `${i + 1} / ${imgs.length}`;
+      ant.disabled = i === 0; sig.disabled = i === imgs.length - 1;
+    };
+    ant.addEventListener('click', () => ir(i - 1));
+    sig.addEventListener('click', () => ir(i + 1));
+    v.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { ir(i - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { ir(i + 1); e.preventDefault(); }
+      if (e.key === 'Escape' && v.classList.contains('completa')) alternar();
+    });
+    // Deslizar con el dedo (o el mouse) para cambiar de página.
+    let x0: number | null = null, y0 = 0;
+    v.addEventListener('pointerdown', (e) => { if ((e.target as Element).closest('button')) return; x0 = e.clientX; y0 = e.clientY; });
+    v.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(i + (dx < 0 ? 1 : -1));
+    });
+    // Pantalla completa propia: funciona igual en iPhone, donde el navegador no la permite para imágenes.
+    const alternar = () => {
+      const on = v.classList.toggle('completa');
+      document.documentElement.classList.toggle('sin-scroll', on);
+      completa.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Ver en pantalla completa');
+      if (on) v.focus();
+    };
+    completa.addEventListener('click', alternar);
+    ir(0);
+  });
+</script>

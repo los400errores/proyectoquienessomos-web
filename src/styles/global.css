@@ -518,3 +518,24 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
   .diario-portada .con-barra .foto { aspect-ratio: 1.9; object-position: var(--pos-cel); }
   .diario-portada .botones { margin-top: .9rem; }
 }
+
+/* Visor del PDF del programa */
+.visor-pdf { position: relative; outline-offset: 4px; touch-action: pan-y; user-select: none; }
+.visor-pdf .hoja { position: relative; aspect-ratio: var(--r); background: #e9e4e4; overflow: hidden; }
+.visor-pdf .hoja img { width: 100%; height: 100%; object-fit: contain; display: block; -webkit-user-drag: none; }
+.visor-pdf .hoja img[hidden] { display: none; }
+.visor-pdf .ant, .visor-pdf .sig { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(12,11,11,.55); color: #fff; cursor: pointer; }
+.visor-pdf .ant { left: .5rem; } .visor-pdf .sig { right: .5rem; }
+.visor-pdf .ant:disabled, .visor-pdf .sig:disabled { opacity: 0; pointer-events: none; }
+.visor-pdf svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.visor-pdf .barra-pdf { display: flex; justify-content: space-between; align-items: center; padding: .35rem 0 0; font-size: .9rem; color: var(--suave); }
+.visor-pdf .completa { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin-right: -.6rem; padding: 0; border: 0; background: none; color: var(--tinta); cursor: pointer; }
+.visor-pdf .completa .cerrar { display: none; }
+.visor-pdf.completa { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; justify-content: center; padding: .75rem; background: #0c0b0b; }
+.visor-pdf.completa .hoja { height: calc(100svh - 4.5rem); width: auto; max-width: 100%; margin: 0 auto; background: transparent; }
+.visor-pdf.completa .barra-pdf { width: min(100%, 40rem); margin: 0 auto; color: #f2eeee; }
+.visor-pdf.completa .completa { color: #fff; }
+.visor-pdf.completa .completa .abrir { display: none; }
+.visor-pdf.completa .completa .cerrar { display: inline; }
+html.sin-scroll { overflow: hidden; }
+@media (min-width: 801px) { .visor-pdf:not(.completa) { max-width: calc((100svh - 13rem) * 1125 / 1625); min-width: 20rem; margin-left: auto; } }

@@ -2,6 +2,7 @@
 import Comentarios from '../components/Comentarios.astro';
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
+import VisorPdf from '../components/VisorPdf.astro';
 import { sitio, url } from '../data/sitio.js';
 // El título y el correo vienen del sitio Wix (página /exposiciones-de-identidad); la bajada es la definitiva de Samuel (28 dic 2026).
 // Lo demás viene del PDF "Programa Exposiciones de Identidad" de Samuel (va subrayado con .no-wix).
@@ -24,7 +25,7 @@ const cousino = ['Proyección de dos/tres horas de testimonios', 'Exhibición de
       <p class="bajada">Exposiciones documentales que abordan la identidad a partir de relatos reales de una comunidad, institución o empresa, que se configuran como instancias de reflexión y conexión entre quienes fueron retratados, sus historias y la audiencia.</p>
       <p>Escríbenos a <a href={`mailto:${sitio.correo}?subject=Programas`}>{sitio.correo}</a></p>
     </div>
-    <Foto archivo="programa-exposiciones.jpg" alt="Programa Exposiciones de Identidad" proporcion="689 / 998" />
+    <VisorPdf />
   </section>
 
   <section class="seccion programa no-wix">
