@@ -282,7 +282,7 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 }
 
 /* Archivo QS: galería que se acomoda a cada pantalla, con filas de igual alto */
-.archivo-cabeza { padding-bottom: 1rem; }
+.archivo-cabeza { padding-bottom: 1.75rem; }
 .mosaico-archivo { --alto: clamp(8rem, 15vw, 15rem); display: flex; flex-wrap: wrap; gap: 8px; padding: 0 clamp(.5rem, 2vw, 1.5rem) 3rem; }
 .mosaico-archivo::after { content: ''; flex-grow: 999; }
 .mosaico-archivo.justa::after { display: none; }
