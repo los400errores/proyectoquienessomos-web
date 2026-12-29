@@ -497,3 +497,22 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
 /* Galería que sigue a su propio texto: sin línea entre medio, se leen como un solo bloque. */
 .seccion.galeria-continua { border-top: 0; padding-top: 0; }
 .seccion:has(+ .galeria-continua) { padding-bottom: 1.25rem; }
+
+/* Celular: en la portada del diario caben cabecera, titular, bajada y foto antes de la barra de Safari. */
+@media (max-width: 600px) {
+  .mancheta { padding-top: .5rem; }
+  .mancheta-sup { font-size: .78rem; gap: .5rem; }
+  .mancheta-sup > :first-child { white-space: nowrap; }
+  .mancheta-sup .cambio { padding: .55rem .9rem; font-size: .85rem; }
+  .mancheta-logo { width: min(66vw, 17rem); margin: .45rem auto .4rem; }
+  .mancheta ul { padding: .2rem 0 .3rem; gap: 0 .9rem; font-size: .95rem; }
+  .mancheta ul a { display: inline-block; padding: .3rem .1rem; }
+  .mancheta ul.sub { font-size: .82rem; padding-top: 0; }
+  .mancheta ul.sub a { padding: .15rem .1rem; }
+  .diario { padding-top: .8rem; }
+  .diario-portada .etiqueta { margin-bottom: .2rem; }
+  .diario-portada h1 { font-size: 1.5rem; line-height: 1.08; margin: .15rem 0 .45rem; }
+  .diario-portada .bajada { font-size: 1rem; line-height: 1.45; max-width: none; margin-bottom: .75rem; }
+  .diario-portada .con-barra .foto { aspect-ratio: 1.9; object-position: var(--pos-cel); }
+  .diario-portada .botones { margin-top: .9rem; }
+}
