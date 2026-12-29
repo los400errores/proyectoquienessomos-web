@@ -7,6 +7,8 @@ export const focos = {
   'colab-seleccion-descarte.jpg': { w: 900, h: 1351, x: 57, y: 22 },
   'barrio-santiago-centro.jpg': { w: 960, h: 1200, x: 52, y: 28 },
   'colab-todo-por-la-meta-h.jpg': { w: 951, h: 535, x: 50, y: 50 },
+  'programa-diario.jpg': { w: 1600, h: 800, x: 50, y: 50 },
+  'meta-diario.jpg': { w: 1600, h: 900, x: 50, y: 50 },
   'programa-portada-texto.jpg': { w: 1454, h: 727, x: 50, y: 50 },
   'programa-portada.jpg': { w: 1459, h: 892, x: 60, y: 45 },
   'textos/texto-01-mini.jpg': { w: 640, h: 800, x: 50, y: 47 },

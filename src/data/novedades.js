@@ -24,7 +24,7 @@ export const novedades = [
     texto: 'Con el programa <mark class="obra">Exposiciones de Identidad</mark> creamos, diseñamos y producimos exhibiciones con los relatos reales de tu comunidad, para aportar a la cultura de tu empresa o institución.',
     enlace: 'programas',
     // Portada del programa con el título impreso grande (ya recortada a 2:1).
-    foto: 'programa-portada-texto.jpg',
+    foto: 'programa-diario.jpg',
     alt: 'Programa Exposiciones de Identidad de Quiénes Somos',
   },
 ];
