@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
 import { sitio, url } from '../data/sitio.js';
 import Donar from '../components/Donar.astro';
 // Textos tomados tal cual del sitio Wix (página /somos).
@@ -44,15 +43,14 @@ import Donar from '../components/Donar.astro';
     </section>
   </div>
 
-  <section class="seccion dos" id="historia">
-    <div>
+  <section class="seccion" id="historia">
+    <div class="curatorial">
       <h2>Historia (2016 - 2027)</h2>
       <p><strong>Quiénes Somos</strong> nació en 2016 en medio de la búsqueda de un personaje para un documental. Con cámara y micrófono en mano, salimos a recorrer las calles de Santiago con una pregunta, en apariencia, simple: ¿quién eres?</p>
       <p>Pronto entendimos que no había una sola historia ni un protagonista: la ciudad estaba llena de relatos. Así, dejamos de buscar a alguien y comenzamos a escuchar a todos bajo el nombre de Proyecto Quiénes Somos.</p>
       <p>Nos convertimos en una plataforma que habitaba el mundo digital y, conforme salíamos a la calle a registrar testimonios, el archivo se robustecía. Relato a relato este gran documental coral se convirtió en un documento valioso que muestra, entre otras tantas cosas, desde qué lugar nos identificamos como individuos en el mundo. ¿Qué nos define? ¿Cómo nos reconocemos a nosotros mismos? A veces nuestro género; nuestro rol en la familia o en la sociedad; nuestro trabajo, oficio o profesión; nuestra historia; nuestras experiencias de vida, o nuestro lugar de nacimiento. A veces una combinación de algunas de estas, a veces todas o ninguna.</p>
       <p>En sus primeros 10 años, Quiénes Somos ha reunido más de 800 testimonios en distintos rincones del país. A esos cientos de horas que ya fueron filmadas y las que vendrán, que son el núcleo de este laboratorio, hoy los llamamos <a href={url('archivo')}>Archivo Quiénes Somos</a>. Uno que no solo se compone de grabaciones audiovisuales, sino también de retratos fotográficos, textos y exposiciones.</p>
     </div>
-    <Foto archivo="historia.jpg" alt="Rodaje en las calles de Santiago" proporcion="4 / 5" />
   </section>
 
   <div class="oscura">
@@ -65,18 +63,19 @@ import Donar from '../components/Donar.astro';
     </section>
   </div>
 
+  <section class="seccion">
+    <h2>Equipo y créditos</h2>
+    <dl class="ficha">
+      <dt>Dirección</dt><dd>Samuel Astorga</dd>
+      <dt>Equipo histórico</dt><dd>Samuel Astorga, Óscar Pacheco, Rosario Momma, Fernando Gaitán, Futuro Berg, María Ignacia Pentz, Luis Alfonso Monje, Marcelo Vargas, Oliver Kovacic, Daniel Campusano, Nicolás Romero, Tomás Soza.</dd>
+      <dt>Exhibición 2025</dt><dd>Luis Alfonso Monje y Samuel Astorga, junto a ReSources</dd>
+      <dt>Aliados</dt><dd>Museo Palacio Cousiño · Fondart Nacional 2025</dd>
+    </dl>
+  </section>
   <section class="seccion" id="donaciones">
     <h2>Donaciones</h2>
     <p>Tu contribución nos permite seguir registrando identidades, consolidar los programas y el proyecto Quiénes Somos.</p>
     <p>Escríbenos a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
     <div class="botones"><Donar /></div>
-  </section>
-  <section class="seccion">
-    <h2>Equipo y créditos</h2>
-    <dl class="ficha">
-      <dt>Dirección</dt><dd>Samuel Astorga</dd>
-      <dt>Exhibición 2025</dt><dd>Luis Alfonso Monje y Samuel Astorga, junto a ReSources</dd>
-      <dt>Aliados</dt><dd>Museo Palacio Cousiño · Fondart Nacional 2025</dd>
-    </dl>
   </section>
 </Base>
