@@ -3,11 +3,13 @@
 import { url } from '../data/sitio.js';
 ---
 <dialog class="popup-inicio" id="popup-inicio" aria-label="Tráiler de Quiénes Somos">
-  <button type="button" class="cerrar" id="popup-cerrar" aria-label="Cerrar">×</button>
-  <p class="popup-titulo">Y tú,<br />¿quién eres?</p>
+  <button type="button" class="cerrar" id="popup-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+  <p class="popup-titulo" tabindex="-1" autofocus>Y tú, ¿quién eres?</p>
   <div class="popup-video">
     <video id="popup-video" muted playsinline controls preload="none" poster={url('video/trailer-quienes-somos.jpg')} data-src={url('video/trailer-quienes-somos.mp4')}></video>
-    <button type="button" class="sonido" id="popup-sonido">🔊 Activar sonido</button>
+    <button type="button" class="sonido" id="popup-sonido" aria-label="Activar sonido" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="parlante" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /><path class="tachado" d="M15.5 9.5l5 5M20.5 9.5l-5 5" /></svg>
+    </button>
   </div>
 </dialog>
 
@@ -26,8 +28,14 @@ import { url } from '../data/sitio.js';
     }, 700);
     if (document.readyState === 'complete') abrir(); else addEventListener('load', abrir, { once: true });
   }
-  sonido.addEventListener('click', () => { pv.muted = false; pv.volume = 1; pv.play().catch(() => {}); sonido.hidden = true; });
-  pv.addEventListener('volumechange', () => { if (!pv.muted) sonido.hidden = true; });
+  // Un solo botón de parlante: activa o silencia el sonido y cambia el ícono.
+  const pintarSonido = () => {
+    sonido.classList.toggle('activo', !pv.muted);
+    sonido.setAttribute('aria-pressed', String(!pv.muted));
+    sonido.setAttribute('aria-label', pv.muted ? 'Activar sonido' : 'Silenciar');
+  };
+  sonido.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) pv.volume = 1; pv.play().catch(() => {}); });
+  pv.addEventListener('volumechange', pintarSonido);
   pv.addEventListener('ended', cerrarPopup);
   document.getElementById('popup-cerrar')!.addEventListener('click', cerrarPopup);
   popup.addEventListener('click', (e) => { if (e.target === popup) cerrarPopup(); });
