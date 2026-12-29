@@ -493,3 +493,7 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
 .pieza-foto:hover img { transform: scale(1.03); }
 @media (max-width: 600px) { .galeria-fotos { --alto: 7.5rem; gap: 4px; } }
 .doc-texto .video-facade { margin-bottom: 1rem; }
+
+/* Galería que sigue a su propio texto: sin línea entre medio, se leen como un solo bloque. */
+.seccion.galeria-continua { border-top: 0; padding-top: 0; }
+.seccion:has(+ .galeria-continua) { padding-bottom: 1.25rem; }
