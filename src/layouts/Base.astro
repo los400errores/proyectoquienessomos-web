@@ -47,7 +47,7 @@ const usuarioIg = usuariosIg[(fijos[ruta] ?? hashRuta) % usuariosIg.length];
       <header class="mancheta">
         <div class="mancheta-sup">
           <span>Santiago de Chile · desde 2016</span>
-          <a class="cambio" href={url()}>¿Quién eres?</a>
+          <a class="cambio invita" href={url()} aria-label="¿Quién eres? Responder"><span class="t1">¿Quién eres?</span><span class="t2" aria-hidden="true">Responder →</span></a>
         </div>
         <a class="mancheta-logo" href={url('quienes-somos')}><img src={url('marca/logo-2.png')} alt="Quiénes Somos" width="1552" height="178" /></a>
         <nav aria-label="Secciones">
@@ -69,6 +69,31 @@ const usuarioIg = usuariosIg[(fijos[ruta] ?? hashRuta) % usuariosIg.length];
     <main id="contenido">
       <slot />
     </main>
+    {tema === 'blanco' && (
+      <aside class="aviso-responder" id="aviso-responder" hidden aria-label="Invitación a responder">
+        <p>Y tú, ¿quién eres?</p>
+        <a class="boton lleno" href={url()}>Responder</a>
+        <button type="button" class="cerrar-aviso" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+      </aside>
+      <script>
+        // Aviso pequeño al bajar por la página: invita a responder en la portada. Una vez cerrado, no vuelve en la visita.
+        const aviso = document.getElementById('aviso-responder');
+        if (aviso && !sessionStorage.getItem('qs-aviso-responder')) {
+          const revisar = () => {
+            if (document.querySelector('dialog[open]')) return;
+            const bajo = scrollY > Math.min(innerHeight * 0.9, (document.documentElement.scrollHeight - innerHeight) * 0.4);
+            if (bajo && aviso.hidden) { aviso.hidden = false; requestAnimationFrame(() => aviso.classList.add('visible')); }
+          };
+          addEventListener('scroll', revisar, { passive: true });
+          aviso.querySelector('.cerrar-aviso')!.addEventListener('click', () => {
+            sessionStorage.setItem('qs-aviso-responder', '1');
+            aviso.classList.remove('visible');
+            removeEventListener('scroll', revisar);
+            setTimeout(() => (aviso.hidden = true), 250);
+          });
+        }
+      </script>
+    )}
     <footer class="pie">
       <div>
         <img class="pie-marca" src={url(tema === "negro" ? "marca/qs-s-blanco.png" : "marca/qs-s.png")} alt="QS" width="296" height="178" />
