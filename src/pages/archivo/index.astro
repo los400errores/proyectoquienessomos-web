@@ -6,9 +6,11 @@ import { sitio, url } from '../../data/sitio.js';
 import { territorios } from '../../data/archivo.js';
 import { focos } from '../../data/focos.js';
 const lugar = (slug) => territorios.find((t) => t.slug === slug);
+// Solo en esta galería: portadas con el título impreso en la imagen (las del Wix).
+const portadaGaleria = { sesiones: 'sesiones-titulo.jpg' };
 const deLugar = (slug) => {
   const t = lugar(slug);
-  return { foto: t.portada, titulo: t.nombre, pie: t.lugar, href: `archivo/${t.slug}` };
+  return { foto: portadaGaleria[slug] || t.portada, titulo: t.nombre, pie: t.lugar, href: `archivo/${t.slug}` };
 };
 // Obras y colaboraciones que se mezclan con los barrios, como en la galería del Wix.
 const otras = {
