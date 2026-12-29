@@ -285,6 +285,8 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 .archivo-cabeza { padding-bottom: 1rem; }
 .mosaico-archivo { --alto: clamp(8rem, 15vw, 15rem); display: flex; flex-wrap: wrap; gap: 8px; padding: 0 clamp(.5rem, 2vw, 1.5rem) 3rem; }
 .mosaico-archivo::after { content: ''; flex-grow: 999; }
+.mosaico-archivo.justa::after { display: none; }
+.mosaico-archivo.justa .pieza { flex: none; }
 .pieza { position: relative; display: block; flex-grow: var(--r); flex-basis: calc(var(--r) * var(--alto)); overflow: hidden; background: #111; text-decoration: none; }
 .pieza i { display: block; }
 .pieza img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease, opacity .3s; }

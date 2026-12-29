@@ -47,6 +47,9 @@ const proporcion = (foto) => { const f = focos[foto]; return f ? f.w / f.h : 1.5
   <PopupTrailer />
 </Base>
 <script>
+  import { filasParejas } from '../../scripts/filas';
+  const mosaico = document.querySelector<HTMLElement>('.mosaico-archivo');
+  if (mosaico) filasParejas(mosaico, [...mosaico.querySelectorAll<HTMLElement>('a.pieza')]);
   // La bajada va en una línea en computador: si con la letra instalada no cabe, se achica.
   const b = document.querySelector<HTMLElement>('.una-linea');
   const ajustar = () => {
