@@ -19,7 +19,7 @@ const posV = (t) => (t.slug === primeraV ? 0 : t.slug === primeraH ? 2 : posH(t)
 const activa = Boolean(sitio.pantallas);
 // Inicio del sitio: Pantallas arriba y la galería de retratos debajo (pedido de Samuel, 28 dic).
 // Para volver a abrir con la galería, poner false.
-const pantallasPrimero = true;
+const pantallasPrimero = false;
 ---
 <Base tema="negro" descripcion="¿Quién eres? Desde 2016 Quiénes Somos hace esa pregunta en las calles de Santiago y de Chile. Un archivo de 820 testimonios.">
   {pantallasPrimero && <Fragment>
