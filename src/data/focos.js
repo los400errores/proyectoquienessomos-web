@@ -1,9 +1,9 @@
 // Encuadre de cada foto de public/fotos/: tamaño y punto del rostro (x, y en % de la foto).
 // Para una foto nueva, agrega su línea; si falta, se centra.
 export const focos = {
-  'exhibicion-portada.jpg': { w: 1200, h: 1500, x: 50, y: 45 },
+  'exhibicion-portada.jpg': { w: 1600, h: 2000, x: 50, y: 45 },
   'colab-afiche-exhibicion.jpg': { w: 720, h: 900, x: 50, y: 50 },
-  'colab-te-falta-calle-foto.jpg': { w: 1600, h: 900, x: 64, y: 30 },
+  'colab-te-falta-calle-foto.jpg': { w: 1920, h: 1080, x: 57, y: 22 },
   'colab-seleccion-descarte.jpg': { w: 900, h: 1351, x: 57, y: 22 },
   'barrio-santiago-centro.jpg': { w: 960, h: 1200, x: 52, y: 28 },
   'colab-todo-por-la-meta-h.jpg': { w: 951, h: 535, x: 50, y: 50 },
@@ -17,7 +17,7 @@ export const focos = {
   'textos-pared.jpg': { w: 602, h: 933, x: 50, y: 40 },
   'archivo/las-condes.jpg': { w: 1200, h: 675, x: 50, y: 45 },
   'colab-todo-por-la-meta.jpg': { w: 559, h: 756, x: 50, y: 50 },
-  'colab-world-vision.jpg': { w: 1200, h: 675, x: 52, y: 30 },
+  'colab-world-vision.jpg': { w: 1920, h: 1080, x: 52, y: 38 },
   'archivo/artistas.jpg': { w: 800, h: 1200, x: 48, y: 65 },
   'archivo/asuncion-paraguay.jpg': { w: 1200, h: 674, x: 70, y: 27 },
   'archivo/barrio-franklin.jpg': { w: 1200, h: 675, x: 50, y: 35 },
