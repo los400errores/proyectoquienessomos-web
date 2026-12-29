@@ -5,13 +5,7 @@ import Foto from '../components/Foto.astro';
 import VisorPdf from '../components/VisorPdf.astro';
 import { sitio, url } from '../data/sitio.js';
 // El título y el correo vienen del sitio Wix (página /exposiciones-de-identidad); la bajada es la definitiva de Samuel (28 dic 2026).
-// Lo demás viene del PDF "Programa Exposiciones de Identidad" de Samuel (va subrayado con .no-wix).
-const como = [
-  ['Enfoque documental', 'registramos relatos reales y espontáneos, sin guiones.'],
-  ['Respeto por cada historia', 'no intervenimos los relatos, resguardamos el valor y complejidad de cada uno.'],
-  ['Proceso humano', 'velamos por la comodidad de las personas en el proceso de registro y el cuidado de su contexto.'],
-  ['Diseñamos una experiencia', 'pensamos las exposiciones de tal forma que exista una relación entre las piezas y la audiencia.'],
-];
+// Lo demás viene del PDF "Programa Exposiciones de Identidad" de Samuel (textos aprobados el 29 dic 2026).
 const fases = ['Desarrollo conceptual y curatorial', 'Registro audiovisual de testimonios', 'Registro fotográfico — retratos', 'Curaduría y guion expositivo', 'Diseño expositivo', 'Producción y montaje', 'Registro final del proyecto'];
 const quienes = ['Instituciones culturales', 'Municipalidades', 'Fundaciones', 'Universidades', 'Organizaciones', 'Empresas'];
 const valor = ['Encuentro y reflexión', 'Empatía y/o identificación', 'Sentido de pertenencia', 'Amplificación de voces', 'Vínculo con comunidades', 'Memoria colectiva'];
@@ -28,40 +22,25 @@ const cousino = ['Proyección de dos/tres horas de testimonios', 'Exhibición de
     <VisorPdf />
   </section>
 
-  <section class="seccion programa no-wix">
-    <div class="dos">
-      <div>
-        <p class="antetitulo">02. Qué hacemos</p>
-        <p class="bajada">Creamos, diseñamos y producimos exposiciones que llevan relatos reales a experiencias que integran registro documental, mirada autoral y lenguaje visual.</p>
-      </div>
-      <div>
-        <p class="antetitulo">03. Cómo trabajamos</p>
-        <ul class="lista-programa">
-          {como.map(([t, d]) => <li><strong>{t}:</strong> {d}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion programa no-wix">
+  <section class="seccion programa">
     <div class="tres-programa">
       <div>
-        <p class="antetitulo">04. Fases</p>
+        <p class="antetitulo">Fases</p>
         <ul class="lista-programa">{fases.map((f) => <li>{f}</li>)}</ul>
         <p class="nota-tarifa">*Cada exposición se diseña, desde su concepto, en función de cada proyecto y su contexto y se adapta a los distintos espacios, escalas y públicos.</p>
       </div>
       <div>
-        <p class="antetitulo">05. Para quiénes</p>
+        <p class="antetitulo">Para quiénes</p>
         <ul class="lista-programa">{quienes.map((f) => <li>{f}</li>)}</ul>
       </div>
       <div>
-        <p class="antetitulo">06. Valor</p>
+        <p class="antetitulo">Valor</p>
         <ul class="lista-programa">{valor.map((f) => <li>{f}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section class="seccion dos programa no-wix">
+  <section class="seccion dos programa">
     <div class="con-barra"><Foto archivo="programa-cousino-2025.jpg" alt="Visitantes frente a los retratos de la exposición en el Museo Palacio Cousiño" proporcion="16 / 9" /></div>
     <div>
       <p class="antetitulo">Exposición de identidad</p>
@@ -71,5 +50,5 @@ const cousino = ['Proyección de dos/tres horas de testimonios', 'Exhibición de
       <a class="boton" href={url('proyectos/exhibicion-2025')}>Ver la exhibición 2025</a>
     </div>
   </section>
-  <Comentarios usuarios={['rebe_id', 'bryanponsk']} />
+  <Comentarios usuarios={['rebe_id', 'bryanponsk']} aprobado />
 </Base>

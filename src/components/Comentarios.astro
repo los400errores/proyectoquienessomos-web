@@ -1,10 +1,10 @@
 ---
 // Comentarios de Instagram con comillas amarillas. Uso: <Comentarios usuarios={['andrapis', 'patricionorth']} />
 import { comentarios } from '../data/comentarios.js';
-const { usuarios } = Astro.props;
+const { usuarios, aprobado = false } = Astro.props; // aprobado: sin el subrayado de texto por revisar
 ---
 <section class="seccion comentarios" aria-label="Comentarios en Instagram">
-  <p class="antetitulo no-wix">Comentarios en Instagram</p>
+  <p class:list={['antetitulo', { 'no-wix': !aprobado }]}>Comentarios en Instagram</p>
   <div class="citas">
     {usuarios.map((u) => (
       <figure class="cita">
