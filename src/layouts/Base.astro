@@ -71,8 +71,8 @@ const usuarioIg = usuariosIg[(fijos[ruta] ?? hashRuta) % usuariosIg.length];
     </main>
     {tema === 'blanco' && (
       <aside class="aviso-responder" id="aviso-responder" hidden aria-label="Invitación a responder">
-        <p>Y tú, ¿quién eres?</p>
-        <a class="boton lleno" href={url()}>Responder</a>
+        <button type="button" class="pregunta-aviso" aria-expanded="false" aria-controls="aviso-ir">Y tú, ¿quién eres?</button>
+        <a class="boton lleno" id="aviso-ir" href={url()} hidden>Responder</a>
         <button type="button" class="cerrar-aviso" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
       </aside>
       <script>
@@ -85,6 +85,10 @@ const usuarioIg = usuariosIg[(fijos[ruta] ?? hashRuta) % usuariosIg.length];
             if (bajo && aviso.hidden) { aviso.hidden = false; requestAnimationFrame(() => aviso.classList.add('visible')); }
           };
           addEventListener('scroll', revisar, { passive: true });
+          // Al tocar la pregunta aparece "Responder"; ese segundo toque lleva a la portada.
+          const preg = aviso.querySelector<HTMLButtonElement>('.pregunta-aviso')!;
+          const ir = aviso.querySelector<HTMLAnchorElement>('#aviso-ir')!;
+          preg.addEventListener('click', () => { ir.hidden = false; preg.setAttribute('aria-expanded', 'true'); aviso.classList.add('abierto'); ir.focus(); });
           aviso.querySelector('.cerrar-aviso')!.addEventListener('click', () => {
             sessionStorage.setItem('qs-aviso-responder', '1');
             aviso.classList.remove('visible');
