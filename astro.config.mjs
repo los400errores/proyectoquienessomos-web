@@ -1,10 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Mientras el sitio vive en los400errores.github.io/proyectoquienessomos-web,
-// necesita la "base". Cuando se conecte el dominio propio, cambiar a
-// SITE=https://www.proyectoquienessomos.com y BASE=/ (ver README).
+// El sitio vive en su dominio propio, www.proyectoquienessomos.com (desde el 29 dic 2026).
+// Para volver a la dirección de GitHub: SITE=https://los400errores.github.io y BASE=/proyectoquienessomos-web.
 export default defineConfig({
-  site: process.env.SITE || 'https://los400errores.github.io',
-  base: process.env.BASE || '/proyectoquienessomos-web',
+  site: process.env.SITE || 'https://www.proyectoquienessomos.com',
+  base: process.env.BASE || '/',
   trailingSlash: 'ignore',
 });
