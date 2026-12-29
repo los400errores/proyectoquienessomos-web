@@ -238,6 +238,12 @@ dialog.grabar::backdrop { background: rgba(0,0,0,.8); }
 .definicion p { margin: 0 0 .6rem; }
 .ficha-wix { list-style: none; padding: 0; margin: 0 0 1.5rem; color: var(--suave); font-size: .95rem; }
 .ficha-wix li { margin: 0 0 .2rem; }
+/* Documentales: afiche del mismo ancho que las tarjetas de Obras (un tercio), ficha debajo; texto y tráiler a la derecha. */
+.documental { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+.doc-ficha { margin-top: 1rem; }
+.doc-ficha .ficha-wix { margin-bottom: 0; }
+.doc-texto h2 { margin-top: -.15em; }
+@media (max-width: 800px) { .documental { grid-template-columns: minmax(0, 1fr); } .doc-afiche { display: contents; } .doc-ficha { order: 3; margin-top: 0; } }
 .curatorial { max-width: 42rem; }
 
 /* Marca provisoria: textos que NO venían del sitio Wix, en revisión.
@@ -472,3 +478,4 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
 .pieza-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
 .pieza-foto:hover img { transform: scale(1.03); }
 @media (max-width: 600px) { .galeria-fotos { --alto: 7.5rem; gap: 4px; } }
+.doc-texto .video-facade { margin-bottom: 1rem; }
