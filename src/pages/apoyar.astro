@@ -5,27 +5,27 @@ import Donar from '../components/Donar.astro';
 import { niveles, montaje, tareas, meta } from '../data/apoyos.js';
 const pct = Math.min(100, Math.round((meta.reunido / meta.objetivo) * 100));
 const clp = (n) => n.toLocaleString('es-CL');
-// Textos tomados tal cual del sitio Wix (páginas /donaciones y /somos#donaciones).
+// Textos aprobados por Samuel el 29 dic 2026.
 ---
-<Base titulo="Apoyar" descripcion="Soy Samuel Astorga y quiero volver a grabar. Con $15.000 se graba y se termina un testimonio.">
-  <section class="seccion carta no-wix">
+<Base titulo="Apoyar" descripcion="Soy Samuel Astorga y quiero volver a grabar. Ayúdame a volver a la calle a preguntar ¿quién eres?">
+  <section class="seccion carta">
     <p class="antetitulo">Apoyar</p>
     <h1>Soy Samuel Astorga y quiero volver a grabar.</h1>
     <p class="bajada">Hace 10 años que salgo a la calle a preguntarles a las personas: ¿quién eres? Así nació un archivo de más de 800 testimonios, que he financiado con mi propio bolsillo. El 2025 fuimos financiados por el Fondart para “Una exhibición de Quiénes Somos y ReSources”, pero luego de eso la vida se puso cuesta arriba y no pude volver a filmar.</p>
     <p>Hace más de un año que no grabo. No es por falta de historias: es que ya no puedo sostenerlo, por tiempo y plata. Para retomarlo necesito tu apoyo.</p>
-    <p>Salir a grabar tiene un costo, y hacerlo con un sonidista lo duplica. Ese es el mejor escenario para filmar, por calidad y por seguridad. Con $15.000 se graba y se termina un testimonio. Tu aporte llega directamente a mi cuenta y se usa para seguir dándole vida a Quiénes Somos.</p>
+    <p>Salir a grabar tiene un costo, y hacerlo con un sonidista lo duplica. Ese es el mejor escenario para filmar, por calidad y por seguridad. Tu aporte llega directamente a mi cuenta y se usa para seguir dándole vida a Quiénes Somos.</p>
     <p class="llamado">Ayúdame a volver a la calle a preguntar ¿quién eres?</p>
     <div class="botones">
       <Donar enApoyar />
     </div>
-    <p class="nota-pago">En Mercado Pago escribes el monto que quieras aportar y verás el nombre de Samuel Astorga.</p>
-    <p>Escríbeme a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
+    <p class="nota-pago">En Mercado Pago escribes el monto que quieras aportar.</p>
+    <p>Si tienes dudas, escríbeme a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
   </section>
-  <section class="seccion no-wix">
+  <section class="seccion">
     <h2>Qué financia tu aporte</h2>
-    <p class="nota-pago">Puedes aportar el monto de cualquiera de estos niveles, u otro: al pagar en Mercado Pago escribes el monto que quieras y verás el nombre de Samuel Astorga.</p>
+    <p class="nota-pago">Puedes aportar el monto de cualquiera de estos niveles, u otro: al pagar en Mercado Pago escribes el monto que quieras.</p>
     <h3>Grabación</h3>
-    <p>Una jornada completa de rodaje, con un camarógrafo y un sonidista, cuesta 300.000 pesos, con el arriendo de equipos incluido, y nos permite registrar entre 30 y 40 testimonios.</p>
+    <p>Para calcular estos valores tomamos como referencia el <a href="https://sinteci.cl/tarifario/" rel="noopener">tarifario 2026 de Sinteci</a> para técnicos audiovisuales.</p>
     <ul class="niveles">
       {niveles.map((n) => (
         <li>
@@ -55,7 +55,7 @@ const clp = (n) => n.toLocaleString('es-CL');
     <div class="botones"><Donar enApoyar /></div>
   </section>
 
-  <div class="oscura no-wix">
+  <div class="oscura">
     <section class="seccion">
       <p class="antetitulo">Meta 2027</p>
       <h2>{meta.etiqueta}</h2>
@@ -65,10 +65,10 @@ const clp = (n) => n.toLocaleString('es-CL');
     </section>
   </div>
 
-  <section class="seccion dos no-wix">
+  <section class="seccion dos">
     <div>
       <h2>Transparencia</h2>
-      <p>Quiénes Somos aún no tiene personalidad jurídica. Mientras se constituye como fundación, los aportes los recibe directamente Samuel Astorga, director del proyecto, y se destinan solo a jornadas de grabación, edición y difusión del archivo.</p>
+      <p>Los aportes los recibe directamente Samuel Astorga, director del proyecto, y se destinan solo a jornadas de grabación, edición y difusión del archivo.</p>
       <p>Publicaremos aquí cada jornada financiada y los testimonios que resultaron de ella.</p>
     </div>
     <div class="aviso">

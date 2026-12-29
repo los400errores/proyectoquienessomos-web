@@ -4,7 +4,7 @@
 export const niveles = [
   { monto: '10.000', titulo: 'Un testimonio', texto: 'El registro de una persona respondiendo ¿quién eres? frente a la cámara.' },
   { monto: '150.000', titulo: 'Media jornada', texto: 'Un camarógrafo y un sonidista, 75.000 pesos cada uno, con el arriendo de equipos incluido: entre 15 y 20 testimonios.' },
-  { monto: '300.000', titulo: 'Una jornada completa', texto: 'Un camarógrafo y un sonidista durante una jornada, con el arriendo de equipos incluido: entre 30 y 40 testimonios.' },
+  { monto: '300.000', titulo: 'Una jornada completa', texto: 'Un camarógrafo y un sonidista durante un día completo, con el arriendo de equipos incluido: entre 30 y 40 testimonios.' },
 ];
 
 // Montaje (edición), definido por Samuel el 27 dic 2026: 5.000 CLP por testimonio.
