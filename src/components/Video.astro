@@ -15,9 +15,12 @@ const { id, titulo = 'Testimonio', vertical = false } = Astro.props;
     f.title = b.getAttribute('aria-label') ?? 'Video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
-    f.className = 'video-frame';
     f.loading = 'lazy';
-    b.replaceWith(f);
+    // Muchos testimonios traen una franja negra dentro del video: el marco la recorta con un leve zoom.
+    const marco = document.createElement('div');
+    marco.className = 'video-frame';
+    marco.appendChild(f);
+    b.replaceWith(marco);
   };
   document.querySelectorAll<HTMLImageElement>('.video-facade img').forEach((img) => {
     // YouTube responde con una imagen de 120 px cuando no tiene la versión grande: se usa la normal.
