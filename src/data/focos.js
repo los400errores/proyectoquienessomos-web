@@ -35,6 +35,7 @@ export const focos = {
   'archivo/san-felipe.jpg': { w: 1200, h: 801, x: 50, y: 40 },
   'archivo/san-vicente.jpg': { w: 801, h: 1200, x: 51, y: 24 },
   'archivo/santiago-centro.jpg': { w: 1200, h: 801, x: 50, y: 30 },
+  'meta-titulo.jpg': { w: 1080, h: 1920, x: 50, y: 50 },
   'sesiones-titulo.jpg': { w: 1080, h: 1350, x: 50, y: 50 },
   'archivo/sesiones.jpg': { w: 1440, h: 810, x: 46, y: 22 },
   'archivo/te-falta-calle.jpg': { w: 1080, h: 1080, x: 62, y: 72 },
