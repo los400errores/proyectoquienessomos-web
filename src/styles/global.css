@@ -539,3 +539,11 @@ mark.obra { color: inherit; font-family: var(--titulos); font-weight: 700; paddi
 .visor-pdf.completa .completa .cerrar { display: inline; }
 html.sin-scroll { overflow: hidden; }
 @media (min-width: 801px) { .visor-pdf:not(.completa) { max-width: calc((100svh - 13rem) * 1125 / 1625); min-width: 20rem; margin-left: auto; } }
+
+/* Comentario de Instagram en el pie: pequeño, uno por página */
+.pie-cita { margin: 0; position: relative; padding-left: 1.6rem; max-width: 24rem; font-size: .9rem; line-height: 1.45; }
+.pie-cita::before { content: '“'; position: absolute; left: 0; top: -.35rem; font-family: var(--titulos); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--amarillo); }
+.pie-cita blockquote { margin: 0; }
+.pie-cita blockquote p { margin: 0; }
+.pie-cita figcaption { margin-top: .35rem; font-size: .82rem; color: var(--suave); }
+.tema-negro .pie-cita figcaption { color: #b9b3b3; }

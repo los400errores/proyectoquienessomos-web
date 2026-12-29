@@ -14,6 +14,13 @@ const enMenu = menu.find((m) => m.href === rutaActual || (m.sub ?? []).some((x) 
 // Cada peso es una familia aparte para que el navegador nunca simule la negrita.
 const cara = (familia, archivo, peso) => `@font-face{font-family:'${familia}';src:url('${url(`fuentes/${archivo}`)}') format('woff2');font-weight:${peso};font-style:normal;font-display:swap}`;
 const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 700', 'museo-700.woff2', '100 900') + cara('Kreon', 'kreon.woff2', '300 700');
+// Un comentario de Instagram al pie, distinto según la página (cambia al pasar de una a otra).
+import { comentarios } from '../data/comentarios.js';
+const usuariosIg = Object.keys(comentarios);
+const fijos = { '/': 0, '/quienes-somos': 4, '/archivo': 1, '/programas': 2, '/somos': 5, '/apoyar': 3, '/proyectos': 0, '/proyectos/colaboraciones': 3, '/proyectos/documentales': 1, '/proyectos/textos': 4, '/proyectos/exhibicion-2025': 5 };
+const ruta = Astro.url.pathname.replace(/^\/proyectoquienessomos-web/, '').replace(/\/$/, '') || '/';
+const hashRuta = [...ruta].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const usuarioIg = usuariosIg[(fijos[ruta] ?? hashRuta) % usuariosIg.length];
 ---
 <!doctype html>
 <html lang="es">
@@ -72,6 +79,10 @@ const fuentes = cara('Museo 500', 'museo-500.woff2', '100 900') + cara('Museo 70
         <ul class="redes">{sitio.redes.map((r) => <li><a href={r.url} rel="noopener">{r.nombre}</a></li>)}</ul>
         <p><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></p>
       </div>
+      <figure class="pie-cita">
+        <blockquote><p>{comentarios[usuarioIg]}</p></blockquote>
+        <figcaption>@{usuarioIg} en Instagram</figcaption>
+      </figure>
       <p class="pie-legal">© 2016–2027 Quiénes Somos</p>
     </footer>
   
