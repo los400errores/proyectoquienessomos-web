@@ -52,8 +52,8 @@ const pantallasPrimero = false;
       ))}
     </div>
     <div class="pregunta" id="pregunta">
-      {pantallasPrimero ? <h2 class="h1">¿Quién eres?</h2> : <h1>¿Quién eres?</h1>}
-      <div class="botones">
+      {pantallasPrimero ? <h2 class="h1"><span class="y-tu">Y tú,</span> ¿quién eres?</h2> : <h1><span class="y-tu">Y tú,</span> ¿quién eres?</h1>}
+      <div class="botones apilados">
         {activa
           ? <button type="button" class="boton lleno abrir-grabar" id="abrir-grabar">Responder</button>
           : <a class="boton lleno" href="#pantallas">Responder</a>}
