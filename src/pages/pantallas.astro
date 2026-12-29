@@ -16,7 +16,7 @@ const activa = Boolean(sitio.pantallas);
     </div>
     <div class="collage-resp" id="respuestas" data-fuente={activa ? sitio.pantallas : ''}></div>
     <div class="voces-resp" id="voces" hidden></div>
-    <p class="nota-resp no-wix" id="vacio" hidden>Todavía no hay respuestas publicadas.</p>
+    <p class="nota-resp" id="vacio" hidden>Todavía no hay respuestas publicadas.</p>
     <div class="botones">
       {activa && <button type="button" class="boton lleno abrir-grabar">Responder</button>}
       <a class="boton" href={url('archivo')}>Recorrer el archivo</a>
