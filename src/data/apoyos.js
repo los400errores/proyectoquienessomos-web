@@ -2,7 +2,6 @@
 // con camarógrafo y sonidista cuesta 300.000 CLP y permite registrar 30 a 40 testimonios.
 // Grabación
 export const niveles = [
-  { monto: '10.000', titulo: 'Un testimonio', texto: 'El registro de una persona respondiendo ¿quién eres? frente a la cámara.' },
   { monto: '150.000', titulo: 'Media jornada', texto: 'Un camarógrafo y un sonidista, 75.000 pesos cada uno, con el arriendo de equipos incluido: entre 15 y 20 testimonios.' },
   { monto: '300.000', titulo: 'Una jornada completa', texto: 'Un camarógrafo y un sonidista durante un día completo, con el arriendo de equipos incluido: entre 30 y 40 testimonios.' },
 ];
