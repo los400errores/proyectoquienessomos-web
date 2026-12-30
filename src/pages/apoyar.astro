@@ -57,8 +57,8 @@ const clp = (n) => n.toLocaleString('es-CL');
 
   <div class="oscura">
     <section class="seccion">
-      <p class="antetitulo">Meta 2027</p>
-      <h2>{meta.etiqueta}</h2>
+      <h2>La meta 2027: ${clp(meta.objetivo)}</h2>
+      <p class="meta-lineas">{meta.lineas.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       <div class="barra" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100"><span style={`width:${pct}%`}></span></div>
       <p>${clp(meta.reunido)} reunidos de ${clp(meta.objetivo)}</p>
       <div class="botones"><Donar enApoyar /></div>

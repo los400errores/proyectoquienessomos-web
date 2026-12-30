@@ -22,5 +22,5 @@ export const tareas = [
 ];
 
 // Lo reunido hasta ahora. Actualizar a mano cuando lleguen aportes.
-// Meta confirmada por Samuel: 10 jornadas grabadas y editadas (300 testimonios).
-export const meta = { reunido: 0, objetivo: 4500000, etiqueta: '10 jornadas de rodaje y montaje en 2027: 300 testimonios' };
+// Meta 2027 de Samuel (30 dic): rodaje y montaje por separado. 10 × $300.000 + 10 × $150.000.
+export const meta = { reunido: 0, objetivo: 4500000, lineas: ['10 jornadas de rodaje.', '10 jornadas de montaje.', '300 nuevos testimonios para el archivo.'] };
